@@ -103,10 +103,14 @@ bool log_enable = false;
 # endif
 #endif
 
-//MOUSE JIGGLER MACRO
+// Mouse Jiggler On/Off
+#define jiggle_delay 10000
 bool mouse_jiggle_mode = false;
+static bool is_toggled = false;
+uint32_t jiggle_timer = 0;
 
-// Variables for single key - Alt + Tab
+// Variables for Alt + Tab in single key 
+#define alt_tab_delay 1000
 bool is_alt_tab_active = false;
 uint16_t alt_tab_timer = 0;
 
@@ -303,9 +307,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     case JIGGLER:
     // Move mouse every minute
       if (record->event.pressed) {
-        mouse_jiggle_mode = true;
+          is_toggled ^=1;
+          if (is_toggled) { // if key is toggled
+        mouse_jiggle_mode = true; // activate jiggle mode
+        jiggle_timer = timer_read32(); // reset timer
       } else {
         mouse_jiggle_mode = false;
+            }
       }
       break;
     case SQLEXEC:
@@ -313,10 +321,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         if (record->event.pressed) {
             register_mods(MOD_BIT(KC_LCTRL));
             register_code(BE_T);
+            register_code(KC_ENTER);
             unregister_mods(MOD_BIT(KC_LCTRL));
             unregister_code(BE_T);
-            register_code(KC_ENTER);
             unregister_code(KC_ENTER);
+            _delay_ms(2000);
             register_mods(MOD_BIT(KC_LCTRL));
             register_code(BE_E);
             unregister_mods(MOD_BIT(KC_LCTRL));
@@ -430,9 +439,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      KC_VOLD ,KC_ASRP ,KC_F4   ,KC_F5   ,KC_F6   ,XXXXXXX ,BE_LCBR ,                          BE_RCBR ,TASKM   ,SQLEXEC ,PASS    ,MAILP   ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_BRIU ,KC_ASUP ,KC_F1   ,KC_F2   ,KC_F3   ,XXXXXXX ,_______ ,_______ ,        _______ ,_______ ,DESK_L  ,DESK_R  ,LOGIN   ,XXXXXXX ,XXXXXXX ,_______ ,
+     KC_BRIU ,KC_ASUP ,KC_F1   ,KC_F2   ,KC_F3   ,XXXXXXX ,_______ ,_______ ,        _______ ,_______ ,DESK_L  ,DESK_R  ,LOGIN   ,PHONE   ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
-     KC_BRID ,KC_ASDN ,XXXXXXX ,XXXXXXX ,     _______ ,    _______ ,_______ ,        _______ ,_______ ,    _______ ,     PHONE   ,XXXXXXX ,_______ ,_______
+     KC_BRID ,KC_ASDN ,XXXXXXX ,XXXXXXX ,     _______ ,    _______ ,_______ ,        _______ ,_______ ,    _______ ,     XXXXXXX ,XXXXXXX ,_______ ,_______
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
 };
@@ -625,35 +634,40 @@ qk_tap_dance_action_t tap_dance_actions[] = {
 
 // Common LED indicator
 void update_led(void) {
-  // Capslock priority
-  if (host_keyboard_leds() & (1<<USB_LED_CAPS_LOCK)) {
+  if (mouse_jiggle_mode) {
         rgblight_enable_noeeprom();
-        rgblight_sethsv_noeeprom(HSV_WHITE);
+        rgblight_sethsv_noeeprom(HSV_PURPLE);
   } else {
-    // look layer...
-    switch (biton32(layer_state)) {
-      case _NAV:
-        rgblight_enable_noeeprom();
-        rgblight_sethsv_noeeprom(HSV_RED);
-        break;
-      case _FN:
-        rgblight_enable_noeeprom();
-        rgblight_sethsv_noeeprom(HSV_BLUE);
-        break;
-      case _SYM:
-        rgblight_enable_noeeprom();
-        rgblight_sethsv_noeeprom(HSV_GREEN);
-        break;
-      case _CAPS:
-        rgblight_enable_noeeprom();
-        rgblight_sethsv_noeeprom(HSV_WHITE);
-        break;
-      case _COL:
-        default:
-            rgblight_disable_noeeprom();
+    // Capslock priority
+    if (host_keyboard_leds() & (1<<USB_LED_CAPS_LOCK)) {
+            rgblight_enable_noeeprom();
+            rgblight_sethsv_noeeprom(HSV_WHITE);
+    } else {
+        // look layer...
+        switch (biton32(layer_state)) {
+        case _NAV:
+            rgblight_enable_noeeprom();
+            rgblight_sethsv_noeeprom(HSV_RED);
             break;
+        case _FN:
+            rgblight_enable_noeeprom();
+            rgblight_sethsv_noeeprom(HSV_BLUE);
+            break;
+        case _SYM:
+            rgblight_enable_noeeprom();
+            rgblight_sethsv_noeeprom(HSV_GREEN);
+            break;
+        case _CAPS:
+            rgblight_enable_noeeprom();
+            rgblight_sethsv_noeeprom(HSV_WHITE);
+            break;
+        case _COL:
+            default:
+                rgblight_disable_noeeprom();
+                break;
     }
   }
+}
 }
 
 void led_set_user(uint8_t usb_led) {
@@ -673,18 +687,21 @@ uint32_t layer_state_set_user(uint32_t state) {
 
 void matrix_scan_user(void) {
       if (is_alt_tab_active) {
-    if (timer_elapsed(alt_tab_timer) > 1000) {
+    if (timer_elapsed(alt_tab_timer) > alt_tab_delay) {
       unregister_code(KC_LALT);
       is_alt_tab_active = false;
     }
   }
-    if (mouse_jiggle_mode) {
-    tap_code(KC_MS_UP);
-    tap_code(KC_MS_DOWN);
-    tap_code(KC_MS_LEFT);
-    tap_code(KC_MS_RIGHT);
-    tap_code(KC_MS_WH_UP);
-    tap_code(KC_MS_WH_DOWN);
-  } else {
+    if (mouse_jiggle_mode) { // if jiggle mode on
+        if (timer_elapsed32(jiggle_timer) > jiggle_delay) {// if timer > delay
+        tap_code(KC_MS_UP); // Send mouse movements
+        tap_code(KC_MS_DOWN);
+        tap_code(KC_MS_LEFT);
+        tap_code(KC_MS_RIGHT);
+        tap_code(KC_MS_WH_UP);
+        tap_code(KC_MS_WH_DOWN);
+        jiggle_timer = timer_read32();  // Reset timer
+  }
  }
 }
+
