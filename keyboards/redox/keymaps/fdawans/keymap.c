@@ -24,8 +24,8 @@
 
 //Mod-tap
 #define WIN_ENT RWIN_T(KC_ENTER) //Win on Hold, Enter on Tap
-//#define ALT_WOX ALT_T(KC_PAST) //Alt on Hold, Numpad * on Tap (Wox)
-#define WOX KC_PAST //Numpad * on Tap/Hold (Wox)
+//#define ALT_FLOW ALT_T(KC_PAST) //Alt on Hold, Numpad * on Tap (FLOW)
+#define FLOW KC_PAST //Numpad * on Tap/Hold (FLOW)
 
 //Shortcuts on NAV Layer or on Double Tap
 #define _SEL LCTL(KC_Q) // Ctrl + A in AZERTY
@@ -103,6 +103,13 @@ bool log_enable = false;
 # endif
 #endif
 
+//MOUSE JIGGLER MACRO
+bool mouse_jiggle_mode = false;
+
+// Variables for single key - Alt + Tab
+bool is_alt_tab_active = false;
+uint16_t alt_tab_timer = 0;
+
 // Tap Dance keycodes - Use TD(code) in layout to use
 enum td_keycodes {
     QUOT,
@@ -111,14 +118,6 @@ enum td_keycodes {
     //EXIT,
     //AGRV
     };
-
-// Variables for single key - Alt + Tab
-bool is_alt_tab_active = false;
-uint16_t alt_tab_timer = 0;
-
-//Variables for Auto Key Press - unused
-//static uint32_t key_timer = 0;
-//static bool key_trigger = false;
 
 // Custom keycodes - Macros
 enum custom_keycodes {
@@ -133,9 +132,10 @@ enum custom_keycodes {
     PHONE,
     LOGIN,
     //MINI,
-    //AUTO_KEY,
     VSCFOCUS,
-    ALT_TAB
+    ALT_TAB,
+    JIGGLER,
+    SQLEXEC
 };
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
@@ -192,19 +192,22 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
     switch (keycode) {
     case USER:
+    // User name
         if (record->event.pressed) {
             SEND_STRING("u548868");
         } else {
         }
         break;
     case MAILP:
+    // Personal email
+    // Press alt then key 2 on qwerty then release alt to get @ on azerty BE
         if (record->event.pressed) {
-            // press alt then key 2 on qwerty then release alt to get @ on azerty BE
             SEND_STRING("info"SS_DOWN(X_RALT)SS_TAP(X_2)SS_UP(X_RALT)"floriandawans.com");
         } else {
         }
         break;
     case MAILB:
+    // Business email
         if (record->event.pressed) {
             SEND_STRING("florian.dawans"SS_DOWN(X_RALT)SS_TAP(X_2)SS_UP(X_RALT)"bpost.be");
         } else {
@@ -212,23 +215,26 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         break;
     case PASS:
         if (record->event.pressed) {
-            SEND_STRING("Bpost02"SS_TAP(X_ENTER));
+            SEND_STRING("Bpost03"SS_TAP(X_ENTER));
         } else {
         }
         break;
     case LOGIN:
+    // Windows auto login
         if (record->event.pressed) {
-            SEND_STRING("u548868"SS_TAP(X_TAB)"Bpost02"SS_TAP(X_ENTER));
+            SEND_STRING("u548868"SS_TAP(X_TAB)"Bpost03"SS_TAP(X_ENTER));
         } else {
         }
         break;
     case PHONE:
+    // Phone number
         if (record->event.pressed) {
             SEND_STRING("0494781375");
         } else {
         }
         break;
     case ETREM:
+    // ë on a single key
         if (record->event.pressed) {
             register_mods(MOD_BIT(KC_LSFT));
             register_code(BE_DCIR);
@@ -240,6 +246,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         }
         break;
     case UCIRC:
+    // û on a single key
         if (record->event.pressed) {
             register_code(BE_DCIR);
             unregister_code(BE_DCIR);
@@ -250,6 +257,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         break;
 
     case ECIRC:
+    // ê on a single key
         if (record->event.pressed) {
             register_code(BE_DCIR);
             unregister_code(BE_DCIR);
@@ -260,6 +268,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         break;
 
     case OCIRC:
+    // ô on a single key
         if (record->event.pressed) {
             register_code(BE_DCIR);
             unregister_code(BE_DCIR);
@@ -269,7 +278,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         }
         break;
 
-    case VSCFOCUS: // Switch to 1st or 2nd side window in VSCode Editor - Ctrl + K then Ctrl + PgDown
+    case VSCFOCUS:
+    // Switch to 1st or 2nd side window in VSCode Editor - Ctrl + K then Ctrl + PgDown
         if (record->event.pressed) {
                 SEND_STRING(SS_RCTL("k") SS_TAP(X_DOWN));
         } else {
@@ -277,6 +287,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         break;
 
     case ALT_TAB:
+    // Single key alt + tab
       if (record->event.pressed) {
         if (!is_alt_tab_active) {
           is_alt_tab_active = true;
@@ -288,7 +299,31 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         unregister_code(KC_TAB);
       }
       break;
-    }
+
+    case JIGGLER:
+    // Move mouse every minute
+      if (record->event.pressed) {
+        mouse_jiggle_mode = true;
+      } else {
+        mouse_jiggle_mode = false;
+      }
+      break;
+    case SQLEXEC:
+    // VSCode: Auto connect and execute SQL file to acceptance database, Ctrl + T, Enter, Ctrl + E
+        if (record->event.pressed) {
+            register_mods(MOD_BIT(KC_LCTRL));
+            register_code(BE_T);
+            unregister_mods(MOD_BIT(KC_LCTRL));
+            unregister_code(BE_T);
+            register_code(KC_ENTER);
+            unregister_code(KC_ENTER);
+            register_mods(MOD_BIT(KC_LCTRL));
+            register_code(BE_E);
+            unregister_mods(MOD_BIT(KC_LCTRL));
+            unregister_code(BE_E);
+        } else {
+        }
+        break;
 
         /*case MINI: //Minimize current app (Alt + Space + N)
         if (record->event.pressed) {
@@ -301,15 +336,12 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         } else {
         }
         break;
-    case AUTO_KEY:
-            if (record->event.pressed) {
-                key_trigger ^= true;
-            }
-            break;
     */
-
+}
   return true;
 };
+
+
 
 // Define a type containing as many tapdance states as you need
 typedef enum {
@@ -348,7 +380,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      M_SFT   ,BE_Z    ,BE_X    ,BE_C    ,BE_D    ,BE_V    ,LAST_APP,XXXXXXX ,        XXXXXXX ,LK_SYM  ,BE_K    ,BE_H    ,BE_COMM ,BE_DOT  ,BE_EACU ,_PASTE  ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
-     _______ ,QUIT    ,DITTO   ,WOX     ,    NAV_SPC  ,    WIN_ENT ,M_ALT   ,        M_CTR   ,FN_DEL  ,   SYM_BSPC ,     BE_QUES ,SNIP    ,_SEL    ,_CUT
+     _______ ,QUIT    ,DITTO   ,FLOW     ,    NAV_SPC ,    WIN_ENT ,M_ALT   ,        M_CTR   ,FN_DEL  ,   SYM_BSPC ,     BE_QUES ,SNIP    ,_SEL    ,_CUT
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
      [_CAPS] = LAYOUT(
@@ -394,9 +426,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
      _______ ,XXXXXXX ,KC_F10  ,KC_F11  ,KC_F12  ,XXXXXXX ,                                            XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_VOLU ,RGB_TOG ,KC_F7   ,KC_F8   ,KC_F9   ,XXXXXXX ,XXXXXXX ,                          XXXXXXX ,XXXXXXX ,MAILP   ,USER    ,XXXXXXX ,XXXXXXX ,_______ ,
+     KC_VOLU ,RGB_TOG ,KC_F7   ,KC_F8   ,KC_F9   ,XXXXXXX ,XXXXXXX ,                          XXXXXXX ,XXXXXXX ,MAILB   ,USER    ,JIGGLER ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_VOLD ,KC_ASRP ,KC_F4   ,KC_F5   ,KC_F6   ,XXXXXXX ,BE_LCBR ,                          BE_RCBR ,TASKM   ,MAILB   ,PASS    ,XXXXXXX ,XXXXXXX ,_______ ,
+     KC_VOLD ,KC_ASRP ,KC_F4   ,KC_F5   ,KC_F6   ,XXXXXXX ,BE_LCBR ,                          BE_RCBR ,TASKM   ,SQLEXEC ,PASS    ,MAILP   ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      KC_BRIU ,KC_ASUP ,KC_F1   ,KC_F2   ,KC_F3   ,XXXXXXX ,_______ ,_______ ,        _______ ,_______ ,DESK_L  ,DESK_R  ,LOGIN   ,XXXXXXX ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
@@ -646,4 +678,13 @@ void matrix_scan_user(void) {
       is_alt_tab_active = false;
     }
   }
+    if (mouse_jiggle_mode) {
+    tap_code(KC_MS_UP);
+    tap_code(KC_MS_DOWN);
+    tap_code(KC_MS_LEFT);
+    tap_code(KC_MS_RIGHT);
+    tap_code(KC_MS_WH_UP);
+    tap_code(KC_MS_WH_DOWN);
+  } else {
+ }
 }

@@ -1,42 +1,34 @@
 # Custom Layout for Redox
 ## Based on Colemak DHM + AZERTY Belgian
 
-[Link to layout](http://www.keyboard-layout-editor.com/#/gists/7d99ab5455cf27feaf28daeef1806582)
-
-## To do:
-- ALT + TAB Custom Macro?
-- Double tap for Redo, Undo, Cut, Copy, Paste (hold z, x, c, d, v)?
-- Double/triple tap to replace extra symbols (SYM layer) ($, €, ç, ù, etc.)
-- Adjust numbers 1...9, not on index keys?
-- Use colors for locked modifiers
-- Add One Shot Modifier on Tap + SYM Layer on Hold for Ctrl & Alt keys on the thumbs
-https://www.reddit.com/r/olkb/comments/ahqiok/toggle_layer_on_hold_and_oneshot_modifier_on_tap/
-
+[Link to keyboard layout](http://www.keyboard-layout-editor.com/#/gists/7d99ab5455cf27feaf28daeef1806582)
 
 ## Features
 1. Autoshift on alphas
-2. Sticky Keys for Ctrl, Shift, Alt
-3. Tap Dance on '/", home/pgup, end/pgdn keys
-4. RGB per layer + RGB for Caps Lock (RGB on modifiers to do)
+2. Sticky Keys for Ctrl, Shift, Alt (no need to hold)
+3. Tap Dance on ' / ", , home / pgup, end / pgdn keys
+4. RGB per layer + RGB for Caps Lock
 5. Optimized for AZERTY Belgian keyboard layout on Windows
-6. Macros for email address, user name, dead keys
-7. Keypress Logging & Heatmap - see: https://github.com/algernon/ergodox-layout#base-layer (to do)
-
+6. Personal macros for email address, user name, Belgian dead keys (ë, ô, ê)
+7. Keylogger
+8. Mouse keys on right hand
+9. Shortcut keys for Ditto (clipboard manager), Flow Launcher, Snipping Tool, Task Manager, MouseJiggler (prevents idle computer)
+10. Alt Tab on a single key with timer
 
 ## Layers
-1. Colemak DHm + Symbols layer
-2. Symbols + Numpad layer
-3. Nav layer
-4. Function Layer
+1. Colemak DHm + Main Symbols
+2. Caps Lock
+3. Numpad + Extra Symbols
+4. Navigation
+5. Function + Shortcuts
 
 ## Issues
-1. Custom autoshift via TapDance for letter M (key repeat to fix)
+1. Custom autoshift via TapDance to allow long press on m for shift + m on a non QWERTY (fixed)
 2. Delay while using sticky Windows key: OSM(MOD_LGUI) 
-
+3. Keylogger is working but output file has to be cleaned in Python
 
 ## Changelog
-
-
+- First upload to QMK repo
 
 ## Credits 
 
@@ -44,5 +36,31 @@ https://www.reddit.com/r/olkb/comments/ahqiok/toggle_layer_on_hold_and_oneshot_m
 - This keymap is based off the default keymap for the Redox keyboard, available here and also build by Mattia Dal Ben.
 - This layout uses QMK keyboard controller firmware.
 
-https://colemakmods.github.io/mod-dh/
-https://asylum.madhouse-project.org/blog/2016/10/15/multi-purpose-keys/
+## Inspiration 
+Colemak Mod DH: https://colemakmods.github.io/mod-dh/
+Gergely Nagy layout: https://github.com/algernon/ergodox-layout & blog at https://asylum.madhouse-project.org/blog/tags/ergodox/
+Miguel Palhas layout: https://github.com/naps62/ergodox-heatmap-generator
+Xah Lee tips: http://xahlee.info/kbd/keyboard_blog.html
+
+## Tools 
+KeyMouse: 
+Keyboard navigation in Windows (Vimium-like)
+https://github.com/iscooool/KeyMouse
+
+Flow Launcher
+App Launcher / Search tool / ...
+https://flow-launcher.github.io/#/
+
+Ditto: 
+Clipboard Manager
+https://ditto-cp.sourceforge.io/
+
+Mousejiggler by DIYCharles
+Moves move every 60 seconds
+https://github.com/DIYCharles/MouseJiggler
+
+Keylogger (from Gergely Nagy & Miguel Palhas)
+For every key press, the keyboard will output a JSON-formatted line containing the position of the key in the matrix. 
+This allows one to collect usage information, and to build analytics over it, such as a heat map.
+Keyboard output can be caught using hid_listen - WinHIDListen.exe: https://www.pjrc.com/teensy/hid_listen.html
+This functionality is enabled by default (via KEYLOGGER_ENABLE and AUTOLOG_ENABLE in Makefile).
