@@ -7,13 +7,13 @@
 1. Autoshift on alphas
 2. Sticky Keys for Ctrl, Shift, Alt (no need to hold)
 3. Tap Dance on ' / ", , home / pgup, end / pgdn keys
-4. RGB per layer + RGB for Caps Lock
+4. RGB per layer
 5. Optimized for AZERTY Belgian keyboard layout on Windows
-6. Personal macros for email address, user name, Belgian dead keys (ë, ô, ê)
+6. Macros for dead keys (ë, ô, ê)
 7. Keylogger
 8. Mouse keys on right hand
 9. Shortcut keys for Ditto (clipboard manager), Flow Launcher, Snipping Tool, Task Manager, MouseJiggler (prevents idle computer)
-10. Alt Tab on a single key with timer
+10. Alt+Tab on a single key with timer
 
 ## Layers
 1. Colemak DHm + Main Symbols
@@ -23,15 +23,14 @@
 5. Function + Shortcuts
 
 ## Issues
-1. Custom autoshift via TapDance to allow long press on m for shift + m on a non QWERTY (fixed)
+1. Custom autoshift via TapDance to allow long press on m for shift + m on a non QWERTY layout (fixed)
 2. Delay while using sticky Windows key: OSM(MOD_LGUI) 
-3. Keylogger is working but output file has to be cleaned in Python
+3. Keylogger is working with layer information but output file has to be cleaned in Python
 
 ## Changelog
 - First upload to QMK repo
 
 ## Credits 
-
 - Redox keyboard designed by Mattia Dal Ben.
 - This keymap is based off the default keymap for the Redox keyboard, available here and also build by Mattia Dal Ben.
 - This layout uses QMK keyboard controller firmware.
@@ -43,23 +42,23 @@ Miguel Palhas layout: https://github.com/naps62/ergodox-heatmap-generator
 Xah Lee tips: http://xahlee.info/kbd/keyboard_blog.html
 
 ## Tools 
-KeyMouse: 
+- KeyMouse: 
 Keyboard navigation in Windows (Vimium-like)
 https://github.com/iscooool/KeyMouse
 
-Flow Launcher
+- Flow Launcher
 App Launcher / Search tool / ...
 https://flow-launcher.github.io/#/
 
-Ditto: 
+- Ditto: 
 Clipboard Manager
 https://ditto-cp.sourceforge.io/
 
-Mousejiggler by DIYCharles
-Moves move every 60 seconds
+- Mousejiggler by DIYCharles
+Moves mouse every x seconds
 https://github.com/DIYCharles/MouseJiggler
 
-Keylogger (from Gergely Nagy & Miguel Palhas)
+- Keylogger (from Gergely Nagy & Miguel Palhas)
 For every key press, the keyboard will output a JSON-formatted line containing the position of the key in the matrix. 
 This allows one to collect usage information, and to build analytics over it, such as a heat map.
 Keyboard output can be caught using hid_listen - WinHIDListen.exe: https://www.pjrc.com/teensy/hid_listen.html
