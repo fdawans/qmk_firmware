@@ -91,6 +91,12 @@
 // Keymouse Fast Mode Alt + ]
 #define MOUSEF LALT(KC_LBRC)
 
+// VSCode AceJump (Vimium for VSCode)
+#define A_LINE LALT(KC_E) // Alt + E
+#define A_MULTI LALT(KC_SCLN) // Alt + M 
+#define A_SELEC LALT(KC_S) // Alt + S
+#define A_JUMP LALT(KC_J) // Alt + J
+
 //Delay on Windows Key
 //#define M_WIN OSM(MOD_LGUI)
 
@@ -123,7 +129,7 @@ enum td_keycodes {
     //AGRV
     };
 
-// Custom keycodes - Macros
+// Custom keycodes - only for macros
 enum custom_keycodes {
     USER = SAFE_RANGE,
     MAILP,
@@ -136,7 +142,7 @@ enum custom_keycodes {
     PHONE,
     LOGIN,
     //MINI,
-    VSCFOCUS,
+    VS_FOCUS,
     ALT_TAB,
     JIGGLER,
     SQLEXEC
@@ -282,7 +288,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         }
         break;
 
-    case VSCFOCUS:
+    case VS_FOCUS:
     // Switch to 1st or 2nd side window in VSCode Editor - Ctrl + K then Ctrl + PgDown
         if (record->event.pressed) {
                 SEND_STRING(SS_RCTL("k") SS_TAP(X_DOWN));
@@ -422,22 +428,22 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
      _______ ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX                                             ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     XXXXXXX ,XXXXXXX ,SH_TAB  ,KC_RWIN ,KC_ESC  ,_SEL    ,XXXXXXX ,                          XXXXXXX ,CTR_PGDN,KC_PGUP ,KC_UP   ,KC_PGDN ,MOUSEN  ,_______ ,
+     XXXXXXX ,XXXXXXX ,SH_TAB  ,KC_RWIN ,KC_ESC  ,_SEL    ,XXXXXXX ,                          XXXXXXX ,CTR_PGDN,KC_PGUP ,KC_UP   ,KC_PGDN ,A_LINE  ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,ALT_TAB ,KC_TAB  ,KC_LSFT ,KC_LCTRL,KC_LALT ,BE_LCBR ,                          BE_RCBR ,CTR_PGUP,KC_LEFT ,KC_DOWN ,KC_RIGHT,MOUSEF  ,_______ ,
+     _______ ,ALT_TAB ,KC_TAB  ,KC_LSFT ,KC_LCTRL,KC_LALT ,BE_LCBR ,                          BE_RCBR ,CTR_PGUP,KC_LEFT ,KC_DOWN ,KC_RIGHT,A_JUMP  ,A_SELEC ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     XXXXXXX ,_UNDO   ,_REDO   ,_CUT    ,_COPY   ,_PASTE  ,_______ ,_______ ,        _______ ,_______ ,CTR_HOME,KC_HOME ,QUIT_TAB,KC_END  ,CTR_END ,_______ ,
+     XXXXXXX ,_UNDO   ,_REDO   ,_CUT    ,_COPY   ,_PASTE  ,_______ ,_______ ,        _______ ,_______ ,CTR_HOME,KC_HOME ,QUIT_TAB,KC_END  ,CTR_END ,A_MULTI ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
-     XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,     _______ ,    _______ ,_______ ,        _______ ,_______ ,    _______ ,     VSCFOCUS,XXXXXXX ,_______ ,_______
+     XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,     _______ ,    _______ ,_______ ,        _______ ,_______ ,    _______ ,     VS_FOCUS,XXXXXXX ,  _______ ,_______
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
      [_FN] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
      _______ ,XXXXXXX ,KC_F10  ,KC_F11  ,KC_F12  ,XXXXXXX ,                                            XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_VOLU ,RGB_TOG ,KC_F7   ,KC_F8   ,KC_F9   ,XXXXXXX ,XXXXXXX ,                          XXXXXXX ,XXXXXXX ,MAILB   ,USER    ,JIGGLER ,XXXXXXX ,_______ ,
+     KC_VOLU ,RGB_TOG ,KC_F7   ,KC_F8   ,KC_F9   ,XXXXXXX ,XXXXXXX ,                          XXXXXXX ,XXXXXXX ,SQLEXEC ,USER    ,JIGGLER ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_VOLD ,KC_ASRP ,KC_F4   ,KC_F5   ,KC_F6   ,XXXXXXX ,BE_LCBR ,                          BE_RCBR ,TASKM   ,SQLEXEC ,PASS    ,MAILP   ,XXXXXXX ,_______ ,
+     KC_VOLD ,KC_ASRP ,KC_F4   ,KC_F5   ,KC_F6   ,XXXXXXX ,BE_LCBR ,                          BE_RCBR ,TASKM   ,MAILB   ,PASS    ,MAILP   ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      KC_BRIU ,KC_ASUP ,KC_F1   ,KC_F2   ,KC_F3   ,XXXXXXX ,_______ ,_______ ,        _______ ,_______ ,DESK_L  ,DESK_R  ,LOGIN   ,PHONE   ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
@@ -634,16 +640,17 @@ qk_tap_dance_action_t tap_dance_actions[] = {
 
 // Common LED indicator
 void update_led(void) {
+    // If Jiggle Mode is activated
   if (mouse_jiggle_mode) {
         rgblight_enable_noeeprom();
         rgblight_sethsv_noeeprom(HSV_PURPLE);
   } else {
-    // Capslock priority
+    // If Capslock is activated
     if (host_keyboard_leds() & (1<<USB_LED_CAPS_LOCK)) {
             rgblight_enable_noeeprom();
             rgblight_sethsv_noeeprom(HSV_WHITE);
     } else {
-        // look layer...
+        // Check layer and show color
         switch (biton32(layer_state)) {
         case _NAV:
             rgblight_enable_noeeprom();
