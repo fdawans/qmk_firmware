@@ -42,15 +42,19 @@ Miguel Palhas layout: https://github.com/naps62/ergodox-heatmap-generator
 Xah Lee tips: http://xahlee.info/kbd/keyboard_blog.html
 
 ## Tools 
-- KeyMouse: 
+- Win Vind
 Keyboard navigation in Windows (Vimium-like)
-https://github.com/iscooool/KeyMouse
+https://github.com/pit-ray/win-vind
+
+- Code Ace Jumper
+Keyboard navigation in VSCode (Vimium-like)
+https://github.com/lucax88x/CodeAceJumper
 
 - Flow Launcher
-App Launcher / Search tool / ...
+App Launcher / Search / Web Search / Shell
 https://flow-launcher.github.io/#/
 
-- Ditto: 
+- Ditto
 Clipboard Manager
 https://ditto-cp.sourceforge.io/
 
@@ -63,3 +67,7 @@ For every key press, the keyboard will output a JSON-formatted line containing t
 This allows one to collect usage information, and to build analytics over it, such as a heat map.
 Keyboard output can be caught using hid_listen - WinHIDListen.exe: https://www.pjrc.com/teensy/hid_listen.html
 This functionality is enabled by default (via KEYLOGGER_ENABLE and AUTOLOG_ENABLE in Makefile).
+
+- KeyMouse (unused)
+Keyboard navigation in Windows (Vimium-like)
+https://github.com/iscooool/KeyMouse
