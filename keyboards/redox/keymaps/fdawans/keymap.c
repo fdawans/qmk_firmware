@@ -230,14 +230,14 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         break;
     case PASS:
         if (record->event.pressed) {
-            SEND_STRING("Bpost03"SS_TAP(X_ENTER));
+            SEND_STRING("Bpost04"SS_TAP(X_ENTER));
         } else {
         }
         break;
     case LOGIN:
     // Windows auto login
         if (record->event.pressed) {
-            SEND_STRING("u548868"SS_TAP(X_TAB)"Bpost03"SS_TAP(X_ENTER));
+            SEND_STRING("u548868"SS_TAP(X_TAB)"Bpost04"SS_TAP(X_ENTER));
         } else {
         }
         break;
@@ -435,7 +435,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,XXXXXXX ,SH_TAB  ,KC_RWIN ,KC_ESC  ,_SEL    ,_______ ,                          XXXXXXX ,CTR_PGDN,KC_PGUP ,KC_UP   ,KC_PGDN ,A_LINE  ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,ALT_TAB ,KC_TAB  ,KC_LSFT ,KC_LCTRL,KC_LALT ,BE_LCBR ,                          BE_RCBR ,CTR_PGUP,KC_LEFT ,KC_DOWN ,KC_RIGHT,A_SELEC ,_______ ,
+     _______ ,ALT_TAB ,KC_TAB  ,KC_LSFT ,KC_LCTRL,KC_LALT ,BE_LCBR ,                          BE_RCBR ,CTR_PGUP,KC_LEFT ,KC_DOWN ,KC_RIGHT,A_JUMP  ,A_SELEC ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,_UNDO   ,_REDO   ,_CUT    ,_COPY   ,_PASTE  ,_______ ,_______ ,        _______ ,_______ ,CTR_HOME,KC_HOME ,QUIT_TAB,KC_END  ,CTR_END ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
