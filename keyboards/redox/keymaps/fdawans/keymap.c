@@ -34,8 +34,8 @@
 //Shortcuts on NAV Layer or on Double Tap
 // Mac // Windows (replace CTRL by CMD)
 #define _SEL LGUI(KC_Q) // LCTL(KC_Q) // Ctrl + A in AZERTY
-#define _REDO LGUI(LSFT(KC_S)) // LCTL(KC_Y) // CMD+Shift+S or Ctrl + Y
-#define _UNDO LGUI(KC_W) // LCTL(KC_W) //Ctrl + Z in AZERTY
+#define _REDO LGUI(LSFT(KC_W)) // LCTL(KC_Y) // CMD+Shift+Z or Ctrl + Y
+#define _UNDO LGUI(KC_W) // LCTL(KC_W) //Ctrl + Z in AZERTY or CMD+Z 
 #define _COPY LGUI(KC_C) // LCTL(KC_C)
 #define _CUT LGUI(KC_X) // LCTL(KC_X)
 #define _PASTE LGUI(KC_V) // LCTL(KC_V)
@@ -57,11 +57,19 @@
 #define M_CTR OSM(MOD_LCTL)
 #define M_ALT OSM(MOD_LALT)
 
+<<<<<<< HEAD
 //Own programs
 //#define DITTO KC_PSLS // Numpad '/' to start Ditto
 //#define CHEAT KC_INS // Insert to start Cheat (unused)
 // SHORT
 #define SHORT LGUI(KC_LALT)
+=======
+// Own programs
+// #define DITTO KC_PSLS // Numpad '/' to start Ditto
+// #define CHEAT KC_INS // Insert to start Cheat (unused)
+// SHORT (Shortcat)
+#define SHORT LGUI(KC_SPC)
+>>>>>>> 3fc4fc7245aa1f9befec26a691517e9052167ee3
 
 //Change Virtual Desktops
 #define DESK_R LCTL(LWIN(KC_RIGHT))
@@ -75,13 +83,19 @@
 #define CTR_PGUP LCTL(KC_PGDN) // goes left (previous)
 #define CTR_PGDN LCTL(KC_PGUP) // goes right (next)
 // Close Tab
-#define QUIT_TAB LCTL(KC_Z) //Ctrl + W in AZERTY
+#define QUIT_TAB LGUI(KC_A) // LCTL(KC_Z) // Ctrl + W in AZERTY or CMD + W
 
+<<<<<<< HEAD
 // Quit App (Alt + F4)
 // Windows #define QUIT LALT(KC_F4)
 // Mac
 #define QUIT LGUI(KC_W)
 #define QUIT2 LGUI(KC_A)
+=======
+// Quit App 
+// Mac (CMD + Q) // Windows (Alt + F4) 
+#define QUIT LGUI(KC_A) // CMD + Q quit app // LALT(KC_F4)
+>>>>>>> 3fc4fc7245aa1f9befec26a691517e9052167ee3
 
 // Ctrl + Home / Ctrl + End
 #define CTR_HOME LCTL(KC_HOME)
@@ -104,15 +118,15 @@
 
 // Mac layout keys for AZERTY FR (different than Win AZERTY BE)
 // Mac // Windows
-#define AT FR_AT // BE_AT
-#define HASH FR_HASH // BE_HASH
-#define LESSTN FR_LABK // BE_LABK
-#define MORETN FR_RABK // BE_RABK
-#define BSLS FR_BSLS // BE_BSLS
-#define PIPE FR_PIPE // BE_PIPE
-#define EURO FR_EURO // BE_EURO
+#define AT FR_LABK // BE_AT @
+#define HASH FR_RABK // BE_HASH #
+#define LESSTN FR_AT  // BE_LABK < 
+#define MORETN FR_HASH // BE_RABK >
+#define BSLS FR_BSLS // BE_BSLS -- back slash
+#define PIPE FR_PIPE // BE_PIPE |
+#define EURO FR_EURO // BE_EURO 
 #define LBRC FR_LBRC // BE_LBRC -- left bracket
-#define RBRC FR_RBRC // BE_RBRC
+#define RBRC FR_RBRC // BE_RBRC 
 #define LCBR FR_LCBR // BE_LCBR -- left curly bracket
 #define RCBR FR_RCBR // BE_RCBR
 
@@ -440,7 +454,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      W_RIGHT ,BE_Z    ,BE_X    ,BE_C    ,BE_D    ,BE_V    ,LK_CAPS ,VS_FOCUS,        SNIP    ,LK_SYM  ,BE_K    ,BE_H    ,BE_COMM ,BE_DOT  ,BE_EACU ,_PASTE ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
-     QUIT2   ,QUIT    ,SHORT   ,LAUNCH  ,     NAV_SPC ,    CMD_ENT ,M_ALT   ,        M_CTR   ,FN_DEL  ,   SYM_BSPC ,     BE_QUES ,_SEL    ,_COPY   ,_CUT
+     QUIT    ,______  ,SHORT   ,LAUNCH  ,     NAV_SPC ,    CMD_ENT ,M_ALT   ,        M_CTR   ,FN_DEL  ,   SYM_BSPC ,     BE_QUES ,_SEL    ,_COPY   ,_CUT
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
      [_CAPS] = LAYOUT(
@@ -475,7 +489,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,XXXXXXX ,SH_TAB  ,KC_RWIN ,KC_ESC  ,_SEL    ,_______ ,                          XXXXXXX ,CTR_PGDN,KC_PGUP ,KC_UP   ,KC_PGDN ,A_LINE  ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,ALT_TAB ,KC_TAB  ,KC_LSFT ,KC_LCTRL,KC_LALT ,LCBR    ,                          RCBR    ,CTR_PGUP,KC_LEFT ,KC_DOWN ,KC_RIGHT,A_JUMP  ,A_SELEC ,
+     _______ ,ALT_TAB ,KC_TAB  ,KC_LSFT ,KC_LALT ,KC_LCTRL,LCBR    ,                          RCBR    ,CTR_PGUP,KC_LEFT ,KC_DOWN ,KC_RIGHT,A_JUMP  ,A_SELEC ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,_UNDO   ,_REDO   ,_CUT    ,_COPY   ,_PASTE  ,_______ ,_______ ,        _______ ,_______ ,CTR_HOME,KC_HOME ,QUIT_TAB,KC_END  ,CTR_END ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
