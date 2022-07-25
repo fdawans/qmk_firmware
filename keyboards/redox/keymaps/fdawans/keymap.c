@@ -24,7 +24,9 @@
 #define SYM_BSPC LT(_SYM, KC_BSPC)
 
 //Mod-tap
-#define CMD_ENT RGUI_T(KC_ENTER) //Win on Hold, Enter on Tap
+#define CMD_ENT RGUI_T(KC_ENTER) // Win/Cmd on Hold, Enter on Tap
+#define CTL_TB RCTL_T(KC_TAB) // Ctrl on Hold, Tab on Tap
+//#define ALT_SHR RALT_T(KC_ENTER) // Alt/Option on Hold, Shortcat App on Tap complex keycode, see tapdance
 //#define ALT_FLOW ALT_T(KC_PAST) //Alt on Hold, Numpad * on Tap (FLOW)
 
 // Launcher
@@ -35,7 +37,7 @@
 // Mac // Windows (replace CTRL by CMD)
 #define _SEL LGUI(KC_Q) // LCTL(KC_Q) // Ctrl + A in AZERTY
 #define _REDO LGUI(LSFT(KC_W)) // LCTL(KC_Y) // CMD+Shift+Z or Ctrl + Y
-#define _UNDO LGUI(KC_W) // LCTL(KC_W) //Ctrl + Z in AZERTY or CMD+Z 
+#define _UNDO LGUI(KC_W) // LCTL(KC_W) //Ctrl + Z in AZERTY or CMD+Z
 #define _COPY LGUI(KC_C) // LCTL(KC_C)
 #define _CUT LGUI(KC_X) // LCTL(KC_X)
 #define _PASTE LGUI(KC_V) // LCTL(KC_V)
@@ -53,44 +55,49 @@
 //One Shot Modifiers / Sticky Keys
 //Press to apply modifier for the next key
 //Hold to keep modifier on
+/* Unused
 #define M_SFT OSM(MOD_LSFT)
 #define M_CTR OSM(MOD_LCTL)
 #define M_ALT OSM(MOD_LALT)
+*/
 
 // Own programs
 // #define DITTO KC_PSLS // Numpad '/' to start Ditto
 // #define CHEAT KC_INS // Insert to start Cheat (unused)
 // SHORT (Shortcat)
-#define SHORT LGUI(KC_SPC)
+//#define SHORT LALT(KC_SPC)
 
 //Change Virtual Desktops
 #define DESK_R LCTL(LWIN(KC_RIGHT))
 #define DESK_L LCTL(LWIN(KC_LEFT))
 
 // Go to last app - (Alt + Tab)
-#define LAST_APP LALT(KC_TAB)
+#define LAST_APP LCTL(KC_TAB)
 // Go to last app & loop - (Alt + Shift + Tab)
-#define LOOP_APP LALT(LSFT(KC_TAB))
+#define LOOP_APP LCTR(LSFT(KC_TAB))
 // Next, previous, exit tab (Firefox, VSCode)
 #define CTR_PGUP LCTL(KC_PGDN) // goes left (previous)
 #define CTR_PGDN LCTL(KC_PGUP) // goes right (next)
 // Close Tab
-#define QUIT_TAB LGUI(KC_A) // LCTL(KC_Z) // Ctrl + W in AZERTY or CMD + W
+#define QUIT_TAB LGUI(KC_Z) // LCTL(KC_Z) // Ctrl + W in AZERTY or CMD + W
 
-// Quit App 
-// Mac (CMD + Q) // Windows (Alt + F4) 
+// Quit App
+// Mac (CMD + Q) // Windows (Alt + F4)
 #define QUIT LGUI(KC_A) // CMD + Q quit app // LALT(KC_F4)
 
 // Ctrl + Home / Ctrl + End
 #define CTR_HOME LCTL(KC_HOME)
 #define CTR_END LCTL(KC_END)
 
-//Task Manager & Snipping Tool
+//Task Manager & Snipping Tool (Screenshot)
 #define TASKM LCTL(LSFT(KC_ESC))
 #define SNIP LGUI(LSFT(KC_5)) // LWIN(LSFT(KC_S))
 
 // Shift + Tab
 #define SH_TAB LSFT(KC_TAB)
+
+// Alt + Tab (macro not working)
+// #define ALTTAB LGUI(KC_TAB)
 
 // Volume Up & Volume Down
 // Brightness Up & Brightness Down
@@ -104,13 +111,13 @@
 // Mac // Windows
 #define AT FR_LABK // BE_AT @
 #define HASH FR_RABK // BE_HASH #
-#define LESSTN FR_AT  // BE_LABK < 
+#define LESSTN FR_AT  // BE_LABK <
 #define MORETN FR_HASH // BE_RABK >
 #define BSLS FR_BSLS // BE_BSLS -- back slash
 #define PIPE FR_PIPE // BE_PIPE |
-#define EURO FR_EURO // BE_EURO 
+#define EURO FR_EURO // BE_EURO
 #define LBRC FR_LBRC // BE_LBRC -- left bracket
-#define RBRC FR_RBRC // BE_RBRC 
+#define RBRC FR_RBRC // BE_RBRC
 #define LCBR FR_LCBR // BE_LCBR -- left curly bracket
 #define RCBR FR_RCBR // BE_RCBR
 
@@ -161,6 +168,7 @@ enum td_keycodes {
     QUOT,
     CLR,
     SH_M,
+    SHRT,
     //EXIT,
     //AGRV
     };
@@ -425,6 +433,8 @@ void clear_finished(qk_tap_dance_state_t *state, void *user_data);
 void clear_reset(qk_tap_dance_state_t *state, void *user_data);
 void shiftm_finished(qk_tap_dance_state_t *state, void *user_data);
 void shiftm_reset(qk_tap_dance_state_t *state, void *user_data);
+void shrt_finished(qk_tap_dance_state_t *state, void *user_data);
+void shrt_reset(qk_tap_dance_state_t *state, void *user_data);
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
@@ -438,7 +448,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      W_RIGHT ,BE_Z    ,BE_X    ,BE_C    ,BE_D    ,BE_V    ,LK_CAPS ,VS_FOCUS,        SNIP    ,LK_SYM  ,BE_K    ,BE_H    ,BE_COMM ,BE_DOT  ,BE_EACU ,_PASTE ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
-     QUIT    ,______  ,SHORT   ,LAUNCH  ,     NAV_SPC ,    CMD_ENT ,M_ALT   ,        M_CTR   ,FN_DEL  ,   SYM_BSPC ,     BE_QUES ,_SEL    ,_COPY   ,_CUT
+     QUIT    ,_______ ,_______ ,LAUNCH  ,     NAV_SPC ,    CMD_ENT ,TD(SHRT),        FN_DEL  ,CTL_TB  ,   SYM_BSPC ,     BE_QUES ,_SEL    ,_COPY   ,_CUT
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
      [_CAPS] = LAYOUT(
@@ -640,6 +650,36 @@ void shiftm_reset(qk_tap_dance_state_t *state, void *user_data) {
     }
 }
 
+void shrt_finished(qk_tap_dance_state_t *state, void *user_data) {
+    switch (td_state) {
+        case SINGLE_TAP: // m
+            register_mods(MOD_BIT(KC_LALT));
+            register_code16(KC_SPC);
+            break;
+        case SINGLE_HOLD: // M
+            register_mods(MOD_BIT(KC_LALT));
+            break;
+        case DOUBLE_SINGLE_TAP:
+            register_mods(MOD_BIT(KC_LALT));
+            register_code16(KC_SPC);:
+    }
+}
+
+void shrt_reset(qk_tap_dance_state_t *state, void *user_data) {
+    switch (td_state) {
+        case SINGLE_TAP:
+            unregister_mods(MOD_BIT(KC_LALT));
+            unregister_code16(KC_SPC);
+            break;
+        case SINGLE_HOLD:
+            unregister_mods(MOD_BIT(KC_LALT));
+            break;
+        case DOUBLE_SINGLE_TAP:
+            unregister_mods(MOD_BIT(KC_LALT));
+            unregister_code16(KC_SPC);
+    }
+}
+
 /*
 void agrv_finished(qk_tap_dance_state_t *state, void *user_data) {
     td_state = cur_dance(state);
@@ -676,7 +716,8 @@ void agrv_reset(qk_tap_dance_state_t *state, void *user_data) {
 qk_tap_dance_action_t tap_dance_actions[] = {
     [QUOT] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, quot_finished, quot_reset),
     [CLR] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, clear_finished, clear_reset),
-    [SH_M] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, shiftm_finished, shiftm_reset)
+    [SH_M] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, shiftm_finished, shiftm_reset),
+    [SHRT] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, shrt_finished, shrt_reset)
     //,[EXIT] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, exit_finished, exit_reset)
     //,[AGRV] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, agrv_finished, agrv_reset)
 };
