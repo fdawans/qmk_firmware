@@ -6,7 +6,7 @@
 //for keylogging
 #include "debug.h"
 // for mac
-#include "keymap_french_mac_iso.h"
+#include "keymap_french_osx.h"
 
 // Layers
 #define _COL 0
@@ -37,7 +37,7 @@
 #define _REDO LGUI(LSFT(KC_S)) // LCTL(KC_Y) // CMD+Shift+S or Ctrl + Y
 #define _UNDO LGUI(KC_W) // LCTL(KC_W) //Ctrl + Z in AZERTY
 #define _COPY LGUI(KC_C) // LCTL(KC_C)
-#define _CUT LGUI(KC_X) // LCTL(KC_X) 
+#define _CUT LGUI(KC_X) // LCTL(KC_X)
 #define _PASTE LGUI(KC_V) // LCTL(KC_V)
 
 //One Shot Layers / Sticky Keys
@@ -60,7 +60,7 @@
 //Own programs
 //#define DITTO KC_PSLS // Numpad '/' to start Ditto
 //#define CHEAT KC_INS // Insert to start Cheat (unused)
-// SHORT 
+// SHORT
 #define SHORT LGUI(KC_LALT)
 
 //Change Virtual Desktops
@@ -79,7 +79,7 @@
 
 // Quit App (Alt + F4)
 // Windows #define QUIT LALT(KC_F4)
-// Mac 
+// Mac
 #define QUIT LGUI(KC_W)
 #define QUIT2 LGUI(KC_A)
 
@@ -98,7 +98,7 @@
 // Brightness Up & Brightness Down
 // Mac // Windows
 #define VOLUP KC__VOLUP // KC_VOLU
-#define VOLDN KC__VOLDOWN // KC_VOLD 
+#define VOLDN KC__VOLDOWN // KC_VOLD
 #define BRIUP KC_BRMU // KC_BRIU
 #define BRIDN KC_BRMD // KC_BRID
 
@@ -123,7 +123,7 @@
 #define MOUSEN LALT(KC_RBRC)
 // Keymouse Fast Mode Alt + ]
 #define MOUSEF LALT(KC_LBRC)
-*/ 
+*/
 
 // VSCode AceJump (Vimium for VSCode)
 #define A_LINE LALT(KC_E) // Alt + E for going to line popup
@@ -153,7 +153,7 @@ bool mouse_jiggle_mode = false;
 static bool is_toggled = false;
 uint32_t jiggle_timer = 0;
 
-// Variables for Alt + Tab in single key 
+// Variables for Alt + Tab in single key
 #define alt_tab_delay 1000
 bool is_alt_tab_active = false;
 uint16_t alt_tab_timer = 0;
