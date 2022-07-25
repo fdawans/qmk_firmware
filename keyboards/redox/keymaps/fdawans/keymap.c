@@ -57,19 +57,11 @@
 #define M_CTR OSM(MOD_LCTL)
 #define M_ALT OSM(MOD_LALT)
 
-<<<<<<< HEAD
-//Own programs
-//#define DITTO KC_PSLS // Numpad '/' to start Ditto
-//#define CHEAT KC_INS // Insert to start Cheat (unused)
-// SHORT
-#define SHORT LGUI(KC_LALT)
-=======
 // Own programs
 // #define DITTO KC_PSLS // Numpad '/' to start Ditto
 // #define CHEAT KC_INS // Insert to start Cheat (unused)
 // SHORT (Shortcat)
 #define SHORT LGUI(KC_SPC)
->>>>>>> 3fc4fc7245aa1f9befec26a691517e9052167ee3
 
 //Change Virtual Desktops
 #define DESK_R LCTL(LWIN(KC_RIGHT))
@@ -85,17 +77,9 @@
 // Close Tab
 #define QUIT_TAB LGUI(KC_A) // LCTL(KC_Z) // Ctrl + W in AZERTY or CMD + W
 
-<<<<<<< HEAD
-// Quit App (Alt + F4)
-// Windows #define QUIT LALT(KC_F4)
-// Mac
-#define QUIT LGUI(KC_W)
-#define QUIT2 LGUI(KC_A)
-=======
 // Quit App 
 // Mac (CMD + Q) // Windows (Alt + F4) 
 #define QUIT LGUI(KC_A) // CMD + Q quit app // LALT(KC_F4)
->>>>>>> 3fc4fc7245aa1f9befec26a691517e9052167ee3
 
 // Ctrl + Home / Ctrl + End
 #define CTR_HOME LCTL(KC_HOME)
