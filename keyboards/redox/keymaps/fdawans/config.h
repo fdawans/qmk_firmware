@@ -19,3 +19,6 @@
 #define NO_ACTION_FUNCTION
 #define DISABLE_LEADER
 #define NO_MUSIC_MODE
+
+// for secrets
+#define MACRO_TIMER 5

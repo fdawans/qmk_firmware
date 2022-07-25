@@ -23,3 +23,9 @@ CONSOLE_ENABLE = yes
 endif
 
 OPT_DEFS += -DUSER_PRINT
+
+ifneq ($(strip $(NO_SECRETS)), yes)
+    ifneq ("$(wildcard $(USER_PATH)/secrets.c)","")
+        SRC += secrets.c
+    endif
+endif

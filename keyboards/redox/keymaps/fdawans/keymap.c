@@ -1,4 +1,3 @@
-
 #include QMK_KEYBOARD_H
 //for keymap
 #include "keymap_belgian.h"
@@ -150,8 +149,15 @@ enum custom_keycodes {
     VS_FOCUS,
     ALT_TAB,
     JIGGLER,
-    SQLEXEC
+    SQLEXEC,
+    SECRET1,
+    SECRET2
 };
+
+__attribute__ ((weak))
+bool process_record_secrets(uint16_t keycode, keyrecord_t *record) {
+  return true;
+}
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
@@ -230,14 +236,14 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         break;
     case PASS:
         if (record->event.pressed) {
-            SEND_STRING("Bpost04"SS_TAP(X_ENTER));
+            SEND_STRING("Bpost05"SS_TAP(X_ENTER));
         } else {
         }
         break;
     case LOGIN:
     // Windows auto login
         if (record->event.pressed) {
-            SEND_STRING("u548868"SS_TAP(X_TAB)"Bpost04"SS_TAP(X_ENTER));
+            SEND_STRING("u548868"SS_TAP(X_TAB)"Bpost05"SS_TAP(X_ENTER));
         } else {
         }
         break;
@@ -358,7 +364,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         break;
     */
 }
-  return true;
+  return process_record_secrets(keycode, record);
 };
 
 
@@ -444,7 +450,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   ),
      [_FN] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
-     _______ ,XXXXXXX ,KC_F10  ,KC_F11  ,KC_F12  ,XXXXXXX ,                                            XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,_______ ,
+     _______ ,XXXXXXX ,KC_F10  ,KC_F11  ,KC_F12  ,XXXXXXX ,                                            XXXXXXX ,SECRET1 ,SECRET2 ,XXXXXXX ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      KC_VOLU ,RGB_TOG ,KC_F7   ,KC_F8   ,KC_F9   ,XXXXXXX ,XXXXXXX ,                          XXXXXXX ,XXXXXXX ,SQLEXEC ,USER    ,JIGGLER ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
