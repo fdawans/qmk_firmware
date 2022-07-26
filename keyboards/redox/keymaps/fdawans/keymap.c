@@ -74,6 +74,8 @@
 // Go to last app - (Alt + Tab)
 // Windows // Mac
 #define LAST_APP LGUI(KC_TAB) // LCTL(KC_TAB)
+// Go to last app & loop - (Alt + Shift + Tab)
+#define LOOP_APP LCTR(LSFT(KC_TAB))
 
 // Go to Switch Windows // Via Raycast: CMD + @
 #define SWITCH LGUI(FR_LABK)
@@ -84,14 +86,6 @@
 #define CMD3 LGUI(KC_3)
 #define CMD4 LGUI(KC_4)
 #define CMD5 LGUI(KC_5)
-
-// Go to last app & loop - (Alt + Shift + Tab)
-#define LOOP_APP LCTR(LSFT(KC_TAB))
-// Next, previous, exit tab (Firefox, VSCode)
-#define CTR_PGUP LCTL(KC_PGDN) // goes left (previous)
-#define CTR_PGDN LCTL(KC_PGUP) // goes right (next)
-// Close Tab
-#define QUIT_TAB LGUI(KC_Z) // LCTL(KC_Z) // Ctrl + W in AZERTY or CMD + W
 
 // Quit App
 // Mac (CMD + Q) // Windows (Alt + F4)
@@ -140,6 +134,11 @@
 #define WRIGHT LCTL(LALT(KC_RIGHT))
 #define WDLEFT LGUI(LCTL(LALT(KC_LEFT)))
 #define WDRIGHT LGUI(LCTL(LALT(KC_LEFT)))
+
+// Mac & Windows Tab Management (Safari/Firefox, VSCode)
+#define TBLEFT LGUI(LALT(KC_LEFT)) // LCTL(KC_PGDN) // goes left (previous)
+#define TBRIGHT LGUI(LALT(KC_RIGHT)) // LCTL(KC_PGUP) // goes right (next)
+#define TBQUIT LGUI(KC_Z) // LCTL(KC_Z) // Ctrl + W in AZERTY or CMD + W
 
 /*
 // Keymouse Normal Mode Alt + [ (replaced by Win Vind)
@@ -500,11 +499,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
      _______ ,_______ ,_______ ,_______ ,_______ ,XXXXXXX                                             ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,XXXXXXX ,LAST_APP,KC_RGUI ,KC_ESC  ,_SEL    ,_______ ,                          XXXXXXX ,CTR_PGDN,KC_PGUP ,KC_UP   ,KC_PGDN ,XXXXXXX ,_______ ,
+     _______ ,XXXXXXX ,LAST_APP,KC_RGUI ,KC_ESC  ,_SEL    ,_______ ,                          XXXXXXX ,KC_PGUP ,KC_HOME ,KC_UP   ,KC_END  ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,ALT_TAB ,KC_TAB  ,KC_LSFT ,KC_LALT ,KC_LCTRL,LCBR    ,                          RCBR    ,CTR_PGUP,KC_LEFT ,KC_DOWN ,KC_RIGHT,XXXXXXX ,_______ ,
+     _______ ,ALT_TAB ,KC_TAB  ,KC_LSFT ,KC_LALT ,KC_LCTRL,LCBR    ,                          RCBR    ,KC_PGDN ,KC_LEFT ,KC_DOWN ,KC_RIGHT,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,_UNDO   ,_REDO   ,_CUT    ,_COPY   ,_PASTE  ,_______ ,_______ ,        _______ ,_______ ,CTR_HOME,KC_HOME ,QUIT_TAB,KC_END  ,CTR_END ,_______ ,
+     _______ ,_UNDO   ,_REDO   ,_CUT    ,_COPY   ,_PASTE  ,_______ ,_______ ,        _______ ,_______ ,XXXXXXX ,TBLEFT  ,TBQUIT  ,TBRIGHT ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
      _______ ,XXXXXXX ,XXXXXXX ,XXXXXXX ,     _______     ,_______ ,_______ ,        _______ ,_______ ,    _______      ,_______ ,_______ ,XXXXXXX ,_______
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
