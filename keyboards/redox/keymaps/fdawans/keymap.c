@@ -29,9 +29,8 @@
 //#define ALT_SHR RALT_T(KC_ENTER) // Alt/Option on Hold, Shortcat App on Tap complex keycode, see tapdance
 //#define ALT_FLOW ALT_T(KC_PAST) //Alt on Hold, Numpad * on Tap (FLOW)
 
-// Launcher
-// #define LAUNCH KC_PAST //Numpad * on Tap/Hold (FLOW)
-#define LAUNCH LGUI(KC_SPC)
+// Launcher (Raycast on Mac, Flow on PC)
+#define LAUNCH LGUI(KC_SPC) //  KC_PAST //Numpad * on Tap/Hold (FLOW)
 
 //Shortcuts on NAV Layer or on Double Tap
 // Mac // Windows (replace CTRL by CMD)
@@ -61,9 +60,6 @@
 #define M_ALT OSM(MOD_LALT)
 */
 
-// Own programs
-// #define DITTO KC_PSLS // Numpad '/' to start Ditto
-// #define CHEAT KC_INS // Insert to start Cheat (unused)
 // SHORT (Shortcat)
 //#define SHORT LALT(KC_SPC)
 
@@ -141,21 +137,11 @@
 #define TBQUIT LGUI(KC_Z) // LCTL(KC_Z) // Ctrl + W in AZERTY or CMD + W
 
 /*
-// Keymouse Normal Mode Alt + [ (replaced by Win Vind)
-// NOT WORKING - issue with EN/BE keycodes
-#define MOUSEN LALT(KC_RBRC)
-// Keymouse Fast Mode Alt + ]
-#define MOUSEF LALT(KC_LBRC)
-
 VSCode AceJump (Vimium for VSCode)
 #define A_LINE LALT(KC_E) // Alt + E for going to line popup
 #define A_MULTI LALT(KC_SCLN) // Alt + M for jumping to multiple keys popup
 #define A_SELEC LALT(KC_S) // Alt + S for selecting until key popup
 #define A_JUMP LALT(KC_J) // Alt + J for jumping to key popup
-
-// Win Vind (Vimium for Windows UI)
-#define W_LEFT LCTL(LALT(KC_Z)) // Ctrl + Alt + BE_W for left mouse click
-#define W_RIGHT LCTL(LALT(KC_X)) // Ctrl + Alt + BE_X for right mouse click
 */
 
 //Delay on Windows Key
