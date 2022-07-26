@@ -352,11 +352,12 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         break;
 
     case ALT_TAB:
-    // Single key alt + tab
+    // Single key alt + tab 
+    // KC_LALT on Windows / KC_LGUI on Mac
       if (record->event.pressed) {
         if (!is_alt_tab_active) {
           is_alt_tab_active = true;
-          register_code(KC_LALT);
+          register_code(KC_LGUI);
         }
         alt_tab_timer = timer_read();
         register_code(KC_TAB);
@@ -783,7 +784,7 @@ uint32_t layer_state_set_user(uint32_t state) {
 void matrix_scan_user(void) {
       if (is_alt_tab_active) {
     if (timer_elapsed(alt_tab_timer) > alt_tab_delay) {
-      unregister_code(KC_LALT);
+      unregister_code(KC_LGUI);  //KC_LALT on Windows
       is_alt_tab_active = false;
     }
   }
