@@ -6,7 +6,7 @@
 //for keylogging
 #include "debug.h"
 // for mac
-#include "keymap_french_osx.h"
+#include "keymap_french_mac_iso.h"
 
 // Layers
 #define _COL 0
@@ -29,11 +29,51 @@
 //#define ALT_SHR RALT_T(KC_ENTER) // Alt/Option on Hold, Shortcat App on Tap complex keycode, see tapdance
 //#define ALT_FLOW ALT_T(KC_PAST) //Alt on Hold, Numpad * on Tap (FLOW)
 
+// App Shortcuts
 // Launcher (Raycast on Mac, Flow on PC)
 #define LAUNCH LGUI(KC_SPC) //  KC_PAST //Numpad * on Tap/Hold (FLOW)
-
 // Shortcat: OPTION+SPACE
 #define SHORT LALT(KC_SPC)
+// VSCode
+#define VSCODE LALT(KC_V)
+// Outlook
+#define OUTLOOK LALT(KC_O)
+// Slack
+#define SLACK LALT(KC_S)
+// Excel
+#define EXCEL LALT(KC_E)
+// Task Manager Windows -- to update
+#define TASKM LCTL(LSFT(KC_ESC))
+// Snipping Tool (Screenshot)
+#define SNIP LGUI(LSFT(KC_5)) // LWIN(LSFT(KC_S))
+// Safari
+#define SAFARI LGUI(KC_I)
+// Onenote
+#define ONENOTE LGUI(KC_N) 
+// Floating Note
+#define QCKNOTE LGUI(KC_M)
+
+// VSCode Shortcuts
+// Command Palette - CMD+SHIFT+P
+#define VS_CMD LGUI(LSFT(KC_P))
+// Format Document - SHIFT+OPTION+F
+#define VS_FRMT LALT(LSFT(KC_F))
+// Run dbt model - CTRL+OPTION+R
+#define VS_RUN LCTL(LALT(KC_R))
+// Expand Selection
+#define VS_EXPL LCTL(LSFT(KC_LEFT))
+#define VS_EXPR LCTL(LSFT(KC_RIGHT))
+// Navigation
+#define VS_EXP LGUI(LSFT(KC_E)) // explore
+#define VS_GIT LGUI(LSFT(KC_G)) // git 
+#define VS_SRCH LGUI(LSFT(KC_F)) // search
+#define VS_SIDE LGUI(KC_B) // sidebar (show/hide)
+#define VS_TERM LCTL(KC_NUHS) // terminal
+#define VS_PROB LGUI(LSFT(KC_M)) // problems
+// Toggle Line comment
+#define VS_COMLN LGUI(LSFT(KC_DOT))
+// Toggle comment Block - SHIFT+OPTION+A 
+#define VS_COMBK LALT(LSFT(KC_Q))
 
 //Shortcuts on NAV Layer or on Double Tap
 // Mac // Windows (replace CTRL by CMD)
@@ -71,12 +111,12 @@
 // Windows // Mac
 #define LAST_APP LGUI(KC_TAB) // LCTL(KC_TAB)
 // Go to last app & loop - (Alt + Shift + Tab)
-#define LOOP_APP LCTR(LSFT(KC_TAB))
+#define LOOP_APP LCTL(LSFT(KC_TAB))
 
 // Go to Switch Windows // Via Raycast: CMD + @
 // #define SWITCH LGUI(FR_LABK)
 
-// Replacement for ALT/CMD+TAB
+// Replacement for ALT/CMD+TAB - Choose Tab within Window
 #define CMD1 LGUI(KC_1)
 #define CMD2 LGUI(KC_2)
 #define CMD3 LGUI(KC_3)
@@ -90,10 +130,6 @@
 // Ctrl + Home / Ctrl + End
 #define CTR_HOME LCTL(KC_HOME)
 #define CTR_END LCTL(KC_END)
-
-//Task Manager & Snipping Tool (Screenshot)
-#define TASKM LCTL(LSFT(KC_ESC))
-#define SNIP LGUI(LSFT(KC_5)) // LWIN(LSFT(KC_S))
 
 // Shift + Tab & Shift + Enter
 #define SH_TAB LSFT(KC_TAB)
@@ -145,13 +181,6 @@ VSCode AceJump (Vimium for VSCode)
 #define A_JUMP LALT(KC_J) // Alt + J for jumping to key popup
 */
 
-// VSCode Shortcuts
-// Command Palette - CMD+SHIFT+P
-#define VS_CMD LGUI(LSFT(KC_P))
-// Command Code Block - SHIFT+OPTION+A
-#define VS_BLK LALT(LSFT(KC_Q))
-// Format Document - SHIFT+OPTION+F
-#define VS_FRMT LALT(LSFT(KC_F))
 
 //Delay on Windows Key
 //#define M_WIN OSM(MOD_LGUI)
@@ -172,7 +201,7 @@ static bool is_toggled = false;
 uint32_t jiggle_timer = 0;
 
 // Variables for Alt + Tab in single key
-#define alt_tab_delay 1000
+#define alt_tab_delay 600
 bool is_alt_tab_active = false;
 uint16_t alt_tab_timer = 0;
 
@@ -189,16 +218,10 @@ enum td_keycodes {
 // Custom keycodes - only for macros
 enum custom_keycodes {
     USER = SAFE_RANGE,
-    MAILP,
-    MAILB,
     ETREM,
     UCIRC,
     ECIRC,
     OCIRC,
-    PASS,
-    PHONE,
-    LOGIN,
-    //MINI,
     VS_FOCUS,
     ALT_TAB,
     JIGGLER,
@@ -265,48 +288,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 #endif
 
     switch (keycode) {
-    case USER:
-    // User name
-        if (record->event.pressed) {
-            SEND_STRING("u548868");
-        } else {
-        }
-        break;
-    case MAILP:
-    // Personal email
-    // Press alt then key 2 on qwerty then release alt to get @ on azerty BE
-        if (record->event.pressed) {
-            SEND_STRING("info"SS_DOWN(X_RALT)SS_TAP(X_2)SS_UP(X_RALT)"floriandawans.com");
-        } else {
-        }
-        break;
-    case MAILB:
-    // Business email
-        if (record->event.pressed) {
-            SEND_STRING("florian.dawans"SS_DOWN(X_RALT)SS_TAP(X_2)SS_UP(X_RALT)"bpost.be");
-        } else {
-        }
-        break;
-    case PASS:
-        if (record->event.pressed) {
-            SEND_STRING("Bpost05"SS_TAP(X_ENTER));
-        } else {
-        }
-        break;
-    case LOGIN:
-    // Windows auto login
-        if (record->event.pressed) {
-            SEND_STRING("u548868"SS_TAP(X_TAB)"Bpost05"SS_TAP(X_ENTER));
-        } else {
-        }
-        break;
-    case PHONE:
-    // Phone number
-        if (record->event.pressed) {
-            SEND_STRING("0494781375");
-        } else {
-        }
-        break;
     case ETREM:
     // ë on a single key
         if (record->event.pressed) {
@@ -454,15 +435,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [_COL] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
-     TD(CLR) ,_______ ,_______ ,TD(QUOT),_______ ,BE_UNDS ,                                            BE_MINS ,_______ ,BE_SLSH ,_______ ,_______ ,CMD1    ,
+     TD(CLR) ,BE_1    ,BE_2    ,BE_3    ,BE_4    ,BE_5    ,                                            BE_6    ,BE_7    ,BE_8    ,BE_9    ,BE_0    ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,BE_Q    ,BE_W    ,BE_F    ,BE_P    ,BE_B    ,BE_PLUS ,                          BE_EQL  ,BE_J    ,BE_L    ,BE_U    ,BE_Y    ,BE_EGRV ,CMD2    ,
+     SLACK   ,BE_Q    ,BE_W    ,BE_F    ,BE_P    ,BE_B    ,_______ ,                          _______ ,BE_J    ,BE_L    ,BE_U    ,BE_Y    ,BE_EGRV ,EXCEL   ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     SHORT   ,BE_A    ,BE_R    ,BE_S    ,BE_T    ,BE_G    ,BE_LPRN ,                          BE_RPRN ,TD(SH_M),BE_N    ,BE_E    ,BE_I    ,BE_O    ,CMD3    ,
+     SHORT   ,BE_A    ,BE_R    ,BE_S    ,BE_T    ,BE_G    ,BE_LPRN ,                          BE_RPRN ,TD(SH_M),BE_N    ,BE_E    ,BE_I    ,BE_O    ,VSCODE  ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_LSFT ,BE_Z    ,BE_X    ,BE_C    ,BE_D    ,BE_V    ,LK_CAPS ,VS_FRMT ,        SNIP    ,LK_SYM  ,BE_K    ,BE_H    ,BE_COMM ,BE_DOT  ,BE_EACU ,CMD4    ,
+     SAFARI  ,BE_Z    ,BE_X    ,BE_C    ,BE_D    ,BE_V    ,LK_CAPS ,QCKNOTE ,        SNIP    ,LK_SYM  ,BE_K    ,BE_H    ,BE_COMM ,BE_DOT  ,BE_EACU ,OUTLOOK ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
-     QUIT    ,_______ ,_______ ,LAUNCH  ,     NAV_SPC     ,CMD_ENT ,VS_CMD  ,        CTL_TB  ,FN_DEL  ,    SYM_BSPC     ,BE_QUES ,_SEL    ,_COPY   ,CMD5
+     QUIT    ,_______ ,_______ ,LAUNCH  ,     NAV_SPC     ,CMD_ENT ,KC_LALT ,        CTL_TB  ,FN_DEL  ,    SYM_BSPC     ,BE_QUES ,KC_LSFT ,_______ ,ONENOTE
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
      [_CAPS] = LAYOUT(
@@ -475,27 +456,27 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,S(BE_Z) ,S(BE_X) ,S(BE_C) ,S(BE_D) ,S(BE_V) ,_______ ,_______,         _______ ,_______ ,S(BE_K) ,S(BE_H) ,BE_COMM ,BE_DOT  ,BE_EACU ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
-     _______ ,_______ ,_______ ,_______ ,     _______     , _______ ,_______ ,        _______ ,_______ ,    _______     ,_______ ,_______ ,_______ ,_______
+     _______ ,_______ ,_______ ,_______ ,     _______     ,_______ ,_______ ,        _______ ,_______ ,    _______      ,_______ ,_______ ,_______ ,_______
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
    [_SYM] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
-     _______ ,_______ ,_______ ,BE_SLSH ,_______ ,_______                                             ,_______ ,_______ ,BSLS    ,_______ ,_______ ,_______ ,
+     _______ ,CMD1    ,CMD2    ,CMD3    ,CMD4    ,CMD5                                                ,_______ ,_______ ,_______ ,_______ ,_______ ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,BE_AMP  ,BE_7    ,BE_8    ,BE_9    ,BE_MINS ,_______ ,                          _______ ,AT      ,HASH    ,BE_UGRV ,UCIRC   ,ETREM   ,_______ ,
+     _______ ,BE_AMPR  ,BE_DQUO ,BE_QUOT ,BE_SLSH ,FR_LSQU ,_______ ,                          _______ ,AT      ,HASH    ,BE_UGRV ,UCIRC   ,ETREM   ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,BE_AGRV ,BE_4    ,BE_5    ,BE_6    ,BE_PLUS ,LBRC    ,                          RBRC    ,BE_DLR  ,BE_CCED ,EURO    ,BE_EXLM ,OCIRC   ,_______ ,
+     _______ ,BE_AGRV ,BE_PLUS ,BE_EQL  ,BE_UNDS ,BE_MINS ,LBRC    ,                          RBRC    ,BE_DLR  ,BE_CCED ,EURO    ,BE_EXLM ,OCIRC   ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,BE_ASTR ,BE_1    ,BE_2    ,BE_3    ,BE_PERC ,_______ ,_______ ,        _______ ,_______ ,LESSTN  ,MORETN  ,BE_SCLN ,BE_COLN ,ECIRC   ,_______ ,
+     _______ ,BE_ASTR ,BSLS    ,_______ ,_______ ,BE_PERC ,_______ ,_______ ,        _______ ,_______ ,LESSTN  ,MORETN  ,BE_SCLN ,BE_COLN ,ECIRC   ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
-     _______ ,BE_COMM ,BE_DOT  ,BE_0    ,     _______     ,_______ ,_______ ,        _______ ,_______ ,    _______      ,PIPE    ,_______ ,_______ ,_______
+     _______ ,_______ ,_______ ,_______ ,     _______     ,_______ ,_______ ,        _______ ,_______ ,    _______      ,PIPE    ,BSLS    ,_______ ,_______
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
      [_NAV] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
      _______ ,_______ ,_______ ,_______ ,_______ ,XXXXXXX                                             ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,XXXXXXX ,LAST_APP,KC_RGUI ,KC_ESC  ,_SEL    ,_______ ,                          XXXXXXX ,KC_PGUP ,KC_HOME ,KC_UP   ,KC_END  ,XXXXXXX ,_______ ,
+     _______ ,SH_ENT  ,SH_TAB  ,KC_RGUI ,KC_ESC  ,_SEL    ,_______ ,                          XXXXXXX ,KC_PGUP ,KC_HOME ,KC_UP   ,KC_END  ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,ALT_TAB ,KC_TAB  ,KC_LSFT ,KC_LALT ,KC_LCTRL,LCBR    ,                          RCBR    ,KC_PGDN ,KC_LEFT ,KC_DOWN ,KC_RIGHT,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
@@ -506,13 +487,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   ),
      [_FN] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
-     _______ ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,                                            XXXXXXX ,SECRET1 ,SECRET2 ,XXXXXXX ,XXXXXXX ,_______ ,
+     _______ ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,                                            XXXXXXX ,SECRET1 ,SECRET2 ,XXXXXXX ,XXXXXXX ,JIGGLER ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     VOLUP   ,RGB_TOG ,XXXXXXX ,WMAX    ,XXXXXXX ,XXXXXXX ,XXXXXXX ,                          XXXXXXX ,XXXXXXX ,SQLEXEC ,USER    ,JIGGLER ,XXXXXXX ,_______ ,
+     VOLUP   ,RGB_TOG ,WLEFT   ,WMAX    ,WRIGHT  ,XXXXXXX ,XXXXXXX ,                          XXXXXXX ,VS_EXP  ,VS_TERM ,VS_PROB ,_______ ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     VOLDN   ,KC_ASRP ,WLEFT   ,WFULL   ,WRIGHT  ,XXXXXXX ,LCBR    ,                          RCBR    ,TASKM   ,MAILB   ,PASS    ,MAILP   ,XXXXXXX ,_______ ,
+     VOLDN   ,KC_ASRP ,VS_FRMT ,VS_RUN  ,VS_CMD  ,XXXXXXX ,LCBR    ,                          RCBR    ,VS_SRCH ,VS_EXPL ,VS_SIDE ,VS_EXPR ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     BRIUP   ,KC_ASUP ,WDLEFT  ,XXXXXXX ,WDRIGHT ,XXXXXXX ,_______ ,_______ ,        _______ ,_______ ,DESK_L  ,DESK_R  ,LOGIN   ,PHONE   ,XXXXXXX ,_______ ,
+     BRIUP   ,KC_ASUP ,WDLEFT  ,WFULL   ,WDRIGHT ,XXXXXXX ,_______ ,_______ ,        _______ ,_______ ,VS_GIT  ,VS_COMLN,VS_COMBK,_______ ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
      BRIDN   ,KC_ASDN ,XXXXXXX ,XXXXXXX ,     _______     ,_______ ,_______ ,        _______ ,_______ ,    _______      ,XXXXXXX ,XXXXXXX ,_______ ,_______
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
