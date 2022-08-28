@@ -15,139 +15,109 @@
 #define _NAV 3
 #define _FN 4
 
-//Used for _SYM Layer (Lock Numbers) & _FN Layer (Lock Function Keys)
-//#define TAPPING_TOGGLE 1
-
-//Activate Layer on Hold, Press Space on Tap //Backspace: KC_BSPC
+// Activate Layer on Hold, Press Space on Tap //Backspace: KC_BSPC
 #define NAV_SPC LT(_NAV, KC_SPC)
 #define FN_DEL LT(_FN, KC_DEL)
 #define SYM_BSPC LT(_SYM, KC_BSPC)
 
-//Mod-tap
-#define CMD_ENT RGUI_T(KC_ENTER) // Win/Cmd on Hold, Enter on Tap
-#define CTL_TB RCTL_T(KC_TAB) // Ctrl on Hold, Tab on Tap
-//#define ALT_SHR RALT_T(KC_ENTER) // Alt/Option on Hold, Shortcat App on Tap complex keycode, see tapdance
-//#define ALT_FLOW ALT_T(KC_PAST) //Alt on Hold, Numpad * on Tap (FLOW)
-
-// App Shortcuts
-// Launcher (Raycast on Mac, Flow on PC)
-#define LAUNCH LGUI(KC_SPC) //  KC_PAST //Numpad * on Tap/Hold (FLOW)
-// Shortcat: OPTION+SPACE
-#define SHORT LALT(KC_SPC)
-// VSCode
-#define VSCODE LALT(KC_V)
-// Outlook
-#define OUTLOOK LALT(KC_O)
-// Slack
-#define SLACK LALT(KC_S)
-// Excel
-#define EXCEL LALT(KC_E)
-// Task Manager Windows -- to update
-#define TASKM LCTL(LSFT(KC_ESC))
-// Snipping Tool (Screenshot)
-#define SNIP LGUI(LSFT(KC_5)) // LWIN(LSFT(KC_S))
-// Safari
-#define SAFARI LGUI(KC_I)
-// Onenote
-#define ONENOTE LGUI(KC_N) 
-// Floating Note
-#define QCKNOTE LGUI(KC_M)
-
-// VSCode Shortcuts
-// Command Palette - CMD+SHIFT+P
-#define VS_CMD LGUI(LSFT(KC_P))
-// Format Document - SHIFT+OPTION+F
-#define VS_FRMT LALT(LSFT(KC_F))
-// Run dbt model - CTRL+OPTION+R
-#define VS_RUN LCTL(LALT(KC_R))
-// Expand Selection
-#define VS_EXPL LCTL(LSFT(KC_LEFT))
-#define VS_EXPR LCTL(LSFT(KC_RIGHT))
-// Navigation
-#define VS_EXP LGUI(LSFT(KC_E)) // explore
-#define VS_GIT LGUI(LSFT(KC_G)) // git 
-#define VS_SRCH LGUI(LSFT(KC_F)) // search
-#define VS_SIDE LGUI(KC_B) // sidebar (show/hide)
-#define VS_TERM LCTL(KC_NUHS) // terminal
-#define VS_PROB LGUI(LSFT(KC_M)) // problems
-// Toggle Line comment
-#define VS_COMLN LGUI(LSFT(KC_DOT))
-// Toggle comment Block - SHIFT+OPTION+A 
-#define VS_COMBK LALT(LSFT(KC_Q))
-
-//Shortcuts on NAV Layer or on Double Tap
-// Mac // Windows (replace CTRL by CMD)
-#define _SEL LGUI(KC_Q) // LCTL(KC_Q) // Ctrl + A in AZERTY
-#define _REDO LGUI(LSFT(KC_W)) // LCTL(KC_Y) // CMD+Shift+Z or Ctrl + Y
-#define _UNDO LGUI(KC_W) // LCTL(KC_W) //Ctrl + Z in AZERTY or CMD+Z
-#define _COPY LGUI(KC_C) // LCTL(KC_C)
-#define _CUT LGUI(KC_X) // LCTL(KC_X)
-#define _PASTE LGUI(KC_V) // LCTL(KC_V)
-
-//One Shot Layers / Sticky Keys
-//Press to switch layer for the next key
-//Hold to keep layer on
-//#define M_SYM OSL(_SYM)
-//#define M_FN OSL(_FN)
-
-//Switch to layer and stay on it until key is press again
+// Lock layers
 #define LK_CAPS TG(_CAPS)
 #define LK_SYM TG(_SYM)
 
-//One Shot Modifiers / Sticky Keys
-//Press to apply modifier for the next key
-//Hold to keep modifier on
-/* Unused
-#define M_SFT OSM(MOD_LSFT)
-#define M_CTR OSM(MOD_LCTL)
-#define M_ALT OSM(MOD_LALT)
-*/
+// Mod-tap (Mod with simple key only)
+#define CMD_ENT RGUI_T(KC_ENTER) // Win/Cmd on Hold, Enter on Tap
+#define CTL_TB RCTL_T(KC_TAB) // Ctrl on Hold, Tab on Tap
 
-//Change Virtual Desktops
-#define DESK_R LCTL(LWIN(KC_RIGHT))
-#define DESK_L LCTL(LWIN(KC_LEFT))
+// One Shot Key (no need to hold)
+#define ALT OSM(MOD_LALT)
 
-// Go to last app - (Alt + Tab)
-// Windows // Mac
-#define LAST_APP LGUI(KC_TAB) // LCTL(KC_TAB)
-// Go to last app & loop - (Alt + Shift + Tab)
-#define LOOP_APP LCTL(LSFT(KC_TAB))
+// App Shortcuts
+#define LAUNCH LGUI(KC_SPC) //  KC_PAST //Numpad * on Tap/Hold (FLOW) // Launcher (Raycast on Mac, Flow on PC)
+#define SHORT LALT(KC_SPC) // Shortcat: OPTION+SPACE
+#define VSCODE LALT(KC_V) // VSCode
+#define OUTLOOK LALT(KC_O) // Outlook
+#define SLACK LALT(KC_S) // Slack
+#define EXCEL LALT(KC_E) // Excel
+#define TASKM LCTL(LSFT(KC_ESC)) // Task Manager Windows -- to update
+#define SNIP LGUI(LSFT(KC_5)) // LWIN(LSFT(KC_S)) // Snipping Tool (Screenshot)
+#define SAFARI LALT(KC_I) // Safari
+#define ONENOTE LALT(KC_N) // Onenote
+#define QCKNOTE LALT(KC_M) // Floating Note
+#define FINDER LALT(KC_P) // Finder
+#define SEARCH LALT(KC_F) // Search Files
+#define GOOGLE LALT(KC_G) // Search Google
+#define CLIPBD LALT(KC_C) // Clipboard
+#define SPOTIFY LALT(KC_K) // Spotify
+#define GOTOBAR LGUI(KC_K) // CommandPalette (changed) + Slack bar (default) + Safari bar (changed)
+#define VS_SIDE LGUI(KC_DOT) // sidebar (show/hide) - remapped to CMD + ; // Also slack show/hide right bar - CMD + DOT (;)
 
-// Go to Switch Windows // Via Raycast: CMD + @
-// #define SWITCH LGUI(FR_LABK)
+// VSCode Shortcuts
+#define VS_FRMT LALT(LSFT(KC_F)) // Format Document - SHIFT+OPTION+F
+#define VS_RUN LCTL(LALT(KC_R)) // Run dbt model - CTRL+OPTION+R
+#define VS_SHNK LCTL(LSFT(KC_LEFT)) // Shrink
+#define VS_EXPD LCTL(LSFT(KC_RIGHT)) // Expand
+#define VS_EXP LGUI(LSFT(KC_E)) // explore
+#define VS_GIT LGUI(LSFT(KC_G)) // git 
+#define VS_SRCH LGUI(LSFT(KC_F)) // search
+#define VS_TERM LCTL(KC_NUHS) // terminal
+#define VS_PROB LGUI(LSFT(KC_M)) // problems
+#define VS_COMBK LALT(LSFT(KC_Q)) // Toggle comment Block - SHIFT+OPTION+A 
+#define VS_COMLN LGUI(LSFT(KC_DOT)) // Toggle Line comment
+#define VS_SPLIT LGUI(LALT(LSFT(LCTL(KC_DOT)))) // Split Editor : CTRL SHIFT OPTION CMD + : Move between editors - Use move to right/left tab on NAV layer
+#define VS_FILE LGUI(KC_P) // Go to file
+#define VS_ALL LGUI(KC_L) // Multi-cursor: Select all occurrences
+#define VS_NEXT LGUI(KC_D) // Multi-cursor: Select next occurrence
+#define VS_SKIP LGUI(KC_H) // Multi-cursor: Skip next occurrence (changed in VSCode)
+#define VS_UNDO LGUI(KC_U) // Multi-cursor: Undo last occurrence
+#define VS_LINE LCTL(KC_G) // Go to line
+
+//Shortcuts on NAV Layer
+#define SEL LGUI(KC_Q) // LCTL(KC_Q) // Ctrl + A in AZERTY
+#define REDO LGUI(LSFT(KC_W)) // LCTL(KC_Y) // CMD+Shift+Z or Ctrl + Y
+#define UNDO LGUI(KC_W) // LCTL(KC_W) //Ctrl + Z in AZERTY or CMD+Z
+#define COPY LGUI(KC_C) // LCTL(KC_C)
+#define CUT LGUI(KC_X) // LCTL(KC_X)
+#define PASTE LGUI(KC_V) // LCTL(KC_V)
+#define PASTEX LGUI(LALT(LSFT(KC_V))) // Paste text only - for Mac
+#define TOP LGUI(KC_UP) // Top of page
+#define BOTTOM LGUI(KC_DOWN) // Bottom of page
+#define START LGUI(KC_LEFT) //  Start of row
+#define END LGUI(KC_RIGHT) // End of row
+#define SH_TAB LSFT(KC_TAB) // Shift + Tab (remove tab)
+#define SH_ENT LSFT(KC_ENTER) // Shift + Enter (new line)
+#define LASTAPP LGUI(KC_TAB) // LCTL(KC_TAB) // Go to last app (or Window)
+#define QUITAPP LGUI(KC_A) // CMD + Q quit app // LALT(KC_F4)
+// Mac & Windows Tab Management (Safari/Firefox, VSCode)
+#define LEFTTAB LGUI(LALT(KC_LEFT)) // LCTL(KC_PGDN) // goes left (previous)
+#define RIGHTTAB LGUI(LALT(KC_RIGHT)) // LCTL(KC_PGUP) // goes right (next)
+#define QUITTAB LGUI(KC_Z) // LCTL(KC_Z) // Ctrl + W in AZERTY or CMD + W
+
+// Loop Windows of the same app (Mac only) 
+// Not useful with ALTTAB software - shows App Windows separately
+// #define LOOP_WIN LGUI(KC_GRV) // CMD + @
 
 // Replacement for ALT/CMD+TAB - Choose Tab within Window
-#define CMD1 LGUI(KC_1)
-#define CMD2 LGUI(KC_2)
-#define CMD3 LGUI(KC_3)
+#define CMD1 LGUI(KC_1) // Tab 1
+#define CMD2 LGUI(KC_2) // Tab 2
+#define CMD3 LGUI(KC_3) // etc...
 #define CMD4 LGUI(KC_4)
 #define CMD5 LGUI(KC_5)
 
-// Quit App
-// Mac (CMD + Q) // Windows (Alt + F4)
-#define QUIT LGUI(KC_A) // CMD + Q quit app // LALT(KC_F4)
+// Mac Window Management
+#define WMAX LCTL(LALT(KC_UP))
+#define WFULL LCTL(LALT(KC_DOWN))
+#define WLEFT LCTL(LALT(KC_LEFT))
+#define WRIGHT LCTL(LALT(KC_RIGHT))
+#define WDLEFT LGUI(LCTL(LALT(KC_LEFT)))
+#define WDRIGHT LGUI(LCTL(LALT(KC_LEFT)))
 
-// Ctrl + Home / Ctrl + End
-#define CTR_HOME LCTL(KC_HOME)
-#define CTR_END LCTL(KC_END)
-
-// Shift + Tab & Shift + Enter
-#define SH_TAB LSFT(KC_TAB)
-#define SH_ENT LSFT(KC_ENTER)
-
-// Alt + Tab (macro not working)
-// #define ALTTAB LGUI(KC_TAB)
-
-// Volume Up & Volume Down
-// Brightness Up & Brightness Down
-// Mac // Windows
-#define VOLUP KC__VOLUP // KC_VOLU
-#define VOLDN KC__VOLDOWN // KC_VOLD
-#define BRIUP KC_BRMU // KC_BRIU
-#define BRIDN KC_BRMD // KC_BRID
+// Media Functions
+#define VOLUP KC__VOLUP // KC_VOLU (Win) // Volume Up
+#define VOLDN KC__VOLDOWN // KC_VOLD (Win) // Volume Dn
+#define BRIUP KC_BRMU // KC_BRIU (Win) // Brightness Up
+#define BRIDN KC_BRMD // KC_BRID (Win) // Brightness Dn
 
 // Mac layout keys for AZERTY FR (different than Win AZERTY BE)
-// Mac // Windows
 #define AT FR_LABK // BE_AT @
 #define HASH FR_RABK // BE_HASH #
 #define LESSTN FR_AT  // BE_LABK <
@@ -160,30 +130,17 @@
 #define LCBR FR_LCBR // BE_LCBR -- left curly bracket
 #define RCBR FR_RCBR // BE_RCBR
 
-// Mac Window Management
-#define WMAX LCTL(LALT(KC_UP))
-#define WFULL LCTL(LALT(KC_DOWN))
-#define WLEFT LCTL(LALT(KC_LEFT))
-#define WRIGHT LCTL(LALT(KC_RIGHT))
-#define WDLEFT LGUI(LCTL(LALT(KC_LEFT)))
-#define WDRIGHT LGUI(LCTL(LALT(KC_LEFT)))
-
-// Mac & Windows Tab Management (Safari/Firefox, VSCode)
-#define TBLEFT LGUI(LALT(KC_LEFT)) // LCTL(KC_PGDN) // goes left (previous)
-#define TBRIGHT LGUI(LALT(KC_RIGHT)) // LCTL(KC_PGUP) // goes right (next)
-#define TBQUIT LGUI(KC_Z) // LCTL(KC_Z) // Ctrl + W in AZERTY or CMD + W
-
 /*
 VSCode AceJump (Vimium for VSCode)
 #define A_LINE LALT(KC_E) // Alt + E for going to line popup
 #define A_MULTI LALT(KC_SCLN) // Alt + M for jumping to multiple keys popup
 #define A_SELEC LALT(KC_S) // Alt + S for selecting until key popup
 #define A_JUMP LALT(KC_J) // Alt + J for jumping to key popup
+
+// Change Virtual Desktops
+#define DESK_R LCTL(LWIN(KC_RIGHT))
+#define DESK_L LCTL(LWIN(KC_LEFT))
 */
-
-
-//Delay on Windows Key
-//#define M_WIN OSM(MOD_LGUI)
 
 // Keylogger
 #if KEYLOGGER_ENABLE
@@ -195,7 +152,7 @@ bool log_enable = false;
 #endif
 
 // Mouse Jiggler On/Off
-#define jiggle_delay 10000
+#define jiggle_delay 10000 // 10 seconds
 bool mouse_jiggle_mode = false;
 static bool is_toggled = false;
 uint32_t jiggle_timer = 0;
@@ -207,12 +164,8 @@ uint16_t alt_tab_timer = 0;
 
 // Tap Dance keycodes - Use TD(code) in layout to use
 enum td_keycodes {
-    QUOT,
     CLR,
-    SH_M,
-    //SHRT,
-    //EXIT,
-    //AGRV
+    SH_M
     };
 
 // Custom keycodes - only for macros
@@ -222,7 +175,6 @@ enum custom_keycodes {
     UCIRC,
     ECIRC,
     OCIRC,
-    VS_FOCUS,
     ALT_TAB,
     JIGGLER,
     SQLEXEC,
@@ -333,14 +285,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         }
         break;
 
-    case VS_FOCUS:
-    // Switch to 1st or 2nd side window in VSCode Editor - Ctrl + K then Ctrl + PgDown
-        if (record->event.pressed) {
-                SEND_STRING(SS_RCTL("k") SS_TAP(X_DOWN));
-        } else {
-        }
-        break;
-
     case ALT_TAB:
     // Single key alt + tab 
     // KC_LALT on Windows / KC_LGUI on Mac
@@ -368,41 +312,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             }
       }
       break;
-    case SQLEXEC:
-    // VSCode: Auto connect and execute SQL file to acceptance database, Ctrl + T, Enter, Ctrl + E
-        if (record->event.pressed) {
-            register_mods(MOD_BIT(KC_LCTRL));
-            register_code(BE_T);
-            register_code(KC_ENTER);
-            unregister_mods(MOD_BIT(KC_LCTRL));
-            unregister_code(BE_T);
-            unregister_code(KC_ENTER);
-            _delay_ms(2000);
-            register_mods(MOD_BIT(KC_LCTRL));
-            register_code(BE_E);
-            unregister_mods(MOD_BIT(KC_LCTRL));
-            unregister_code(BE_E);
-        } else {
-        }
-        break;
-
-        /*case MINI: //Minimize current app (Alt + Space + N)
-        if (record->event.pressed) {
-            register_mods(MOD_BIT(KC_LALT));
-            register_code(KC_SPC);
-            unregister_mods(MOD_BIT(KC_LALT));
-            unregister_code(KC_SPC);
-            register_code(BE_N);
-            unregister_code(BE_N);
-        } else {
-        }
-        break;
-    */
 }
   return process_record_secrets(keycode, record);
 };
-
-
 
 // Define a type containing as many tapdance states as you need
 typedef enum {
@@ -420,16 +332,10 @@ static td_state_t td_state;
 uint8_t cur_dance(qk_tap_dance_state_t *state);
 
 // `finished` and `reset` functions for each tapdance keycode
-//void exit_finished(qk_tap_dance_state_t *state, void *user_data);
-//void exit_reset(qk_tap_dance_state_t *state, void *user_data);
-void quot_finished(qk_tap_dance_state_t *state, void *user_data);
-void quot_reset(qk_tap_dance_state_t *state, void *user_data);
 void clear_finished(qk_tap_dance_state_t *state, void *user_data);
 void clear_reset(qk_tap_dance_state_t *state, void *user_data);
 void shiftm_finished(qk_tap_dance_state_t *state, void *user_data);
 void shiftm_reset(qk_tap_dance_state_t *state, void *user_data);
-//void shrt_finished(qk_tap_dance_state_t *state, void *user_data);
-//void shrt_reset(qk_tap_dance_state_t *state, void *user_data);
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
@@ -437,13 +343,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
      TD(CLR) ,BE_1    ,BE_2    ,BE_3    ,BE_4    ,BE_5    ,                                            BE_6    ,BE_7    ,BE_8    ,BE_9    ,BE_0    ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     SLACK   ,BE_Q    ,BE_W    ,BE_F    ,BE_P    ,BE_B    ,_______ ,                          _______ ,BE_J    ,BE_L    ,BE_U    ,BE_Y    ,BE_EGRV ,EXCEL   ,
+     SLACK   ,BE_Q    ,BE_W    ,BE_F    ,BE_P    ,BE_B    ,LCBR    ,                          RCBR    ,BE_J    ,BE_L    ,BE_U    ,BE_Y    ,BE_EGRV ,OUTLOOK ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     SHORT   ,BE_A    ,BE_R    ,BE_S    ,BE_T    ,BE_G    ,BE_LPRN ,                          BE_RPRN ,TD(SH_M),BE_N    ,BE_E    ,BE_I    ,BE_O    ,VSCODE  ,
+     SHORT   ,BE_A    ,BE_R    ,BE_S    ,BE_T    ,BE_G    ,GOOGLE  ,                          FINDER  ,TD(SH_M),BE_N    ,BE_E    ,BE_I    ,BE_O    ,VSCODE  ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     SAFARI  ,BE_Z    ,BE_X    ,BE_C    ,BE_D    ,BE_V    ,LK_CAPS ,QCKNOTE ,        SNIP    ,LK_SYM  ,BE_K    ,BE_H    ,BE_COMM ,BE_DOT  ,BE_EACU ,OUTLOOK ,
+     SAFARI  ,BE_Z    ,BE_X    ,BE_C    ,BE_D    ,BE_V    ,LK_CAPS ,QCKNOTE ,        SNIP    ,LK_SYM  ,BE_K    ,BE_H    ,BE_COMM ,BE_DOT  ,BE_EACU ,EXCEL   ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
-     QUIT    ,_______ ,_______ ,LAUNCH  ,     NAV_SPC     ,CMD_ENT ,KC_LALT ,        CTL_TB  ,FN_DEL  ,    SYM_BSPC     ,BE_QUES ,KC_LSFT ,_______ ,ONENOTE
+     ONENOTE ,_______ ,_______ ,LAUNCH  ,     NAV_SPC     ,CMD_ENT ,ALT     ,        CTL_TB  ,FN_DEL  ,    SYM_BSPC     ,BE_QUES ,_______ ,_______ ,SPOTIFY
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
      [_CAPS] = LAYOUT(
@@ -452,7 +358,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,S(BE_Q) ,S(BE_W) ,S(BE_F) ,S(BE_P) ,S(BE_B) ,_______ ,                          _______ ,S(BE_J) ,S(BE_L) ,S(BE_U) ,S(BE_Y) ,BE_EGRV ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,S(BE_A) ,S(BE_R) ,S(BE_S) ,S(BE_T) ,S(BE_G) ,BE_LPRN ,                          BE_RPRN ,S(BE_M) ,S(BE_N) ,S(BE_E) ,S(BE_I) ,S(BE_O) ,_______ ,
+     _______ ,S(BE_A) ,S(BE_R) ,S(BE_S) ,S(BE_T) ,S(BE_G) ,SEARCH   ,                         CLIPBD ,S(BE_M) ,S(BE_N) ,S(BE_E) ,S(BE_I) ,S(BE_O) ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,S(BE_Z) ,S(BE_X) ,S(BE_C) ,S(BE_D) ,S(BE_V) ,_______ ,_______,         _______ ,_______ ,S(BE_K) ,S(BE_H) ,BE_COMM ,BE_DOT  ,BE_EACU ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
@@ -463,39 +369,39 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
      _______ ,CMD1    ,CMD2    ,CMD3    ,CMD4    ,CMD5                                                ,_______ ,_______ ,_______ ,_______ ,_______ ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,BE_AMPR  ,BE_DQUO ,BE_QUOT ,BE_SLSH ,FR_LSQU ,_______ ,                          _______ ,AT      ,HASH    ,BE_UGRV ,UCIRC   ,ETREM   ,_______ ,
+     _______ ,BE_AMPR ,BE_DQUO ,BE_QUOT ,BE_SLSH ,FR_LSQU ,LBRC    ,                          RBRC    ,AT      ,HASH    ,BE_UGRV ,UCIRC   ,ETREM   ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,BE_AGRV ,BE_PLUS ,BE_EQL  ,BE_UNDS ,BE_MINS ,LBRC    ,                          RBRC    ,BE_DLR  ,BE_CCED ,EURO    ,BE_EXLM ,OCIRC   ,_______ ,
+     _______ ,BE_AGRV ,BE_MINS ,BE_EQL  ,BE_UNDS ,BE_PLUS ,_______ ,                          _______ ,BE_DLR  ,BE_CCED ,EURO    ,BE_EXLM ,OCIRC   ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,BE_ASTR ,BSLS    ,_______ ,_______ ,BE_PERC ,_______ ,_______ ,        _______ ,_______ ,LESSTN  ,MORETN  ,BE_SCLN ,BE_COLN ,ECIRC   ,_______ ,
+     _______ ,BE_ASTR ,BSLS    ,BE_LPRN ,BE_RPRN ,BE_PERC ,_______ ,_______ ,        _______ ,_______ ,LESSTN  ,MORETN  ,BE_SCLN ,BE_COLN ,ECIRC   ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
      _______ ,_______ ,_______ ,_______ ,     _______     ,_______ ,_______ ,        _______ ,_______ ,    _______      ,PIPE    ,BSLS    ,_______ ,_______
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
      [_NAV] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
-     _______ ,_______ ,_______ ,_______ ,_______ ,XXXXXXX                                             ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,_______ ,
+     _______ ,_______ ,_______ ,_______ ,_______ ,XXXXXXX                                             ,XXXXXXX ,TOP     ,XXXXXXX ,BOTTOM  ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,SH_ENT  ,SH_TAB  ,KC_RGUI ,KC_ESC  ,_SEL    ,_______ ,                          XXXXXXX ,KC_PGUP ,KC_HOME ,KC_UP   ,KC_END  ,XXXXXXX ,_______ ,
+     _______ ,SH_ENT  ,SH_TAB  ,KC_RGUI ,KC_ESC  ,SEL     ,_______ ,                          _______ ,KC_PGUP ,START   ,KC_UP   ,END     ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,ALT_TAB ,KC_TAB  ,KC_LSFT ,KC_LALT ,KC_LCTRL,LCBR    ,                          RCBR    ,KC_PGDN ,KC_LEFT ,KC_DOWN ,KC_RIGHT,XXXXXXX ,_______ ,
+     _______ ,ALT_TAB ,KC_TAB  ,KC_LSFT ,KC_LALT ,KC_LCTRL,_______ ,                          _______ ,KC_PGDN ,KC_LEFT ,KC_DOWN ,KC_RIGHT,LASTAPP,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,_UNDO   ,_REDO   ,_CUT    ,_COPY   ,_PASTE  ,_______ ,_______ ,        _______ ,_______ ,XXXXXXX ,TBLEFT  ,TBQUIT  ,TBRIGHT ,XXXXXXX ,_______ ,
+     _______ ,UNDO    ,REDO    ,CUT     ,COPY    ,PASTE   ,_______ ,_______ ,        _______ ,_______ ,XXXXXXX ,LEFTTAB ,QUITTAB ,RIGHTTAB,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
-     _______ ,XXXXXXX ,XXXXXXX ,XXXXXXX ,     _______     ,_______ ,_______ ,        _______ ,_______ ,    _______      ,_______ ,_______ ,XXXXXXX ,_______
+     _______ ,XXXXXXX ,XXXXXXX ,PASTEX  ,     _______     ,_______ ,_______ ,        _______ ,_______ ,    _______      ,QUITAPP ,_______ ,XXXXXXX ,_______
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
      [_FN] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
      _______ ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,                                            XXXXXXX ,SECRET1 ,SECRET2 ,XXXXXXX ,XXXXXXX ,JIGGLER ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     VOLUP   ,RGB_TOG ,WLEFT   ,WMAX    ,WRIGHT  ,XXXXXXX ,XXXXXXX ,                          XXXXXXX ,VS_EXP  ,VS_TERM ,VS_PROB ,_______ ,XXXXXXX ,_______ ,
+     VOLUP   ,VS_SPLIT,WLEFT   ,WMAX    ,WRIGHT  ,VS_EXP  ,_______ ,                          _______ ,XXXXXXX ,VS_ALL  ,VS_UNDO ,VS_SHNK ,VS_TERM ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     VOLDN   ,KC_ASRP ,VS_FRMT ,VS_RUN  ,VS_CMD  ,XXXXXXX ,LCBR    ,                          RCBR    ,VS_SRCH ,VS_EXPL ,VS_SIDE ,VS_EXPR ,XXXXXXX ,_______ ,
+     VOLDN   ,VS_FRMT ,VS_FILE ,GOTOBAR ,VS_RUN  ,VS_SRCH ,_______ ,                          _______ ,XXXXXXX ,VS_NEXT ,VS_SKIP ,VS_EXPD ,VS_SIDE ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     BRIUP   ,KC_ASUP ,WDLEFT  ,WFULL   ,WDRIGHT ,XXXXXXX ,_______ ,_______ ,        _______ ,_______ ,VS_GIT  ,VS_COMLN,VS_COMBK,_______ ,XXXXXXX ,_______ ,
+     BRIUP   ,_______ ,WDLEFT  ,WFULL   ,WDRIGHT ,VS_GIT  ,_______ ,_______ ,        _______ ,_______ ,XXXXXXX ,VS_COMLN,VS_COMBK,VS_LINE ,VS_PROB ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
-     BRIDN   ,KC_ASDN ,XXXXXXX ,XXXXXXX ,     _______     ,_______ ,_______ ,        _______ ,_______ ,    _______      ,XXXXXXX ,XXXXXXX ,_______ ,_______
+     BRIDN   ,_______ ,XXXXXXX ,XXXXXXX ,     _______     ,_______ ,_______ ,        _______ ,_______ ,    _______      ,XXXXXXX ,XXXXXXX ,_______ ,_______
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
 };
@@ -512,77 +418,6 @@ uint8_t cur_dance(qk_tap_dance_state_t *state) {
 }
 
 // Handle the possible states for each tapdance keycode you define:
-
-void exit_finished(qk_tap_dance_state_t *state, void *user_data) {
-    td_state = cur_dance(state);
-    switch (td_state) {
-        case SINGLE_TAP: // Ctrl + W (Close Tab)
-            register_mods(MOD_BIT(KC_LCTRL));
-            register_code16(BE_W);
-            break;
-        case SINGLE_HOLD: // Alt + F4 (Close Program)
-            register_mods(MOD_BIT(KC_LALT));
-            register_code16(KC_F4);
-            break;
-        case DOUBLE_SINGLE_TAP:
-            register_mods(MOD_BIT(KC_LCTRL));
-            register_code16(BE_W);
-            register_mods(MOD_BIT(KC_LCTRL));
-            register_code16(BE_W);
-    }
-}
-
-void exit_reset(qk_tap_dance_state_t *state, void *user_data) {
-    td_state = cur_dance(state);
-    switch (td_state) {
-        case SINGLE_TAP: // Ctrl + W (Close Tab)
-            unregister_mods(MOD_BIT(KC_LCTRL));
-            unregister_code16(BE_W);
-            break;
-        case SINGLE_HOLD: // Alt + F4 (Close Program)
-            unregister_mods(MOD_BIT(KC_LALT));
-            unregister_code16(KC_F4);
-            break;
-        case DOUBLE_SINGLE_TAP:
-            unregister_mods(MOD_BIT(KC_LCTRL));
-            unregister_code16(BE_W);
-            unregister_mods(MOD_BIT(KC_LCTRL));
-            unregister_code16(BE_W);
-    }
-}
-
-
-void quot_finished(qk_tap_dance_state_t *state, void *user_data) {
-    td_state = cur_dance(state);
-    switch (td_state) {
-        case SINGLE_TAP: // KC_4 = ' on Windows BE
-            //register_code16(KC_4);
-            register_code16(BE_QUOT);
-            break;
-        case SINGLE_HOLD:
-            break;
-        case DOUBLE_SINGLE_TAP: // KC_3 = " on Windows BE
-            //register_code16(KC_3);
-            register_code16(BE_DQUO);
-    }
-}
-
-
-void quot_reset(qk_tap_dance_state_t *state, void *user_data) {
-    td_state = cur_dance(state);
-    switch (td_state) {
-        case SINGLE_TAP: // KC_4 = ' on Windows BE
-            //register_code16(KC_4);
-            unregister_code16(BE_QUOT);
-            break;
-        case SINGLE_HOLD:
-            break;
-        case DOUBLE_SINGLE_TAP: // KC_3 = " on Windows BE
-            //register_code16(KC_3);
-            unregister_code16(BE_DQUO);
-    }
-}
-
 void clear_finished(qk_tap_dance_state_t *state, void *user_data) {
     td_state = cur_dance(state);
     switch (td_state) {
@@ -645,47 +480,10 @@ void shiftm_reset(qk_tap_dance_state_t *state, void *user_data) {
     }
 }
 
-
-/*
-void agrv_finished(qk_tap_dance_state_t *state, void *user_data) {
-    td_state = cur_dance(state);
-    switch (td_state) {
-        case SINGLE_TAP:
-            register_code16(BE_A);
-            break;
-        case SINGLE_HOLD: // A
-            register_mods(MOD_BIT(KC_LSFT));
-            register_code16(BE_A);
-            break;
-        case DOUBLE_SINGLE_TAP: // à
-            register_code16(BE_AGRV);
-    }
-}
-
-void agrv_reset(qk_tap_dance_state_t *state, void *user_data) {
- td_state = cur_dance(state);
-    switch (td_state) {
-        case SINGLE_TAP:
-            unregister_code16(BE_A);
-            break;
-        case SINGLE_HOLD:
-            unregister_mods(MOD_BIT(KC_LSFT));
-            unregister_code16(BE_A);
-            break;
-        case DOUBLE_SINGLE_TAP:
-            unregister_code16(BE_AGRV);
-    }
-}
-*/
-
 // Define `ACTION_TAP_DANCE_FN_ADVANCED()` for each tapdance keycode, passing in `finished` and `reset` functions
 qk_tap_dance_action_t tap_dance_actions[] = {
-    [QUOT] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, quot_finished, quot_reset),
     [CLR] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, clear_finished, clear_reset),
-    [SH_M] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, shiftm_finished, shiftm_reset),
-    //SHRT] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, shrt_finished, shrt_reset)
-    //,[EXIT] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, exit_finished, exit_reset)
-    //,[AGRV] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, agrv_finished, agrv_reset)
+    [SH_M] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, shiftm_finished, shiftm_reset)
 };
 
 // Common LED indicator
@@ -761,4 +559,3 @@ void matrix_scan_user(void) {
   }
  }
 }
-
