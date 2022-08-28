@@ -15,6 +15,9 @@
 #define _NAV 3
 #define _FN 4
 
+// A more appropriate ranking of modifiers by their usage in MacOS would be Ctrl < Option < Command < Shift
+// Current: Shift > Option > Ctrl (useless?)
+
 // Activate Layer on Hold, Press Space on Tap //Backspace: KC_BSPC
 #define NAV_SPC LT(_NAV, KC_SPC)
 #define FN_DEL LT(_FN, KC_DEL)
@@ -49,21 +52,21 @@
 #define CLIPBD LALT(KC_C) // Clipboard
 #define SPOTIFY LALT(KC_K) // Spotify
 #define GOTOBAR LGUI(KC_K) // CommandPalette (changed) + Slack bar (default) + Safari bar (changed)
-#define VS_SIDE LGUI(KC_DOT) // sidebar (show/hide) - remapped to CMD + ; // Also slack show/hide right bar - CMD + DOT (;)
+#define VS_SIDE LGUI(KC_COMM) // sidebar (show/hide) - remapped to CMD + ; // Also slack show/hide right bar - CMD + DOT (;)
 
 // VSCode Shortcuts
 #define VS_FRMT LALT(LSFT(KC_F)) // Format Document - SHIFT+OPTION+F
 #define VS_RUN LCTL(LALT(KC_R)) // Run dbt model - CTRL+OPTION+R
 #define VS_SHNK LCTL(LSFT(KC_LEFT)) // Shrink
 #define VS_EXPD LCTL(LSFT(KC_RIGHT)) // Expand
-#define VS_EXP LGUI(LSFT(KC_E)) // explore
-#define VS_GIT LGUI(LSFT(KC_G)) // git 
+#define VS_EXP LGUI(LSFT(KC_E)) // explore 
+#define VS_GIT LCTL(LSFT(KC_G)) // git 
 #define VS_SRCH LGUI(LSFT(KC_F)) // search
-#define VS_TERM LCTL(KC_NUHS) // terminal
-#define VS_PROB LGUI(LSFT(KC_M)) // problems
+#define VS_TERM LCTL(KC_NUHS) // terminal (CMD + ;)
+#define VS_PROB LGUI(LSFT(KC_P)) // problems (CTRL+SHIFT+P changed)
 #define VS_COMBK LALT(LSFT(KC_Q)) // Toggle comment Block - SHIFT+OPTION+A 
-#define VS_COMLN LGUI(LSFT(KC_DOT)) // Toggle Line comment
-#define VS_SPLIT LGUI(LALT(LSFT(LCTL(KC_DOT)))) // Split Editor : CTRL SHIFT OPTION CMD + : Move between editors - Use move to right/left tab on NAV layer
+#define VS_COMLN LGUI(KC_DOT) // Toggle Line comment
+#define VS_SPLIT LGUI(LALT(LCTL(KC_S))) // Split Editor : CTRL SHIFT OPTION CMD + : Move between editors - Use move to right/left tab on NAV layer
 #define VS_FILE LGUI(KC_P) // Go to file
 #define VS_ALL LGUI(KC_L) // Multi-cursor: Select all occurrences
 #define VS_NEXT LGUI(KC_D) // Multi-cursor: Select next occurrence
@@ -79,10 +82,6 @@
 #define CUT LGUI(KC_X) // LCTL(KC_X)
 #define PASTE LGUI(KC_V) // LCTL(KC_V)
 #define PASTEX LGUI(LALT(LSFT(KC_V))) // Paste text only - for Mac
-#define TOP LGUI(KC_UP) // Top of page
-#define BOTTOM LGUI(KC_DOWN) // Bottom of page
-#define START LGUI(KC_LEFT) //  Start of row
-#define END LGUI(KC_RIGHT) // End of row
 #define SH_TAB LSFT(KC_TAB) // Shift + Tab (remove tab)
 #define SH_ENT LSFT(KC_ENTER) // Shift + Enter (new line)
 #define LASTAPP LGUI(KC_TAB) // LCTL(KC_TAB) // Go to last app (or Window)
@@ -104,12 +103,12 @@
 #define CMD5 LGUI(KC_5)
 
 // Mac Window Management
-#define WMAX LCTL(LALT(KC_UP))
-#define WFULL LCTL(LALT(KC_DOWN))
-#define WLEFT LCTL(LALT(KC_LEFT))
-#define WRIGHT LCTL(LALT(KC_RIGHT))
-#define WDLEFT LGUI(LCTL(LALT(KC_LEFT)))
-#define WDRIGHT LGUI(LCTL(LALT(KC_LEFT)))
+#define WMAX LCTL(LALT(KC_UP)) // Window full screen
+#define WFULL LCTL(LALT(KC_DOWN)) // Window mid screen
+#define WLEFT LCTL(LALT(KC_LEFT)) // Window on left half
+#define WRIGHT LCTL(LALT(KC_RIGHT)) // Window on right half
+#define WDLEFT LGUI(LCTL(LALT(KC_LEFT))) // Move app to next scrren
+// #define WDRIGHT LGUI(LCTL(LALT(KC_LEFT)))
 
 // Media Functions
 #define VOLUP KC__VOLUP // KC_VOLU (Win) // Volume Up
@@ -358,7 +357,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,S(BE_Q) ,S(BE_W) ,S(BE_F) ,S(BE_P) ,S(BE_B) ,_______ ,                          _______ ,S(BE_J) ,S(BE_L) ,S(BE_U) ,S(BE_Y) ,BE_EGRV ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,S(BE_A) ,S(BE_R) ,S(BE_S) ,S(BE_T) ,S(BE_G) ,SEARCH   ,                         CLIPBD ,S(BE_M) ,S(BE_N) ,S(BE_E) ,S(BE_I) ,S(BE_O) ,_______ ,
+     _______ ,S(BE_A) ,S(BE_R) ,S(BE_S) ,S(BE_T) ,S(BE_G) ,_______ ,                          _______ ,S(BE_M) ,S(BE_N) ,S(BE_E) ,S(BE_I) ,S(BE_O) ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,S(BE_Z) ,S(BE_X) ,S(BE_C) ,S(BE_D) ,S(BE_V) ,_______ ,_______,         _______ ,_______ ,S(BE_K) ,S(BE_H) ,BE_COMM ,BE_DOT  ,BE_EACU ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
@@ -371,7 +370,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,BE_AMPR ,BE_DQUO ,BE_QUOT ,BE_SLSH ,FR_LSQU ,LBRC    ,                          RBRC    ,AT      ,HASH    ,BE_UGRV ,UCIRC   ,ETREM   ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,BE_AGRV ,BE_MINS ,BE_EQL  ,BE_UNDS ,BE_PLUS ,_______ ,                          _______ ,BE_DLR  ,BE_CCED ,EURO    ,BE_EXLM ,OCIRC   ,_______ ,
+     _______ ,BE_AGRV ,BE_MINS ,BE_EQL  ,BE_UNDS ,BE_PLUS ,SEARCH  ,                          CLIPBD  ,BE_DLR  ,BE_CCED ,EURO    ,BE_EXLM ,OCIRC   ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,BE_ASTR ,BSLS    ,BE_LPRN ,BE_RPRN ,BE_PERC ,_______ ,_______ ,        _______ ,_______ ,LESSTN  ,MORETN  ,BE_SCLN ,BE_COLN ,ECIRC   ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
@@ -380,11 +379,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   ),
      [_NAV] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
-     _______ ,_______ ,_______ ,_______ ,_______ ,XXXXXXX                                             ,XXXXXXX ,TOP     ,XXXXXXX ,BOTTOM  ,XXXXXXX ,_______ ,
-  //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,SH_ENT  ,SH_TAB  ,KC_RGUI ,KC_ESC  ,SEL     ,_______ ,                          _______ ,KC_PGUP ,START   ,KC_UP   ,END     ,XXXXXXX ,_______ ,
+     _______ ,_______ ,_______ ,_______ ,_______ ,XXXXXXX                                             ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,_______ ,
+  // ├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+     _______ ,SH_ENT  ,SH_TAB  ,KC_RGUI ,KC_ESC  ,SEL     ,_______ ,                          _______ ,KC_PGUP ,XXXXXXX ,KC_UP   ,XXXXXXX ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,ALT_TAB ,KC_TAB  ,KC_LSFT ,KC_LALT ,KC_LCTRL,_______ ,                          _______ ,KC_PGDN ,KC_LEFT ,KC_DOWN ,KC_RIGHT,LASTAPP,_______ ,
+     _______ ,ALT_TAB ,KC_TAB  ,KC_LSFT ,KC_LALT ,KC_LGUI ,SEARCH  ,                          CLIPBD  ,KC_PGDN ,KC_LEFT ,KC_DOWN ,KC_RIGHT,LASTAPP,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,UNDO    ,REDO    ,CUT     ,COPY    ,PASTE   ,_______ ,_______ ,        _______ ,_______ ,XXXXXXX ,LEFTTAB ,QUITTAB ,RIGHTTAB,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
@@ -397,9 +396,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      VOLUP   ,VS_SPLIT,WLEFT   ,WMAX    ,WRIGHT  ,VS_EXP  ,_______ ,                          _______ ,XXXXXXX ,VS_ALL  ,VS_UNDO ,VS_SHNK ,VS_TERM ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     VOLDN   ,VS_FRMT ,VS_FILE ,GOTOBAR ,VS_RUN  ,VS_SRCH ,_______ ,                          _______ ,XXXXXXX ,VS_NEXT ,VS_SKIP ,VS_EXPD ,VS_SIDE ,_______ ,
+     VOLDN   ,VS_FRMT ,VS_FILE ,GOTOBAR ,VS_RUN  ,VS_SRCH ,SEARCH  ,                          CLIPBD  ,XXXXXXX ,VS_NEXT ,VS_SKIP ,VS_EXPD ,VS_SIDE ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     BRIUP   ,_______ ,WDLEFT  ,WFULL   ,WDRIGHT ,VS_GIT  ,_______ ,_______ ,        _______ ,_______ ,XXXXXXX ,VS_COMLN,VS_COMBK,VS_LINE ,VS_PROB ,_______ ,
+     BRIUP   ,_______ ,WDLEFT  ,WFULL   ,_______ ,VS_GIT  ,_______ ,_______ ,        _______ ,_______ ,XXXXXXX ,VS_COMLN,VS_COMBK,VS_LINE ,VS_PROB ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
      BRIDN   ,_______ ,XXXXXXX ,XXXXXXX ,     _______     ,_______ ,_______ ,        _______ ,_______ ,    _______      ,XXXXXXX ,XXXXXXX ,_______ ,_______
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
