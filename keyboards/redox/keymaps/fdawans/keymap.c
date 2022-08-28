@@ -64,9 +64,9 @@
 #define VS_GIT LCTL(LSFT(KC_G)) // git 
 #define VS_SRCH LGUI(LSFT(KC_F)) // search
 #define VS_TERM LCTL(KC_NUHS) // terminal (CMD + ;)
-#define VS_PROB LGUI(LSFT(KC_P)) // problems (CTRL+SHIFT+P changed)
-#define VS_COMBK LALT(LSFT(KC_Q)) // Toggle comment Block - SHIFT+OPTION+A 
-#define VS_COMLN LGUI(LSFT(KC_DOT)) // Toggle Line comment
+#define VS_PROB LGUI(LSFT(KC_P)) // problems - CTRL+SHIFT+P
+#define VS_COMBK LALT(LSFT(KC_B)) // Toggle comment Block - SHIFT+OPTION+B
+#define VS_COMLN LGUI(LSFT(KC_L)) // Toggle Line comment - SHIFT+OPTION+L
 #define VS_SPLIT LGUI(LALT(LCTL(KC_S))) // Split Editor : CTRL SHIFT OPTION CMD + : Move between editors - Use move to right/left tab on NAV layer
 #define VS_FILE LGUI(KC_P) // Go to file
 #define VS_ALL LGUI(KC_L) // Multi-cursor: Select all occurrences
