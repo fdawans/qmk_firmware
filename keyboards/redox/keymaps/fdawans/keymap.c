@@ -15,8 +15,9 @@
 #define _NAV 3
 #define _FN 4
 
-// A more appropriate ranking of modifiers by their usage in MacOS would be Ctrl < Option < Command < Shift
-// Current: Shift > Option > Ctrl (useless?)
+// Home row mods - MacOS most used: Ctrl < Option < Command < Shift
+// Old) Shift - Alt - Cmd 
+// Current) Alt - Shift - Cmd for chording Shift+Cmd and Shift+Alt 
 
 // Activate Layer on Hold, Press Space on Tap //Backspace: KC_BSPC
 #define NAV_SPC LT(_NAV, KC_SPC)
@@ -65,7 +66,7 @@
 #define VS_TERM LCTL(KC_NUHS) // terminal (CMD + ;)
 #define VS_PROB LGUI(LSFT(KC_P)) // problems (CTRL+SHIFT+P changed)
 #define VS_COMBK LALT(LSFT(KC_Q)) // Toggle comment Block - SHIFT+OPTION+A 
-#define VS_COMLN LGUI(KC_DOT) // Toggle Line comment
+#define VS_COMLN LGUI(LSFT(KC_DOT)) // Toggle Line comment
 #define VS_SPLIT LGUI(LALT(LCTL(KC_S))) // Split Editor : CTRL SHIFT OPTION CMD + : Move between editors - Use move to right/left tab on NAV layer
 #define VS_FILE LGUI(KC_P) // Go to file
 #define VS_ALL LGUI(KC_L) // Multi-cursor: Select all occurrences
@@ -377,13 +378,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      _______ ,_______ ,_______ ,_______ ,     _______     ,_______ ,_______ ,        _______ ,_______ ,    _______      ,PIPE    ,BSLS    ,_______ ,_______
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
-     [_NAV] = LAYOUT(
+     [_NAV] = LAYOUT(  
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
      _______ ,_______ ,_______ ,_______ ,_______ ,XXXXXXX                                             ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,_______ ,
   // ├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,SH_ENT  ,SH_TAB  ,KC_RGUI ,KC_ESC  ,SEL     ,_______ ,                          _______ ,KC_PGUP ,XXXXXXX ,KC_UP   ,XXXXXXX ,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______ ,ALT_TAB ,KC_TAB  ,KC_LSFT ,KC_LALT ,KC_LGUI ,SEARCH  ,                          CLIPBD  ,KC_PGDN ,KC_LEFT ,KC_DOWN ,KC_RIGHT,LASTAPP,_______ ,
+     _______ ,ALT_TAB ,KC_TAB  ,KC_LALT ,KC_LSFT ,KC_LGUI ,SEARCH  ,                          CLIPBD  ,KC_PGDN ,KC_LEFT ,KC_DOWN ,KC_RIGHT,LASTAPP,_______ ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,UNDO    ,REDO    ,CUT     ,COPY    ,PASTE   ,_______ ,_______ ,        _______ ,_______ ,XXXXXXX ,LEFTTAB ,QUITTAB ,RIGHTTAB,XXXXXXX ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
