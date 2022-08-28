@@ -54,6 +54,7 @@
 #define SPOTIFY LALT(KC_K) // Spotify
 #define GOTOBAR LGUI(KC_K) // CommandPalette (changed) + Slack bar (default) + Safari bar (changed)
 #define VS_SIDE LGUI(KC_COMM) // sidebar (show/hide) - remapped to CMD + ; // Also slack show/hide right bar - CMD + DOT (;)
+#define SAVE LGUI(KC_S)
 
 // VSCode Shortcuts
 #define VS_FRMT LALT(LSFT(KC_F)) // Format Document - SHIFT+OPTION+F
@@ -66,7 +67,7 @@
 #define VS_TERM LCTL(KC_NUHS) // terminal (CMD + ;)
 #define VS_PROB LGUI(LSFT(KC_P)) // problems - CTRL+SHIFT+P
 #define VS_COMBK LALT(LSFT(KC_B)) // Toggle comment Block - SHIFT+OPTION+B
-#define VS_COMLN LGUI(LSFT(KC_L)) // Toggle Line comment - SHIFT+OPTION+L
+#define VS_COMLN LALT(LSFT(KC_L)) // Toggle Line comment - SHIFT+OPTION+L
 #define VS_SPLIT LGUI(LALT(LCTL(KC_S))) // Split Editor : CTRL SHIFT OPTION CMD + : Move between editors - Use move to right/left tab on NAV layer
 #define VS_FILE LGUI(KC_P) // Go to file
 #define VS_ALL LGUI(KC_L) // Multi-cursor: Select all occurrences
@@ -341,11 +342,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [_COL] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
-     TD(CLR) ,BE_1    ,BE_2    ,BE_3    ,BE_4    ,BE_5    ,                                            BE_6    ,BE_7    ,BE_8    ,BE_9    ,BE_0    ,_______ ,
+     TD(CLR) ,BE_1    ,BE_2    ,BE_3    ,BE_4    ,BE_5    ,                                            BE_6    ,BE_7    ,BE_8    ,BE_9    ,BE_0    ,SAVE    ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      SLACK   ,BE_Q    ,BE_W    ,BE_F    ,BE_P    ,BE_B    ,LCBR    ,                          RCBR    ,BE_J    ,BE_L    ,BE_U    ,BE_Y    ,BE_EGRV ,OUTLOOK ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     SHORT   ,BE_A    ,BE_R    ,BE_S    ,BE_T    ,BE_G    ,GOOGLE  ,                          FINDER  ,TD(SH_M),BE_N    ,BE_E    ,BE_I    ,BE_O    ,VSCODE  ,
+     SHORT   ,BE_A    ,BE_R    ,BE_S    ,BE_T    ,BE_G    ,FINDER  ,                          GOOGLE  ,TD(SH_M),BE_N    ,BE_E    ,BE_I    ,BE_O    ,VSCODE  ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      SAFARI  ,BE_Z    ,BE_X    ,BE_C    ,BE_D    ,BE_V    ,LK_CAPS ,QCKNOTE ,        SNIP    ,LK_SYM  ,BE_K    ,BE_H    ,BE_COMM ,BE_DOT  ,BE_EACU ,EXCEL   ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
