@@ -34,3 +34,11 @@ f 2.2, g 2.0, y 2.0, p 1.9, b 1.5, v 1.0, k 0.8, j 0.15, x 0.15, q 0.10, z 0.07.
 - https://www.cryptogram.org/downloads/LANAKI%20Crypto%20Lessons/LESSON7.pdf (French letter counts)
 - https://backiee.wasmer.app/http_xahlee_info/comp/computer_language_char_distribution_html (code characters)
 - https://docs.rs/crate/symfreq/latest (symbol-frequency tool, sample output)
+
+## Layout check (French letter shares per BASE row, from the table above)
+- Top row (A Z E R T Y U I O P): 58.5% of letters. Home row (Q S D F G H J K L M): 25.1%. Bottom row: 12.8%.
+  AZERTY puts E, A, T, I, R, U, O on the top row and rare Q, F, G, H, J, K on the home row. Kept on purpose (standard layout).
+- é (2.13%) on the bottom row next to the right thumb: OK, it is more frequent than v, h, g, f, b, q, j.
+- à (0.54%) on SYM home pinky, è (0.35%) on BASE bottom row: proportionate.
+- Prime BASE symbols , . ' ? match the most frequent punctuation in French text and SQL strings.
+- SYM home rows hold = _ - * + $ & % and " (swapped with the rare #). - is also on BASE next to M.

@@ -6,20 +6,19 @@ Open `keymap_viewer.html` for a picture of every layer (regenerate it with `pyth
 ## Thumbs
 | Left | | | Right | | |
 |---|---|---|---|---|---|
-| Space (hold: SYM) | Tab | Del (hold: FN) | Esc | Enter | Backspace (hold: NAV) |
+| Space (hold: SYM) | Tab (hold: Ctrl) | Del (hold: FN) | Esc | Enter | Backspace (hold: NAV) |
 
-Above the thumbs: Find, Replace (left) | Comment (Ctrl+:), Run (Ctrl+Enter) (right).
+Above Esc: Comment (Ctrl+:). Ctrl+S/F/H/D/Enter etc. are typed normally with the Tab-thumb Ctrl.
 
 ## Layers
 - **BASE**: digits on the number row, AZERTY letters, `( )` on the centre home keys,
-  `, . ' ?` after N, `! è` / `é /` on the bottom row. Outer keys: Snip, Alt, Ctrl, Shift, Win+V | Save, Alt, Ctrl, Shift.
+  `, . ' -` after N, `? ` next to M, `! è` / `é /` on the bottom row. Outer keys: Snip, Alt (home row), Shift, Win+V | Shift.
 - **SYM** (hold left thumb): F1-F10 on the number row, `{ }` under F4/F5, `[ ]` under F8/F9,
-  `@ $ + = &` / `# - _ * %` on the home rows, `< >` under `= &`, accents `à ç ù €`, dead `^` and `¨`.
+  `à $ + = &` / `" - _ * %` on the home rows, `@` over A, backtick under F2, `< >` under `= &`, accents `à ç ù €`, dead `^` and `¨`.
   The left bottom row stays empty because the left thumb is holding the layer.
 - **NAV** (hold right thumb): Win+1..0 on the number row (taskbar apps), arrows in an inverted T with
-  Home/End, PgUp/PgDn, Del/Backspace with auto-repeat; Ctrl/Alt/Shift/Win and Undo/Cut/Copy/Paste/Redo on the left.
-- **FN** (hold Del thumb): secrets 1-4, F11/F12, clear stuck keys, Fill down (D), Filter (L),
-  volume and media, virtual desktops, task view, Task Manager, mouse jiggler.
+  Home/End, PgUp/PgDn, Del/Backspace with auto-repeat; Ctrl/Alt/Shift/Win on the left home row.
+- **FN** (hold Del thumb): secrets 1-4, F11/F12, clear stuck keys, volume and media, virtual desktops, task view, Task Manager, mouse jiggler.
 
 ## Build and flash
 ```
