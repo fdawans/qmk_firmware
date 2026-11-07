@@ -12,9 +12,8 @@ ifeq ($(strip $(KEYLOGGER_ENABLE)), yes)
     OPT_DEFS += -DKEYLOGGER_ENABLE
 endif
 
-# Secrets: put them in secrets.c (copy secrets.example.c). Skip with NO_SECRETS=yes
+# Login macros: code in secrets.c (committed), real strings in secrets_data.h (git-ignored).
+# Without secrets_data.h the fake values in secrets_data.example.h are used. Skip entirely with NO_SECRETS=yes
 ifneq ($(strip $(NO_SECRETS)), yes)
-    ifneq ($(wildcard $(KEYMAP_PATH)/secrets.c),)
-        SRC += secrets.c
-    endif
+    SRC += secrets.c
 endif
