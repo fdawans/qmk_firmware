@@ -1,35 +1,44 @@
 # Keymap roadmap
 
-Parked for later (not in the current keymap):
-- Caps Word key, SYM lock (TG), `~`, `` ` ``, `§`, `²`
-- Launcher (Flow Launcher, Alt+Space) and a web-search shortcut
-- Win+V clipboard history, Win+S search (tap Win to open Start for now)
-- VSCode / window-snap / brightness shortcuts (macros still defined in keymap.c)
-- Possibly turn Auto Shift off (real Shift keys exist now)
-- Tune tap timing for Space (NAV layer-tap) if it misfires
+## To check after flashing
+- `( )` is on both the BASE centre keys and SYM (under F4/F5). Keep the one you actually use, drop the other.
+- Tab/Ctrl: a quick Tab then letter must stay Tab; a short hold must give Ctrl. Adjust TAPPING_TERM if needed.
+- Space/SYM and Backspace/NAV holds (PERMISSIVE_HOLD is on for them).
+- Secrets on BASE above the thumbs: watch for accidental presses (each types a password and Enter).
+- Belgian characters: `@ # \ | ~ €`, dead `^` and `¨`, backtick key, accents.
+- Mouse jiggler: watch it in Notepad/Paint for a few minutes; check that any key stops it and the purple light goes off.
+  Safest first test: a Windows VM with USB passthrough (VirtualBox/VMware). Watch the desktop-click routine once with
+  your normal windows open. jiggler_sim.c could not be re-run after adding the click routine: Windows Application Control
+  blocks freshly compiled .exe files. Task Manager key.
+- Fill the free BASE keys only from real annoyances after a week or two (bottom row next to `!`, centre bottom, right bottom).
 
-Reach concerns to re-check after typing on it:
-- Centre keys on the number row: `-` (6) and `è` (7)
-- `=` and `+` at the far right of the number row
+## Parked ideas
+- Caps Word key (one-word capitals, useful for SQL keywords), SYM lock (TG).
+- `~`, `§`, `°`, `²`, `ë ï` already via dead `¨`, `œ` (none).
+- Launcher (Flow Launcher, Alt+Space) and a web-search shortcut.
+- Win+letter shortcuts (Win+E, Win+R, Win+I, Win+D, Win+L, Win+.): the Win key only exists on NAV, where letters are remapped.
+- Task view, virtual desktops, previous track, Mute, F11/F12, brightness.
+- VSCode shortcuts (format, terminal, multi-cursor, go to file/line...).
 
-Decisions / rules learned
-- The left thumb holds SYM and also presses the left bottom row, so SYM must not use keys 56-59 (left bottom row).
-  Likewise NAV (right thumb) must not use the right bottom row.
-- Backtick: added on SYM under F2 (macro: dead ` then Space). Optional for BigQuery. Required only for reserved words, special characters, or a dashed project ID
-  outside a FROM clause; dashed project IDs work unquoted in FROM/TABLE. Parked. On Belgian AZERTY it is a dead key:
-  if added, make a macro that types the backtick then a space.
-- Brackets `[ ]` and `{ }` sit above the thumb keys (Tab / Enter and FN / Esc) for now; re-check with DAX.
+## Decisions
+- Ctrl lives on the Tab thumb (hold). Alt is on the left home-row pinky, so Alt+Tab = Alt + Tab thumb.
+- No dedicated keys for standard shortcuts (Save, Find, Replace, Run, Fill down, Filter, Undo, Copy, Paste...):
+  Ctrl+key is simpler and keeps normal muscle memory.
+- SYM is held, not one-shot: code often needs several symbols in a row (`()`, `!=`, `--`, `'%x%'`, `=$A$1`).
+- Mouse jiggler never types text (only mouse moves, scroll-and-back, F15): typing blind could land in a chat or a query editor.
+  Optional desktop click every 10-20 min (Win+M, top-right corner, click, Win+Shift+M); JG_CLICKS 0 disables it.
+  Teams presence only needs input, so the click is not required for that.
+- Auto Shift off: real Shift keys exist; Auto Shift adds delay and stray capitals.
+- The left thumb holds SYM and also presses the left bottom row, so SYM leaves that row empty.
+  Likewise NAV (right thumb) leaves the right bottom row empty.
+- Backtick: optional in BigQuery (needed for reserved words, special characters, or a dashed project ID outside FROM).
+  On Belgian AZERTY it is a dead key, so the backtick key sends it followed by a space.
+- `-` is on both BASE and SYM (frequent in French and SQL). `"` sits on the SYM home row; `#` moved to the bottom row.
 
-Removed from keymap.c during cleanup (re-add if needed)
-- VSCode shortcuts: format, run dbt, expand/shrink selection, explorer, git, search, terminal, problems,
-  block/line comment, split editor, go to file/line, multi-cursor (select all/next, skip, undo).
-- Old app launchers (Win+number per app, Explorer, search, clipboard, OneNote quick note, Spotify, Power BI),
-  web-search macro (Win+1 then Ctrl+T), Ctrl+1..5 tab selectors, Alt+F4, last app, paste as plain text.
-- Window snapping macros (Win+arrows are available on NAV), brightness keys, Caps Word, SYM lock,
-  one-shot Alt, Auto Shift (turned off: real Shift keys exist).
-- Should SYM become one-shot (tap then symbol)? Decided no: code often needs several symbols in a row
-  (`()`, `!=`, `--`, `'%x%'`, `=$A$1`), so holding is better. PERMISSIVE_HOLD makes quick holds reliable.
-- Removed from NAV to keep it simple (use the normal shortcuts on BASE instead): Undo, Cut, Copy, Paste,
-  Redo, Select all, Shift+Enter, Shift+Tab, previous/next/close tab.
-- Removed dedicated Save, Find, Replace keys: Ctrl+S/F/H are easy with Ctrl on the Tab thumb.
-- Removed Fill down and Run keys (Ctrl+D, Ctrl+Enter are easy with thumb Ctrl) and the single-key Alt+Tab (Alt is on the home-row pinky; Alt+Tab = Alt + Tab thumb).
+## Removed (history)
+- FN layer (folded into BASE and NAV).
+- Comment key (Ctrl+:), Run, Find, Replace, Save, Fill down, Filter keys.
+- NAV edit keys (Undo, Cut, Copy, Paste, Redo, Select all), Shift+Enter, Shift+Tab, tab switching, timed single-key Alt+Tab.
+- Right Alt and right Ctrl.
+- Old app launchers (Win+number per app), Ctrl+1..5 tab selectors, Alt+F4, last app, paste as plain text.
+- Window-snap macros (Win+arrows work on NAV), one-shot Alt, Caps Word, Auto Shift.

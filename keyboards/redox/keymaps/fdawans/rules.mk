@@ -1,7 +1,8 @@
 LTO_ENABLE = yes
 
 RGBLIGHT_ENABLE = yes  # layer colours
-MOUSEKEY_ENABLE = yes  # needed by the mouse jiggler
+MOUSE_ENABLE = yes     # mouse reports for the jiggler (jiggler.c)
+SRC += jiggler.c
 
 # Opt-in keylogger (prints every key position to hid_listen):
 #   qmk compile -kb redox/rev1 -km fdawans -e KEYLOGGER_ENABLE=yes

@@ -1,24 +1,44 @@
 # fdawans keymap for the Redox (rev1)
 
-Belgian AZERTY on Windows. Close to a standard keyboard, with three layers on the thumbs.
+Belgian AZERTY on Windows. Close to a standard keyboard, with two layers on the thumbs (SYM, NAV).
 Open `keymap_viewer.html` for a picture of every layer (regenerate it with `python keymap_viewer.py`).
+Set Windows to a Belgian AZERTY input layout: the keymap sends Belgian key codes.
 
 ## Thumbs
 | Left | | | Right | | |
 |---|---|---|---|---|---|
-| Space (hold: SYM) | Tab (hold: Ctrl) | Del (hold: FN) | Esc | Enter | Backspace (hold: NAV) |
+| Space (hold: SYM) | Tab (hold: Ctrl) | Del | Esc | Enter | Backspace (hold: NAV) |
 
-Above Esc: Comment (Ctrl+:). Ctrl+S/F/H/D/Enter etc. are typed normally with the Tab-thumb Ctrl.
+- Hold Tab a moment before the letter to get Ctrl (Ctrl+C/V/Z/S/F/H/D, Ctrl+Enter...). A quick Tab then letter stays Tab.
+- Secrets 1-4 sit on the keys just above Tab, Del, Esc and Enter. Each one types a login and presses Enter.
 
 ## Layers
-- **BASE**: digits on the number row, AZERTY letters, `( )` on the centre home keys,
-  `, . ' -` after N, `? ` next to M, `! è` / `é /` on the bottom row. Outer keys: Snip, Alt (home row), Shift, Win+V | Shift.
-- **SYM** (hold left thumb): F1-F10 on the number row, `{ }` under F4/F5, `[ ]` under F8/F9,
-  `à $ + = &` / `" - _ * %` on the home rows, `@` over A, backtick under F2, `< >` under `= &`, accents `à ç ù €`, dead `^` and `¨`.
-  The left bottom row stays empty because the left thumb is holding the layer.
-- **NAV** (hold right thumb): Win+1..0 on the number row (taskbar apps), arrows in an inverted T with
-  Home/End, PgUp/PgDn, Del/Backspace with auto-repeat; Ctrl/Alt/Shift/Win on the left home row.
-- **FN** (hold Del thumb): secrets 1-4, F11/F12, clear stuck keys, volume and media, virtual desktops, task view, Task Manager, mouse jiggler.
+- **BASE**
+  - Number row: Snip (Win+Shift+S), digits 1-0, Vol+.
+  - Letters: standard AZERTY. Centre keys: Play/Pause, Next (top), `( )` (home).
+  - Right of N: `, . ' -`; `?` right of M; bottom row: `! è` (left), `é /` (right).
+  - Outer left: Snip, Win+V (clipboard), Alt, Shift, Task Manager. Outer right: Vol+, Vol-, `?`, Shift. Bottom-right corner: mouse jiggler.
+- **SYM** (hold the left thumb)
+  - F1-F10 on the number row. Pairs: `( )` under F4/F5, `[ ]` under F8/F9, `{ }` under `= &`, `< >` under `à $`.
+  - Home rows: `à $ + = &` (left), `" - _ * %` (right).
+  - `@` on A, backtick on Z, `€` on E, `ç` on C, `ù` on U, dead `¨` (ë ï ü) and dead `^` (ê û ô î â) on the right.
+  - Right bottom: `; : # |` above `, . ' -`, backslash above `/`.
+  - The left bottom row stays empty: that thumb is holding the layer.
+- **NAV** (hold the right thumb)
+  - Win+1..0 on the number row (taskbar apps in pinned order). Clear stuck keys under Win+5.
+  - Left home row: Ctrl, Alt, Shift, Win to hold with the arrows (word jump, selection, window snapping).
+  - Right: arrows in an inverted T, Home/End beside Up, PgUp/PgDn on the pinky, Del and Backspace (auto-repeat).
+
+Underglow: green = SYM, red = NAV, purple = mouse jiggler on, off = BASE.
+
+## Mouse jiggler
+The bottom-right key starts it; pressing any other key stops it. It behaves like a hand resting on the mouse:
+bursts of 1-3 short eased moves with a small wobble every 15-90 s (random), an occasional scroll that is scrolled
+back, and sometimes an F15 tap (no visible effect). It never types text, and it pulls the cursor back when it
+drifts more than ~250 px. Every 10-20 min it also minimises all windows (Win+M), clicks 40 px in from the
+top-right corner of the desktop and restores the windows (Win+Shift+M); set `JG_CLICKS 0` in `jiggler.c` to turn that off.
+Risk: if a window stays visible (always-on-top, dialog, full screen, remote desktop), that click lands near its Close button.
+Code: `jiggler.c`; PC simulation of one hour: `gcc -O2 -o jiggler_sim jiggler_sim.c jiggler.c && ./jiggler_sim`.
 
 ## Build and flash
 ```
@@ -29,7 +49,10 @@ Flash `redox_rev1_base_fdawans.hex` with QMK Toolbox: press reset on one half, f
 ## Secrets
 Copy `secrets.example.c` to `secrets.c` (git-ignored) and fill it in. The strings are stored in the firmware
 and can be read back from the keyboard, so do not use high-value passwords.
+Build without them: `qmk compile -kb redox/rev1 -km fdawans -e NO_SECRETS=yes`.
 
 ## Other files
-- `ROADMAP.md`: parked ideas and decisions.
+- `ROADMAP.md`: open questions, parked ideas, decisions and what was removed.
 - `FREQUENCY.md`, `symbol_freq.py`: letter/symbol frequency notes and a counter for your own files.
+- `keymap_viewer.py` / `keymap_viewer.html`: layer picture generated from `keymap.c`.
+- `jiggler.c`, `jiggler.h`, `jiggler_sim.c`: mouse jiggler and its PC simulation.

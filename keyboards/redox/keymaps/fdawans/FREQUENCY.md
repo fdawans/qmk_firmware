@@ -24,15 +24,14 @@ f 2.2, g 2.0, y 2.0, p 1.9, b 1.5, v 1.0, k 0.8, j 0.15, x 0.15, q 0.10, z 0.07.
 
 ## Implications for this keymap
 - `é` (2.13%) is the 15th most frequent French letter, more than v, h, g, f, b, q, j; `à` and `è` rank above x, z, y, k.
-- The apostrophe is probably more frequent than `&`, `"`, `@`, `#`, `%` and should be at least as
-  easy as `é`: consider keeping it on BASE above the thumbs, not on SYM.
-- AZERTY puts Z, Q, W, X on prime top/home keys although they are rare: keep (standard) or revisit later.
+- The apostrophe is probably more frequent than `&`, `"`, `@`, `#`, `%`: it is on the BASE prime row.
+- AZERTY puts Z, Q, W, X on prime top/home keys although they are rare: kept on purpose (standard layout).
 
 ## Sources
 - https://www.sttmedia.com/characterfrequency-french (French letters incl. accents)
 - https://www.wikipedia.org/wiki/Letter_frequency
 - https://www.cryptogram.org/downloads/LANAKI%20Crypto%20Lessons/LESSON7.pdf (French letter counts)
-- https://backiee.wasmer.app/http_xahlee_info/comp/computer_language_char_distribution_html (code characters)
+- http://xahlee.info/comp/computer_language_char_distribution.html (code characters; could not be loaded, not used)
 - https://docs.rs/crate/symfreq/latest (symbol-frequency tool, sample output)
 
 ## Layout check (French letter shares per BASE row, from the table above)
@@ -40,5 +39,5 @@ f 2.2, g 2.0, y 2.0, p 1.9, b 1.5, v 1.0, k 0.8, j 0.15, x 0.15, q 0.10, z 0.07.
   AZERTY puts E, A, T, I, R, U, O on the top row and rare Q, F, G, H, J, K on the home row. Kept on purpose (standard layout).
 - é (2.13%) on the bottom row next to the right thumb: OK, it is more frequent than v, h, g, f, b, q, j.
 - à (0.54%) on SYM home pinky, è (0.35%) on BASE bottom row: proportionate.
-- Prime BASE symbols , . ' ? match the most frequent punctuation in French text and SQL strings.
+- Prime BASE symbols , . ' - match the most frequent punctuation in French text and SQL strings; ? is next to M.
 - SYM home rows hold = _ - * + $ & % and " (swapped with the rare #). - is also on BASE next to M.
