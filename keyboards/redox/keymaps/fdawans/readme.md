@@ -47,10 +47,10 @@ qmk compile -kb redox/rev1 -km fdawans
 Flash `redox_rev1_base_fdawans.hex` with QMK Toolbox: press reset on one half, flash, then the other half.
 
 ## Secrets
-`secrets.c` (committed) holds the login macros. The real strings go in `secrets_data.h`, which is git-ignored:
-copy `secrets_data.example.h` to `secrets_data.h` and fill in your values. Without it the build uses the fake
-example values. The strings are stored in the firmware and can be read back from the keyboard, so do not use
-high-value passwords. Build without the macros: `qmk compile -kb redox/rev1 -km fdawans -e NO_SECRETS=yes`.
+`secrets.c` (committed) holds the login macros and the usernames. Only the password is private: create
+`secrets_data.h` (git-ignored) next to it with one line, `#define SECRET_PASSWORD "your password"`.
+Without it the build uses a fake password. The password is stored in the firmware and can be read back from
+the keyboard, so do not use a high-value one. Build without the macros: `qmk compile -kb redox/rev1 -km fdawans -e NO_SECRETS=yes`.
 
 ## Other files
 - `ROADMAP.md`: open questions, parked ideas, decisions and what was removed.

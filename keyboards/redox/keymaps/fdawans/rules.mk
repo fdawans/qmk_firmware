@@ -12,8 +12,8 @@ ifeq ($(strip $(KEYLOGGER_ENABLE)), yes)
     OPT_DEFS += -DKEYLOGGER_ENABLE
 endif
 
-# Login macros: code in secrets.c (committed), real strings in secrets_data.h (git-ignored).
-# Without secrets_data.h the fake values in secrets_data.example.h are used. Skip entirely with NO_SECRETS=yes
+# Login macros: code and usernames in secrets.c (committed), password in secrets_data.h (git-ignored).
+# Without secrets_data.h a fake password is used. Skip entirely with NO_SECRETS=yes
 ifneq ($(strip $(NO_SECRETS)), yes)
     SRC += secrets.c
 endif
