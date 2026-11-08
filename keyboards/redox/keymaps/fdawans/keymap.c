@@ -65,7 +65,7 @@ void jg_click(void) {
     host_mouse_send(&r);
 }
 
-static void update_led(void); // defined below
+static void update_led(layer_state_t state); // defined below
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     // Usage statistics: count presses per key and layer (no order kept, see keycount.c)
@@ -76,7 +76,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     // Touching any other key while the jiggler runs gives control back to you
     if (record->event.pressed && keycode != JIGGLER && jiggler_is_on()) {
         jiggler_stop();
-        update_led();
+        update_led(layer_state);
     }
 
     switch (keycode) {
@@ -90,6 +90,14 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         case CNT_DUMP: // type the key counts (open an empty Notepad first)
             if (record->event.pressed) {
                 keycount_dump();
+            }
+            return false;
+
+        case KB_TEST: // layout self-test: types a known line; open Notepad and compare
+            if (record->event.pressed) {
+                // If Windows uses the Belgian AZERTY layout, the output is exactly:
+                // @#$%&*()_+-=[]{}|\;:'",.<>/? 0123456789 AZaz
+                SEND_STRING("@#$%&*()_+-=[]{}|\\;:'\",.<>/? 0123456789 AZaz\n");
             }
             return false;
 
@@ -108,7 +116,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         case JIGGLER:
             if (record->event.pressed) {
                 jiggler_toggle(timer_read32());
-                update_led(); // show/hide the purple jiggler colour right away
+                update_led(layer_state); // show/hide the purple jiggler colour right away
             }
             return false;
     }
@@ -140,9 +148,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      _______  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,_______  ,_______  ,XXXXXXX  ,                _______  ,_______  ,_______  ,XXXXXXX  ,BSLS     ,XXXXXXX  ,XXXXXXX 
   ),
 [_NAV] = LAYOUT(
-  // Hold RIGHT thumb. Number row = Win+1..0 (taskbar apps), Under Win+1: type key counts; reset counts on the bottom-left corner (out of the way). Clear stuck keys under Win+5. Left home: Ctrl, Alt, Shift, Win to hold with arrows. Right: arrows (inverted T), Home/End beside Up, PgUp/PgDn on the pinky column, Del and Backspace (auto-repeat). Use normal Ctrl+Z/X/C/V on BASE
+  // Hold RIGHT thumb. Number row = Win+1..0 (taskbar apps), Under Win+1: type key counts; under Win+3: layout test; reset counts on the bottom-left corner (out of the way). Clear stuck keys under Win+5. Left home: Ctrl, Alt, Shift, Win to hold with arrows. Right: arrows (inverted T), Home/End beside Up, PgUp/PgDn on the pinky column, Del and Backspace (auto-repeat). Use normal Ctrl+Z/X/C/V on BASE
      _______  ,LGUI(KC_1) ,LGUI(KC_2) ,LGUI(KC_3) ,LGUI(KC_4) ,LGUI(KC_5) ,                LGUI(KC_6) ,LGUI(KC_7) ,LGUI(KC_8) ,LGUI(KC_9) ,LGUI(KC_0) ,_______ ,
-     _______  ,CNT_DUMP ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,CLR_KB   ,XXXXXXX  ,                XXXXXXX  ,KC_DEL   ,KC_HOME  ,KC_UP    ,KC_END   ,KC_PGUP  ,_______ ,
+     _______  ,CNT_DUMP ,XXXXXXX  ,KB_TEST  ,XXXXXXX  ,CLR_KB   ,XXXXXXX  ,                XXXXXXX  ,KC_DEL   ,KC_HOME  ,KC_UP    ,KC_END   ,KC_PGUP  ,_______ ,
      _______  ,XXXXXXX  ,KC_LCTL  ,KC_LALT  ,KC_LSFT  ,KC_LGUI  ,XXXXXXX  ,                XXXXXXX  ,KC_BSPC  ,KC_LEFT  ,KC_DOWN  ,KC_RIGHT ,KC_PGDN  ,_______ ,
      _______  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,                XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,_______ ,
      CNT_RESET ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,_______  ,_______  ,XXXXXXX  ,                _______  ,_______  ,_______  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX 
@@ -156,13 +164,20 @@ bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
     return keycode != CTL_TAB;
 }
 
-// Underglow: purple = mouse jiggler on, green = SYM, red = NAV, off = BASE
-static void update_led(void) {
+// Underglow: purple = mouse jiggler on, green = SYM, red = NAV, off = BASE.
+// White for 1.5 s at start-up: quick check that the LEDs work.
+#define BOOT_FLASH_MS 1500
+static bool     boot_flash = true;
+static uint16_t boot_timer;
+
+// `state` is the NEW layer state (inside layer_state_set_user, the global layer_state is still the old one)
+static void update_led(layer_state_t state) {
+    if (boot_flash) return;
     if (jiggler_is_on()) {
         rgblight_enable_noeeprom();
         rgblight_sethsv_noeeprom(HSV_PURPLE);
     } else {
-        switch (get_highest_layer(layer_state)) {
+        switch (get_highest_layer(state)) {
             case _NAV:
                 rgblight_enable_noeeprom();
                 rgblight_sethsv_noeeprom(HSV_RED);
@@ -179,15 +194,23 @@ static void update_led(void) {
 }
 
 layer_state_t layer_state_set_user(layer_state_t state) {
-    update_led(); // layer colour
+    update_led(state); // layer colour
     return state;
 }
 
 void keyboard_post_init_user(void) {
     keycount_init();
+    rgblight_enable_noeeprom();
+    rgblight_mode_noeeprom(RGBLIGHT_MODE_STATIC_LIGHT); // no animation, in case the saved mode was one
+    rgblight_sethsv_noeeprom(HSV_WHITE);
+    boot_timer = timer_read();
 }
 
 void matrix_scan_user(void) {
+    if (boot_flash && timer_elapsed(boot_timer) > BOOT_FLASH_MS) {
+        boot_flash = false;
+        update_led(layer_state);
+    }
     jiggler_task(timer_read32());
     keycount_task();
 }

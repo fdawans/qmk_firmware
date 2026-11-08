@@ -60,7 +60,7 @@ LBL = {
     # Windows, apps, media
     "SNIP": ("Snip", "sys"), "WINV": ("Win+V\nclipboard", "sys"), "TASKM": ("Task\nmanager", "sys"),
     "JIGGLER": ("Mouse\njiggler", "sys"), "CLR_KB": ("Clear\nstuck keys", "sys"),
-    "CNT_DUMP": ("Type key\ncounts", "sys"), "CNT_RESET": ("Reset\ncounts", "sys"),
+    "KB_TEST": ("Layout\ntest", "sys"), "CNT_DUMP": ("Type key\ncounts", "sys"), "CNT_RESET": ("Reset\ncounts", "sys"),
     "KC_VOLU": ("Vol +", "sys"), "KC_VOLD": ("Vol −", "sys"), "KC_MUTE": ("Mute", "sys"),
     "KC_MPLY": ("Play\nPause", "sys"), "KC_MNXT": ("Next", "sys"), "KC_MPRV": ("Prev", "sys"),
     # login macros

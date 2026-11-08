@@ -8,6 +8,7 @@ enum custom_keycodes {
     BTICK,
     CNT_DUMP,
     CNT_RESET,
+    KB_TEST,
     SECRET1,
     SECRET2,
     SECRET3,

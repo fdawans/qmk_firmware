@@ -3,7 +3,8 @@
 Belgian AZERTY on Windows. Close to a standard keyboard, with two layers on the thumbs (SYM, NAV).
 Open `keymap_viewer.html` for a picture of every layer, or print `keymap_cheatsheet.html` (all layers on one A4 page).
 Regenerate both with `python keymap_viewer.py`.
-Set Windows to a Belgian AZERTY input layout: the keymap sends Belgian key codes.
+Set Windows to a Belgian AZERTY input layout on every PC (e.g. "Belgian (Period)"): the keymap sends Belgian key
+codes, so on a French layout many symbols come out wrong. Check with the layout test key (NAV, under Win+3).
 
 ## Thumbs
 | Left | | | Right | | |

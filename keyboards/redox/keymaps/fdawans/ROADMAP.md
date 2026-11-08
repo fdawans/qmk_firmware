@@ -1,6 +1,9 @@
 # Keymap roadmap
 
 ## To check after flashing
+- Both PCs on Belgian AZERTY (home PC switched from French). Layout test key (NAV, under Win+3) must type exactly:
+  @#$%&*()_+-=[]{}|\;:'",.<>/? 0123456789 AZaz
+- Underglow: white flash at start-up, green while holding Space, red while holding Backspace.
 - `( )` is on both the BASE centre keys and SYM (under F4/F5). Keep the one you actually use, drop the other.
 - Tab/Ctrl: a quick Tab then letter must stay Tab; a short hold must give Ctrl. Adjust TAPPING_TERM if needed.
 - Space/SYM and Backspace/NAV holds (PERMISSIVE_HOLD is on for them).
