@@ -49,7 +49,7 @@ Very relevant
   Ctrl+Space (BigQuery autocomplete, Excel select column), Ctrl+Del (delete word), and the comment shortcut
   (Ctrl+: on AZERTY, with ':' on SYM which the same thumb holds). Idea: a second Ctrl on the right
   (Enter hold = Ctrl, or a free right-hand key).
-- Key counters are in (keycount.c, NAV keys under Win+1/Win+2), saved in EEPROM every 10 min. They live in the
+- Key counters are in (keycount.c; NAV: report under Win+1, reset on the bottom-left corner), saved in EEPROM every 10 min. They live in the
   half plugged into USB: keep plugging the same half. Not tested on the board yet. Next: let keymap_viewer.py read a saved report
   and colour each key by use (heatmap), then decide swaps such as `=` on BASE from real data.
 Relevant

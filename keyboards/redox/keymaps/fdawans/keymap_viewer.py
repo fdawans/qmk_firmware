@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Generate keymap_viewer.html from keymap.c (layers) + redox/rev1/info.json (geometry).
+"""Draw the keymap from keymap.c (layers) + redox/rev1/info.json (key positions).
 
-Run:  python keymap_viewer.py        (from anywhere)
-Secrets are never printed: SECRET1..4 only show as "Secret 1..4".
+Writes two files next to this script:
+  keymap_viewer.html     one large picture per layer, for the screen
+  keymap_cheatsheet.html all layers on one A4 portrait page, for printing or a small window
+
+Run:  python keymap_viewer.py   (from anywhere)
+Secrets are never shown: SECRET1..4 only appear as "Secret 1..4".
 """
 import html
 import json
@@ -15,72 +19,77 @@ KEYMAP = (HERE / "keymap.c").read_text(encoding="utf-8")
 INFO = json.loads((REPO / "keyboards/redox/rev1/info.json").read_text(encoding="utf-8"))
 GEOM = INFO["layouts"]["LAYOUT"]["layout"]
 
-# token -> (label, category)  category drives the colour
-LBL = {
-    "CLR_KB": ("Clear\nkeys", "sys"), "SAVE": ("Save\nCtrl+S", "sys"),
-    "KC_ESC": ("Esc", "mod"), "KC_TAB": ("Tab", "mod"), "KC_BSPC": ("Bksp", "mod"), "KC_DEL": ("Del", "mod"), "KC_LSFT": ("Shift", "mod"), "KC_RSFT": ("Shift", "mod"),
-    "KC_LCTL": ("Ctrl", "mod"), "KC_RCTL": ("Ctrl", "mod"), "KC_LALT": ("Alt", "mod"), "KC_LGUI": ("Win", "mod"), "KC_RGUI": ("Win", "mod"),
-    "SNIP": ("Snip\n(Win+Shift+S)", "sys"), "FN_DEL": ("Del\n(hold: FN)", "layer"), "BE_DIAE": ("¨ dead\n(ë ï ü)", "acc"),
-    "KC_F1": ("F1", "sys"), "KC_F2": ("F2", "sys"), "KC_F3": ("F3", "sys"), "KC_F4": ("F4", "sys"), "KC_F5": ("F5", "sys"), "KC_F6": ("F6", "sys"), "KC_F7": ("F7", "sys"), "KC_F8": ("F8", "sys"), "KC_F9": ("F9", "sys"), "KC_F10": ("F10", "sys"), "KC_F11": ("F11", "sys"), "KC_F12": ("F12", "sys"),
-    "CNT_DUMP": ("Type key\ncounts", "sys"), "CNT_RESET": ("Reset\ncounts", "sys"),
-    "CTL_TAB": ("Tab\n(hold: Ctrl)", "thumb"), "BTICK": ("`", "sym"), "CMNT": ("Comment\nCtrl+:", "edit"), "WINV": ("Win+V\nclipboard", "sys"), "FIND": ("Find\nCtrl+F", "edit"), "REPL": ("Replace\nCtrl+H", "edit"),
-    "RUNQ": ("Run\nCtrl+Enter", "edit"), "FILLD": ("Fill down\nCtrl+D", "edit"), "FLTR": ("Filter\nCtrl+Shift+L", "edit"),
-    "KC_VOLU": ("Vol +", "media"), "KC_VOLD": ("Vol −", "media"),
-    "KC_ENT": ("Enter", "thumb"), "SYM_SPC": ("Space\n(hold: SYM)", "layer"),
-    "NAV_BSPC": ("Bksp\n(hold: NAV)", "layer"), "MO(_FN)": ("FN\n(hold)", "layer"),
-    "BE_COMM": (",", "sym"), "BE_DOT": (".", "sym"), "BE_QUES": ("?", "sym"), "BE_SECT": ("§", "sym"), "BE_HASH": ("#", "sym"), "BE_AMPR": ("&", "sym"),
-    "BE_EACU": ("é", "acc"), "BE_EGRV": ("è", "acc"), "BE_AGRV": ("à", "acc"), "BE_CCED": ("ç", "acc"),
-    "BE_UGRV": ("ù", "acc"), "EURO": ("€", "acc"), "DCIR": ("^ dead\n(ê û ô)", "acc"),
-    "BE_EXLM": ("!", "sym"), "AT": ("@", "sym"), "HASH": ("#", "sym"), "BE_DLR": ("$", "sym"),
-    "BE_PERC": ("%", "sym"), "BE_AMPR": ("&", "sym"), "BE_ASTR": ("*", "sym"), "BE_TILD": ("~", "sym"),
-    "BE_GRV": ("`", "sym"), "LCBR": ("{", "brk"), "LBRC": ("[", "brk"), "BE_LPRN": ("(", "brk"),
-    "LESSTN": ("<", "brk"), "BE_DQUO": ('"', "sym"), "PIPE": ("|", "sym"), "MORETN": (">", "brk"),
-    "BE_RPRN": (")", "brk"), "RBRC": ("]", "brk"), "RCBR": ("}", "brk"), "BSLS": ("\\", "sym"),
-    "BE_SLSH": ("/", "sym"), "BE_UNDS": ("_", "sym"), "BE_QUOT": ("'", "sym"), "BE_MINS": ("-", "sym"),
-    "BE_PLUS": ("+", "sym"), "BE_EQL": ("=", "sym"), "BE_SCLN": (";", "sym"), "BE_COLN": (":", "sym"),
-    "KC_PGUP": ("PgUp", "nav"), "KC_PGDN": ("PgDn", "nav"), "KC_HOME": ("Home", "nav"), "KC_END": ("End", "nav"),
-    "KC_UP": ("↑", "nav"), "KC_DOWN": ("↓", "nav"), "KC_LEFT": ("←", "nav"), "KC_RIGHT": ("→", "nav"),
-    "SH_ENT": ("Shift\n+Enter", "nav"), "SH_TAB": ("Shift\n+Tab", "nav"), "SEL": ("Select\nall", "edit"),
-    "ALT_TAB": ("Alt+Tab", "sys"), "UNDO": ("Undo", "edit"), "REDO": ("Redo", "edit"), "CUT": ("Cut", "edit"),
-    "COPY": ("Copy", "edit"), "PASTE": ("Paste", "edit"), "LEFTTAB": ("Tab ←", "nav"), "RIGHTTAB": ("Tab →", "nav"),
-    "QUITTAB": ("Close\ntab", "nav"),
-    "DESK_L": ("Desktop ←", "sys"), "DESK_R": ("Desktop →", "sys"), "TASKV": ("Task\nview", "sys"),
-    "SHOWD": ("Show\ndesktop", "sys"), "TASKM": ("Task\nmanager", "sys"),
-    "VOLUP": ("Vol +", "media"), "VOLDN": ("Vol −", "media"), "KC_MUTE": ("Mute", "media"),
-    "KC_MPLY": ("Play\n/Pause", "media"), "KC_MPRV": ("Prev", "media"), "KC_MNXT": ("Next", "media"),
-    "SECRET1": ("Secret 1", "secret"), "SECRET2": ("Secret 2", "secret"),
-    "SECRET3": ("Secret 3", "secret"), "SECRET4": ("Secret 4", "secret"), "JIGGLER": ("Mouse\njiggler", "sys"),
+# Colour groups (kept few on purpose)
+GROUPS = {
+    "char": "Letters and digits",
+    "sym": "Symbols and accents",
+    "mod": "Modifiers and thumb keys",
+    "layer": "Layer keys (hold)",
+    "nav": "Navigation",
+    "sys": "Windows, apps, media, F-keys",
+    "secret": "Login macros",
+    "none": "Nothing",
+    "trns": "Same as BASE",
 }
-for i in range(10):
-    LBL["LGUI(KC_%d)" % i] = ("Win+%d\n(taskbar %d)" % (i, i if i else 10), "app")
-for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
-    LBL["BE_" + c] = (c, "letter")
-for d in "0123456789":
-    LBL["BE_" + d] = (d, "digit")
 
-CATS = {
-    "letter": "Letters", "digit": "Digits", "sym": "Symbols", "brk": "Brackets / < >", "acc": "Accents / €",
-    "mod": "Modifiers", "thumb": "Thumb keys", "layer": "Layer keys (hold)", "nav": "Navigation",
-    "edit": "Edit shortcuts", "app": "Win+number (taskbar apps)", "sys": "System / shortcuts",
-    "media": "Media", "secret": "Secrets (macros)", "none": "Unused", "trns": "Falls through to base",
+# token -> (label, group)
+LBL = {
+    # modifiers and thumb keys
+    "KC_ESC": ("Esc", "mod"), "KC_TAB": ("Tab", "mod"), "KC_BSPC": ("Bksp", "mod"), "KC_DEL": ("Del", "mod"),
+    "KC_ENT": ("Enter", "mod"), "KC_LSFT": ("Shift", "mod"), "KC_RSFT": ("Shift", "mod"),
+    "KC_LCTL": ("Ctrl", "mod"), "KC_RCTL": ("Ctrl", "mod"), "KC_LALT": ("Alt", "mod"),
+    "KC_LGUI": ("Win", "mod"), "KC_RGUI": ("Win", "mod"),
+    "CTL_TAB": ("Tab\n(hold Ctrl)", "mod"),
+    # layer keys
+    "SYM_SPC": ("Space\n(hold SYM)", "layer"), "NAV_BSPC": ("Bksp\n(hold NAV)", "layer"),
+    # symbols and accents
+    "BE_COMM": (",", "sym"), "BE_DOT": (".", "sym"), "BE_QUES": ("?", "sym"), "BE_EXLM": ("!", "sym"),
+    "BE_QUOT": ("'", "sym"), "BE_DQUO": ('"', "sym"), "BE_MINS": ("-", "sym"), "BE_UNDS": ("_", "sym"),
+    "BE_PLUS": ("+", "sym"), "BE_EQL": ("=", "sym"), "BE_ASTR": ("*", "sym"), "BE_SLSH": ("/", "sym"),
+    "BSLS": ("\\", "sym"), "PIPE": ("|", "sym"), "BE_SCLN": (";", "sym"), "BE_COLN": (":", "sym"),
+    "BE_PERC": ("%", "sym"), "BE_DLR": ("$", "sym"), "BE_AMPR": ("&", "sym"), "BE_HASH": ("#", "sym"),
+    "AT": ("@", "sym"), "BE_TILD": ("~", "sym"), "BTICK": ("`", "sym"), "BE_SECT": ("§", "sym"),
+    "BE_LPRN": ("(", "sym"), "BE_RPRN": (")", "sym"), "LBRC": ("[", "sym"), "RBRC": ("]", "sym"),
+    "LCBR": ("{", "sym"), "RCBR": ("}", "sym"), "LESSTN": ("<", "sym"), "MORETN": (">", "sym"),
+    "BE_EACU": ("é", "sym"), "BE_EGRV": ("è", "sym"), "BE_AGRV": ("à", "sym"), "BE_CCED": ("ç", "sym"),
+    "BE_UGRV": ("ù", "sym"), "EURO": ("€", "sym"),
+    "DCIR": ("^ dead\nê û ô", "sym"), "BE_DIAE": ("¨ dead\në ï ü", "sym"),
+    # navigation
+    "KC_UP": ("↑", "nav"), "KC_DOWN": ("↓", "nav"), "KC_LEFT": ("←", "nav"), "KC_RIGHT": ("→", "nav"),
+    "KC_HOME": ("Home", "nav"), "KC_END": ("End", "nav"), "KC_PGUP": ("PgUp", "nav"), "KC_PGDN": ("PgDn", "nav"),
+    # Windows, apps, media
+    "SNIP": ("Snip", "sys"), "WINV": ("Win+V\nclipboard", "sys"), "TASKM": ("Task\nmanager", "sys"),
+    "JIGGLER": ("Mouse\njiggler", "sys"), "CLR_KB": ("Clear\nstuck keys", "sys"),
+    "CNT_DUMP": ("Type key\ncounts", "sys"), "CNT_RESET": ("Reset\ncounts", "sys"),
+    "KC_VOLU": ("Vol +", "sys"), "KC_VOLD": ("Vol −", "sys"), "KC_MUTE": ("Mute", "sys"),
+    "KC_MPLY": ("Play\nPause", "sys"), "KC_MNXT": ("Next", "sys"), "KC_MPRV": ("Prev", "sys"),
+    # login macros
+    "SECRET1": ("Secret 1", "secret"), "SECRET2": ("Secret 2", "secret"),
+    "SECRET3": ("Secret 3", "secret"), "SECRET4": ("Secret 4", "secret"),
 }
+for i in range(1, 13):
+    LBL["KC_F%d" % i] = ("F%d" % i, "sys")
+for i in range(10):
+    LBL["LGUI(KC_%d)" % i] = ("Win+%d" % i, "sys")
+for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+    LBL["BE_" + c] = (c, "char")
+for d in "0123456789":
+    LBL["BE_" + d] = (d, "char")
 
 
 def parse_layers(src):
     layers = []
     for m in re.finditer(r"\[(_\w+)\]\s*=\s*LAYOUT\((.*?)\n\s*\),", src, re.S):
         name, body = m.group(1), m.group(2)
-        desc = ""
-        lines = []
+        desc, lines = "", []
         for ln in body.splitlines():
             st = ln.strip()
             if st.startswith("//"):
-                if not st.startswith("//┌") and not st.startswith("//├") and not st.startswith("//└") and not desc:
-                    desc = st[2:].strip()
+                desc = desc or st[2:].strip()
                 continue
             lines.append(ln)
         toks = [t.strip() for t in re.split(r",(?![^()]*\))", " ".join(lines)) if t.strip()]
-        layers.append((name, desc, toks))
+        layers.append((name.lstrip("_"), desc, toks))
     return layers
 
 
@@ -94,51 +103,92 @@ def label(tok):
 
 layers = parse_layers(KEYMAP)
 assert layers and all(len(t) == 70 for _, _, t in layers), [(n, len(t)) for n, _, t in layers]
-base_tokens = layers[0][2]
+base = layers[0][2]
+UNITS_W = max(g["x"] + g.get("w", 1) for g in GEOM)
+UNITS_H = max(g["y"] + g.get("h", 1) for g in GEOM)
 
+
+def key_size_class(lab):
+    if len(lab) <= 2 or re.fullmatch(r"F\d+", lab):
+        return " big"
+    return " sm" if max(len(x) for x in lab.split("\n")) > 7 else ""
+
+
+def board(toks, is_base, unit, gap, unit_name, show_base_labels):
+    out = []
+    for i, (g, tok) in enumerate(zip(GEOM, toks)):
+        lab, grp = label(tok)
+        if grp == "trns" and not is_base and show_base_labels:
+            lab = label(base[i])[0]
+        out.append('<div class="k %s%s" title="%s" style="left:%.2f%s;top:%.2f%s;width:%.2f%s;height:%.2f%s">%s</div>' % (
+            grp, key_size_class(lab) if lab else "", html.escape(tok),
+            g["x"] * unit, unit_name, g["y"] * unit, unit_name,
+            g.get("w", 1) * unit - gap, unit_name, g.get("h", 1) * unit - gap, unit_name, html.escape(lab)))
+    return '<div class="board" style="width:%.2f%s;height:%.2f%s">%s</div>' % (
+        UNITS_W * unit, unit_name, UNITS_H * unit, unit_name, "".join(out))
+
+
+COLOURS = """:root{--bg:#f7f7f5;--fg:#1d1d1b;--mut:#6b6b66;--line:#cfcec7;
+--char:#ffffff;--sym:#fcefc7;--mod:#dde3ea;--layer:#a9cdf2;--nav:#cfeccf;--sys:#ebe6f5;--secret:#f8c7c7;--none:#e7e6e1}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ececea;--mut:#a3a39c;--line:#3c3c38;
+--char:#2b2b29;--sym:#4b4122;--mod:#343a42;--layer:#24527f;--nav:#22472a;--sys:#3a3348;--secret:#6b2a2a;--none:#242422}}
+@media print{:root{--bg:#fff;--fg:#000;--mut:#555;--line:#999;
+--char:#fff;--sym:#fcefc7;--mod:#dde3ea;--layer:#a9cdf2;--nav:#cfeccf;--sys:#ebe6f5;--secret:#f8c7c7;--none:#eee}}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif}
+.board{position:relative}
+.k{position:absolute;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+text-align:center;white-space:pre-line;overflow:hidden;line-height:1.1}
+.k.char{background:var(--char)}.k.sym{background:var(--sym)}.k.mod{background:var(--mod)}.k.layer{background:var(--layer);font-weight:600}
+.k.nav{background:var(--nav)}.k.sys{background:var(--sys)}.k.secret{background:var(--secret)}.k.none{background:var(--none)}
+.k.trns{background:transparent;border-style:dashed;color:var(--mut);font-style:italic}
+.k.big{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;color:var(--mut)}
+.legend i{display:inline-block;border:1px solid var(--line);vertical-align:-2px}
+.legend i.trns{border-style:dashed}"""
+
+
+def legend(size, gap):
+    return '<div class="legend" style="gap:%s">%s</div>' % (gap, "".join(
+        '<span><i class="%s" style="width:%s;height:%s;margin-right:4px;background:var(--%s)"></i>%s</span>'
+        % (g, size, size, g if g != "trns" else "bg", html.escape(n)) for g, n in GROUPS.items()))
+
+
+# 1) Screen viewer
 U = 56
-out_layers = []
+viewer = []
 for name, desc, toks in layers:
-    keys = []
-    for g, tok in zip(GEOM, toks):
-        lab, cat = label(tok)
-        if cat == "trns" and name != "_BASE":
-            lab = label(base_tokens[len(keys)])[0]
-        keys.append({"x": g["x"] * U, "y": g["y"] * U, "w": g.get("w", 1) * U, "h": g.get("h", 1) * U,
-                     "label": lab, "cat": cat, "raw": tok if not tok.startswith("SECRET") else tok})
-    out_layers.append({"name": name.lstrip("_"), "desc": desc, "keys": keys})
-
-W = max(k["x"] + k["w"] for l in out_layers for k in l["keys"]) + 4
-H = max(k["y"] + k["h"] for l in out_layers for k in l["keys"]) + 4
-
-U2 = U
-parts = []
-for L in out_layers:
-    ks = "".join(
-        '<div class="k %s%s" title="%s" style="left:%dpx;top:%dpx;width:%dpx;height:%dpx;background:var(--%s)">%s</div>'
-        % (k["cat"], " big" if (len(k["label"]) <= 2 or re.fullmatch(r"F\d+", k["label"])) else (" sm" if max(len(x) for x in k["label"].split(chr(10))) > 8 else ""), html.escape(k["raw"]), k["x"], k["y"], k["w"] - 4, k["h"] - 4,
-           k["cat"], html.escape(k["label"]))
-        for k in L["keys"])
-    parts.append('<section><h2>%s</h2><p class="desc">%s</p><div class="scroll"><div class="board" style="width:%dpx;height:%dpx">%s</div></div></section>'
-                 % (html.escape(L["name"]), html.escape(L["desc"]), W, H, ks))
-legend = "".join('<span><i style="background:var(--%s)"></i>%s</span>' % (c, html.escape(n)) for c, n in CATS.items())
-STYLE = """:root{--bg:#f7f7f5;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--line:#d9d8d2;
---letter:#fff;--digit:#eef0f4;--sym:#fdf1d6;--brk:#fbe2b8;--acc:#e8def8;--mod:#dfe3e8;--thumb:#cfe8ff;--layer:#b9d8f7;
---nav:#d7f0dc;--edit:#c8ebd0;--app:#ffe0e0;--sys:#e9e9e4;--media:#e0f2f1;--secret:#ffc9c9;--none:#e3e2dc;--trns:transparent}
-@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ececea;--mut:#a3a39c;--card:#1f1f1d;--line:#3a3a36;
---letter:#2b2b29;--digit:#26292f;--sym:#4a4026;--brk:#5a4620;--acc:#3b3354;--mod:#34383e;--thumb:#1f3b57;--layer:#27507a;
---nav:#1f4129;--edit:#265233;--app:#573030;--sys:#2d2d2a;--media:#1f4040;--secret:#6b2a2a;--none:#2c2c29}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif;padding:16px}
-h1{font-size:18px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 2px}p.s,.desc{margin:0 0 10px;color:var(--mut)}
-.scroll{overflow-x:auto;padding-bottom:8px}.board{position:relative}
-.k{position:absolute;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;text-align:center;
-font-size:13px;line-height:1.15;white-space:pre-line;padding:2px;overflow:hidden}
-.k.big{font-size:17px;font-weight:600}.k.sm{font-size:10px}.k.trns{border:1px dashed var(--mut);opacity:.8;color:var(--mut);font-style:italic}.k.none{background:var(--none);border:1px solid var(--line)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;color:var(--mut);font-size:12px}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line);vertical-align:-3px;margin-right:5px}"""
+    viewer.append('<section><h2>%s</h2><p class="desc">%s</p><div class="scroll">%s</div></section>'
+                  % (html.escape(name), html.escape(desc), board(toks, name == "BASE", U, 4, "px", True)))
+VIEWER_CSS = COLOURS + """
+body{padding:16px;font-size:14px;line-height:1.4}h1{font-size:18px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 2px}
+p.s,.desc{margin:0 0 10px;color:var(--mut)}.scroll{overflow-x:auto;padding-bottom:8px}
+.k{border-radius:7px;font-size:13px;padding:2px}.k.big{font-size:17px}.k.sm{font-size:10px}
+.legend{margin-top:14px;font-size:12px}.legend i{border-radius:4px}"""
 page = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>Redox keymap viewer</title><style>%s</style></head><body><h1>Redox keymap (Belgian AZERTY, Windows)</h1>'
-        '<p class="s">All layers, no JavaScript. Dashed keys fall through to the base layer (shown faded). Hover a key for its keycode.</p>%s'
-        '<div class="legend">%s</div></body></html>' % (STYLE, "".join(parts), legend))
+        '<p class="s">Dashed keys do the same as on BASE (shown faded). Hover a key for its keycode. '
+        'Printable one-page version: keymap_cheatsheet.html</p>%s%s</body></html>'
+        % (VIEWER_CSS, legend("14px", "8px 14px"), "".join(viewer)))
 (HERE / "keymap_viewer.html").write_text(page, encoding="utf-8")
-print("wrote", HERE / "keymap_viewer.html", [l["name"] for l in out_layers])
+
+# 2) One-page cheat sheet (A4 portrait)
+UMM = 10.0  # key size in mm
+sheet = []
+for name, desc, toks in layers:
+    hold = {"BASE": "", "SYM": "hold Space (left thumb)", "NAV": "hold Backspace (right thumb)"}.get(name, "")
+    sheet.append('<section><h2>%s <span>%s</span></h2>%s</section>'
+                 % (html.escape(name), html.escape(hold), board(toks, name == "BASE", UMM, 0.6, "mm", False)))
+SHEET_CSS = COLOURS + """
+@page{size:A4 portrait;margin:8mm}
+body{font-size:7pt;padding:8mm}@media print{body{padding:0}}
+h1{font-size:11pt;margin:0 0 1mm}h2{font-size:9pt;margin:3mm 0 1mm}h2 span{font-weight:400;color:var(--mut)}
+.k{border-radius:1.5mm;font-size:6pt;padding:0.3mm}.k.big{font-size:9pt}.k.sm{font-size:5pt}
+.legend{gap:1mm 4mm;margin-top:3mm;font-size:6.5pt}.legend i{border-radius:1mm}
+section{break-inside:avoid}"""
+page = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>Redox cheat sheet</title><style>%s</style></head><body><h1>Redox cheat sheet (Belgian AZERTY)</h1>'
+        '%s%s</body></html>' % (SHEET_CSS, "".join(sheet), legend("3mm", "1mm 4mm")))
+(HERE / "keymap_cheatsheet.html").write_text(page, encoding="utf-8")
+
+print("wrote keymap_viewer.html and keymap_cheatsheet.html:", [n for n, _, _ in layers])

@@ -1,7 +1,8 @@
 # fdawans keymap for the Redox (rev1)
 
 Belgian AZERTY on Windows. Close to a standard keyboard, with two layers on the thumbs (SYM, NAV).
-Open `keymap_viewer.html` for a picture of every layer (regenerate it with `python keymap_viewer.py`).
+Open `keymap_viewer.html` for a picture of every layer, or print `keymap_cheatsheet.html` (all layers on one A4 page).
+Regenerate both with `python keymap_viewer.py`.
 Set Windows to a Belgian AZERTY input layout: the keymap sends Belgian key codes.
 
 ## Thumbs
@@ -25,7 +26,7 @@ Set Windows to a Belgian AZERTY input layout: the keymap sends Belgian key codes
   - Right bottom: `; : # |` above `, . ' -`, backslash above `/`.
   - The left bottom row stays empty: that thumb is holding the layer.
 - **NAV** (hold the right thumb)
-  - Win+1..0 on the number row (taskbar apps in pinned order). Type key counts / reset counts under Win+1 / Win+2, Clear stuck keys under Win+5.
+  - Win+1..0 on the number row (taskbar apps in pinned order). Type key counts under Win+1, reset counts on the bottom-left corner, Clear stuck keys under Win+5.
   - Left home row: Ctrl, Alt, Shift, Win to hold with the arrows (word jump, selection, window snapping).
   - Right: arrows in an inverted T, Home/End beside Up, PgUp/PgDn on the pinky, Del and Backspace (auto-repeat).
 
@@ -43,8 +44,8 @@ Code: `jiggler.c`; PC simulation of one hour: `gcc -O2 -o jiggler_sim jiggler_si
 ## Key counters (usage statistics)
 The keyboard counts how often each key is pressed, per layer (counts only, never the order, so text and
 passwords cannot be rebuilt). Nothing is installed on the PC: open an empty Notepad, hold NAV and press the key
-under Win+1, and the keyboard types the report. The key under Win+2 resets the counts. Counts are saved in the
-keyboard's EEPROM every 10 minutes (and before each report), so they survive unplugging and moving between PCs;
+under Win+1, and the keyboard types the report. The reset key is on NAV's bottom-left corner, out of the way. Counts are saved in the
+keyboard's EEPROM every 10 minutes (spread over ~2 s so typing never stalls, and before each report), so they survive unplugging and moving between PCs;
 only the reset key clears them. If a counter would pass 65535, all counts are halved (proportions stay right). Code: `keycount.c`.
 
 ## Build and flash
@@ -62,5 +63,5 @@ the keyboard, so do not use a high-value one. Build without the macros: `qmk com
 ## Other files
 - `ROADMAP.md`: open questions, parked ideas, decisions and what was removed.
 - `FREQUENCY.md`, `symbol_freq.py`: letter/symbol frequency notes and a counter for your own files.
-- `keymap_viewer.py` / `keymap_viewer.html`: layer picture generated from `keymap.c`.
+- `keymap_viewer.py`, `keymap_viewer.html`, `keymap_cheatsheet.html`: layer pictures generated from `keymap.c`.
 - `jiggler.c`, `jiggler.h`, `jiggler_sim.c`: mouse jiggler and its PC simulation.

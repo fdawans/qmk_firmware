@@ -140,12 +140,12 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      _______  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,_______  ,_______  ,XXXXXXX  ,                _______  ,_______  ,_______  ,XXXXXXX  ,BSLS     ,XXXXXXX  ,XXXXXXX 
   ),
 [_NAV] = LAYOUT(
-  // Hold RIGHT thumb. Number row = Win+1..0 (taskbar apps), Under Win+1/2: type key counts, reset counts. Clear stuck keys under Win+5. Left home: Ctrl, Alt, Shift, Win to hold with arrows. Right: arrows (inverted T), Home/End beside Up, PgUp/PgDn on the pinky column, Del and Backspace (auto-repeat). Use normal Ctrl+Z/X/C/V on BASE
+  // Hold RIGHT thumb. Number row = Win+1..0 (taskbar apps), Under Win+1: type key counts; reset counts on the bottom-left corner (out of the way). Clear stuck keys under Win+5. Left home: Ctrl, Alt, Shift, Win to hold with arrows. Right: arrows (inverted T), Home/End beside Up, PgUp/PgDn on the pinky column, Del and Backspace (auto-repeat). Use normal Ctrl+Z/X/C/V on BASE
      _______  ,LGUI(KC_1) ,LGUI(KC_2) ,LGUI(KC_3) ,LGUI(KC_4) ,LGUI(KC_5) ,                LGUI(KC_6) ,LGUI(KC_7) ,LGUI(KC_8) ,LGUI(KC_9) ,LGUI(KC_0) ,_______ ,
-     _______  ,CNT_DUMP ,CNT_RESET ,XXXXXXX  ,XXXXXXX  ,CLR_KB   ,XXXXXXX  ,                XXXXXXX  ,KC_DEL   ,KC_HOME  ,KC_UP    ,KC_END   ,KC_PGUP  ,_______ ,
+     _______  ,CNT_DUMP ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,CLR_KB   ,XXXXXXX  ,                XXXXXXX  ,KC_DEL   ,KC_HOME  ,KC_UP    ,KC_END   ,KC_PGUP  ,_______ ,
      _______  ,XXXXXXX  ,KC_LCTL  ,KC_LALT  ,KC_LSFT  ,KC_LGUI  ,XXXXXXX  ,                XXXXXXX  ,KC_BSPC  ,KC_LEFT  ,KC_DOWN  ,KC_RIGHT ,KC_PGDN  ,_______ ,
      _______  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,                XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,_______ ,
-     _______  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,_______  ,_______  ,XXXXXXX  ,                _______  ,_______  ,_______  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX 
+     CNT_RESET ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,_______  ,_______  ,XXXXXXX  ,                _______  ,_______  ,_______  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX 
   ),
 };
 
