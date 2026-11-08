@@ -42,3 +42,23 @@
 - Right Alt and right Ctrl.
 - Old app launchers (Win+number per app), Ctrl+1..5 tab selectors, Alt+F4, last app, paste as plain text.
 - Window-snap macros (Win+arrows work on NAV), one-shot Alt, Caps Word, Auto Shift.
+
+## Open items (after the external review, Nov 2026)
+Very relevant
+- Ctrl exists only on the left thumb (Tab hold), so Ctrl + another left-thumb key is awkward:
+  Ctrl+Space (BigQuery autocomplete, Excel select column), Ctrl+Del (delete word), and the comment shortcut
+  (Ctrl+: on AZERTY, with ':' on SYM which the same thumb holds). Idea: a second Ctrl on the right
+  (Enter hold = Ctrl, or a free right-hand key).
+- Measure real usage before more swaps: count presses per key and layer in the firmware (counts only, no
+  sequence, so passwords cannot be rebuilt), dump them on demand. The old raw keylogger
+  (KEYLOGGER_ENABLE=yes) prints every key in order, which also reveals passwords.
+Relevant
+- SQL comment in BigQuery: find the working shortcut on Belgian AZERTY (shortcut panel / F1 in the editor).
+- `=` starts every Excel formula: candidate for a free BASE key once the counts confirm it.
+Somewhat relevant
+- `~` on SYM.
+- BigQuery: Ctrl+E (run selection), Ctrl+Shift+F (format); Excel: F4 (on SYM), Alt+=, Shift+Space, Ctrl+1;
+  Power BI DAX: Ctrl+Shift+L, Ctrl+Alt+Up/Down, Alt+Up/Down, Shift+Alt+Left/Right, Ctrl+G. All reachable as
+  normal combos; no dedicated keys planned.
+- Ctrl+Enter in Excel fills every selected cell: be careful when a range is selected.
+- Jiggler scroll-and-back may move the view in Excel; set the scroll chance to 0 if it bothers.
