@@ -6,6 +6,8 @@ enum custom_keycodes {
     CLR_KB = SAFE_RANGE,
     JIGGLER,
     BTICK,
+    CNT_DUMP,
+    CNT_RESET,
     SECRET1,
     SECRET2,
     SECRET3,

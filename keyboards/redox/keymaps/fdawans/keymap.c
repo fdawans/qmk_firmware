@@ -1,7 +1,10 @@
 #include QMK_KEYBOARD_H
 // Host layout is Belgian AZERTY (Windows) -> BE_* keycodes
 #include "keymap_belgian.h"
+// SEND_STRING types for a Belgian AZERTY host (defines the lookup table once, for the whole firmware)
+#include "sendstring_belgian.h"
 #include "fd_keycodes.h"
+#include "keycount.h"
 
 // Layers
 #define _BASE 0
@@ -65,12 +68,10 @@ void jg_click(void) {
 static void update_led(void); // defined below
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-#ifdef KEYLOGGER_ENABLE
-    // Export to hid_listen (build with KEYLOGGER_ENABLE=yes)
-    uprintf("KL: col=%02d, row=%02d, pressed=%d, layer=%d\n",
-            record->event.key.col, record->event.key.row,
-            record->event.pressed, get_highest_layer(layer_state));
-#endif
+    // Usage statistics: count presses per key and layer (no order kept, see keycount.c)
+    if (record->event.pressed) {
+        keycount_record(get_highest_layer(layer_state), record->event.key.row, record->event.key.col);
+    }
 
     // Touching any other key while the jiggler runs gives control back to you
     if (record->event.pressed && keycode != JIGGLER && jiggler_is_on()) {
@@ -83,6 +84,18 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             if (record->event.pressed) {
                 tap_code16(BE_GRV);
                 tap_code(KC_SPC);
+            }
+            return false;
+
+        case CNT_DUMP: // type the key counts (open an empty Notepad first)
+            if (record->event.pressed) {
+                keycount_dump();
+            }
+            return false;
+
+        case CNT_RESET:
+            if (record->event.pressed) {
+                keycount_reset();
             }
             return false;
 
@@ -111,12 +124,12 @@ __attribute__((weak)) bool process_record_secrets(uint16_t keycode, keyrecord_t 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [_BASE] = LAYOUT(
-  // Digits on the number row. Thumbs left: Space (hold SYM), Tab (hold Ctrl), Del | right: Esc, Enter, Backspace (hold NAV). Secrets 1-4 above Tab, Del, Esc, Enter. Centre keys: Play/Pause, Next (top), ( ) (home; also on SYM). Outer left: Snip, Win+V, Alt, Shift, Task Manager | right: Vol+, Vol-, ?, Shift. Prime row: , . ' -  Bottom row: ! e-grave | e-acute / mouse jiggler
+  // Digits on the number row. Thumbs left: Space (hold SYM), Tab (hold Ctrl), Del | right: Esc, Enter, Backspace (hold NAV). Secrets 1-4 above Tab, Del, Esc, Enter. Centre keys: Play/Pause, Next (top), ( ) (home; also on SYM). Outer left: Snip, Win+V, Alt, Shift, Task Manager | right: Vol+, Vol-, = (next to M), Shift. Prime row: , . ' -  Bottom row: ! + e-grave | e-acute / ? mouse jiggler
      SNIP     ,BE_1     ,BE_2     ,BE_3     ,BE_4     ,BE_5     ,                BE_6     ,BE_7     ,BE_8     ,BE_9     ,BE_0     ,KC_VOLU ,
      WINV     ,BE_A     ,BE_Z     ,BE_E     ,BE_R     ,BE_T     ,KC_MPLY  ,                KC_MNXT  ,BE_Y     ,BE_U     ,BE_I     ,BE_O     ,BE_P     ,KC_VOLD ,
-     KC_LALT  ,BE_Q     ,BE_S     ,BE_D     ,BE_F     ,BE_G     ,BE_LPRN  ,                BE_RPRN  ,BE_H     ,BE_J     ,BE_K     ,BE_L     ,BE_M     ,BE_QUES ,
+     KC_LALT  ,BE_Q     ,BE_S     ,BE_D     ,BE_F     ,BE_G     ,BE_LPRN  ,                BE_RPRN  ,BE_H     ,BE_J     ,BE_K     ,BE_L     ,BE_M     ,BE_EQL  ,
      KC_LSFT  ,BE_W     ,BE_X     ,BE_C     ,BE_V     ,BE_B     ,SECRET1  ,SECRET2  ,                SECRET3  ,SECRET4  ,BE_N     ,BE_COMM  ,BE_DOT   ,BE_QUOT  ,BE_MINS  ,KC_RSFT ,
-     TASKM    ,_______  ,BE_EXLM  ,BE_EGRV  ,SYM_SPC  ,CTL_TAB  ,KC_DEL   ,                KC_ESC   ,KC_ENT   ,NAV_BSPC ,BE_EACU  ,BE_SLSH  ,_______  ,JIGGLER 
+     TASKM    ,BE_EXLM  ,BE_PLUS  ,BE_EGRV  ,SYM_SPC  ,CTL_TAB  ,KC_DEL   ,                KC_ESC   ,KC_ENT   ,NAV_BSPC ,BE_EACU  ,BE_SLSH  ,BE_QUES  ,JIGGLER 
   ),
 [_SYM] = LAYOUT(
   // Hold LEFT thumb (left bottom row stays empty: that thumb holds the layer). F1-F10 on the number row; ( ) under F4/F5, [ ] under F8/F9, { } under = &, < > under a-grave $. Home rows: a-grave $ + = & | " - _ * %. @ on A, backtick on Z, EUR on E, c-cedilla on C, u-grave on U, dead diaeresis under F6, dead ^ under ". Right bottom: ; : # | over , . ' -, backslash over /
@@ -127,9 +140,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      _______  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,_______  ,_______  ,XXXXXXX  ,                _______  ,_______  ,_______  ,XXXXXXX  ,BSLS     ,XXXXXXX  ,XXXXXXX 
   ),
 [_NAV] = LAYOUT(
-  // Hold RIGHT thumb. Number row = Win+1..0 (taskbar apps), Clear stuck keys under Win+5. Left home: Ctrl, Alt, Shift, Win to hold with arrows. Right: arrows (inverted T), Home/End beside Up, PgUp/PgDn on the pinky column, Del and Backspace (auto-repeat). Use normal Ctrl+Z/X/C/V on BASE
+  // Hold RIGHT thumb. Number row = Win+1..0 (taskbar apps), Under Win+1/2: type key counts, reset counts. Clear stuck keys under Win+5. Left home: Ctrl, Alt, Shift, Win to hold with arrows. Right: arrows (inverted T), Home/End beside Up, PgUp/PgDn on the pinky column, Del and Backspace (auto-repeat). Use normal Ctrl+Z/X/C/V on BASE
      _______  ,LGUI(KC_1) ,LGUI(KC_2) ,LGUI(KC_3) ,LGUI(KC_4) ,LGUI(KC_5) ,                LGUI(KC_6) ,LGUI(KC_7) ,LGUI(KC_8) ,LGUI(KC_9) ,LGUI(KC_0) ,_______ ,
-     _______  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,CLR_KB   ,XXXXXXX  ,                XXXXXXX  ,KC_DEL   ,KC_HOME  ,KC_UP    ,KC_END   ,KC_PGUP  ,_______ ,
+     _______  ,CNT_DUMP ,CNT_RESET ,XXXXXXX  ,XXXXXXX  ,CLR_KB   ,XXXXXXX  ,                XXXXXXX  ,KC_DEL   ,KC_HOME  ,KC_UP    ,KC_END   ,KC_PGUP  ,_______ ,
      _______  ,XXXXXXX  ,KC_LCTL  ,KC_LALT  ,KC_LSFT  ,KC_LGUI  ,XXXXXXX  ,                XXXXXXX  ,KC_BSPC  ,KC_LEFT  ,KC_DOWN  ,KC_RIGHT ,KC_PGDN  ,_______ ,
      _______  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,                XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,_______ ,
      _______  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,_______  ,_______  ,XXXXXXX  ,                _______  ,_______  ,_______  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX 
@@ -170,6 +183,11 @@ layer_state_t layer_state_set_user(layer_state_t state) {
     return state;
 }
 
+void keyboard_post_init_user(void) {
+    keycount_init();
+}
+
 void matrix_scan_user(void) {
     jiggler_task(timer_read32());
+    keycount_task();
 }

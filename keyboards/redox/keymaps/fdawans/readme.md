@@ -16,8 +16,8 @@ Set Windows to a Belgian AZERTY input layout: the keymap sends Belgian key codes
 - **BASE**
   - Number row: Snip (Win+Shift+S), digits 1-0, Vol+.
   - Letters: standard AZERTY. Centre keys: Play/Pause, Next (top), `( )` (home).
-  - Right of N: `, . ' -`; `?` right of M; bottom row: `! è` (left), `é /` (right).
-  - Outer left: Snip, Win+V (clipboard), Alt, Shift, Task Manager. Outer right: Vol+, Vol-, `?`, Shift. Bottom-right corner: mouse jiggler.
+  - Right of N: `, . ' -`; `=` right of M; bottom row: `! + è` (left), `é / ?` (right).
+  - Outer left: Snip, Win+V (clipboard), Alt, Shift, Task Manager. Outer right: Vol+, Vol-, `=`, Shift. Bottom-right corner: mouse jiggler.
 - **SYM** (hold the left thumb)
   - F1-F10 on the number row. Pairs: `( )` under F4/F5, `[ ]` under F8/F9, `{ }` under `= &`, `< >` under `à $`.
   - Home rows: `à $ + = &` (left), `" - _ * %` (right).
@@ -25,7 +25,7 @@ Set Windows to a Belgian AZERTY input layout: the keymap sends Belgian key codes
   - Right bottom: `; : # |` above `, . ' -`, backslash above `/`.
   - The left bottom row stays empty: that thumb is holding the layer.
 - **NAV** (hold the right thumb)
-  - Win+1..0 on the number row (taskbar apps in pinned order). Clear stuck keys under Win+5.
+  - Win+1..0 on the number row (taskbar apps in pinned order). Type key counts / reset counts under Win+1 / Win+2, Clear stuck keys under Win+5.
   - Left home row: Ctrl, Alt, Shift, Win to hold with the arrows (word jump, selection, window snapping).
   - Right: arrows in an inverted T, Home/End beside Up, PgUp/PgDn on the pinky, Del and Backspace (auto-repeat).
 
@@ -39,6 +39,13 @@ drifts more than ~250 px. Every 10-20 min it also minimises all windows (Win+M),
 top-right corner of the desktop and restores the windows (Win+Shift+M); set `JG_CLICKS 0` in `jiggler.c` to turn that off.
 Risk: if a window stays visible (always-on-top, dialog, full screen, remote desktop), that click lands near its Close button.
 Code: `jiggler.c`; PC simulation of one hour: `gcc -O2 -o jiggler_sim jiggler_sim.c jiggler.c && ./jiggler_sim`.
+
+## Key counters (usage statistics)
+The keyboard counts how often each key is pressed, per layer (counts only, never the order, so text and
+passwords cannot be rebuilt). Nothing is installed on the PC: open an empty Notepad, hold NAV and press the key
+under Win+1, and the keyboard types the report. The key under Win+2 resets the counts. Counts are saved in the
+keyboard's EEPROM every 10 minutes (and before each report), so they survive unplugging and moving between PCs;
+only the reset key clears them. If a counter would pass 65535, all counts are halved (proportions stay right). Code: `keycount.c`.
 
 ## Build and flash
 ```

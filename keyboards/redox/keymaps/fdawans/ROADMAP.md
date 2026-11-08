@@ -49,12 +49,12 @@ Very relevant
   Ctrl+Space (BigQuery autocomplete, Excel select column), Ctrl+Del (delete word), and the comment shortcut
   (Ctrl+: on AZERTY, with ':' on SYM which the same thumb holds). Idea: a second Ctrl on the right
   (Enter hold = Ctrl, or a free right-hand key).
-- Measure real usage before more swaps: count presses per key and layer in the firmware (counts only, no
-  sequence, so passwords cannot be rebuilt), dump them on demand. The old raw keylogger
-  (KEYLOGGER_ENABLE=yes) prints every key in order, which also reveals passwords.
+- Key counters are in (keycount.c, NAV keys under Win+1/Win+2), saved in EEPROM every 10 min. They live in the
+  half plugged into USB: keep plugging the same half. Not tested on the board yet. Next: let keymap_viewer.py read a saved report
+  and colour each key by use (heatmap), then decide swaps such as `=` on BASE from real data.
 Relevant
 - SQL comment in BigQuery: find the working shortcut on Belgian AZERTY (shortcut panel / F1 in the editor).
-- `=` starts every Excel formula: candidate for a free BASE key once the counts confirm it.
+- `=` and `+` are now on BASE too (= right of M, + bottom row left); ? moved next to /. Check with the counts.
 Somewhat relevant
 - `~` on SYM.
 - BigQuery: Ctrl+E (run selection), Ctrl+Shift+F (format); Excel: F4 (on SYM), Alt+=, Shift+Space, Ctrl+1;

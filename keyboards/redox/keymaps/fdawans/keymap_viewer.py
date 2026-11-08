@@ -22,6 +22,7 @@ LBL = {
     "KC_LCTL": ("Ctrl", "mod"), "KC_RCTL": ("Ctrl", "mod"), "KC_LALT": ("Alt", "mod"), "KC_LGUI": ("Win", "mod"), "KC_RGUI": ("Win", "mod"),
     "SNIP": ("Snip\n(Win+Shift+S)", "sys"), "FN_DEL": ("Del\n(hold: FN)", "layer"), "BE_DIAE": ("¨ dead\n(ë ï ü)", "acc"),
     "KC_F1": ("F1", "sys"), "KC_F2": ("F2", "sys"), "KC_F3": ("F3", "sys"), "KC_F4": ("F4", "sys"), "KC_F5": ("F5", "sys"), "KC_F6": ("F6", "sys"), "KC_F7": ("F7", "sys"), "KC_F8": ("F8", "sys"), "KC_F9": ("F9", "sys"), "KC_F10": ("F10", "sys"), "KC_F11": ("F11", "sys"), "KC_F12": ("F12", "sys"),
+    "CNT_DUMP": ("Type key\ncounts", "sys"), "CNT_RESET": ("Reset\ncounts", "sys"),
     "CTL_TAB": ("Tab\n(hold: Ctrl)", "thumb"), "BTICK": ("`", "sym"), "CMNT": ("Comment\nCtrl+:", "edit"), "WINV": ("Win+V\nclipboard", "sys"), "FIND": ("Find\nCtrl+F", "edit"), "REPL": ("Replace\nCtrl+H", "edit"),
     "RUNQ": ("Run\nCtrl+Enter", "edit"), "FILLD": ("Fill down\nCtrl+D", "edit"), "FLTR": ("Filter\nCtrl+Shift+L", "edit"),
     "KC_VOLU": ("Vol +", "media"), "KC_VOLD": ("Vol −", "media"),

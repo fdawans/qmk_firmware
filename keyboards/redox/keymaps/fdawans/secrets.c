@@ -2,8 +2,7 @@
 // The usernames are here; only the password is private: it lives in secrets_data.h (git-ignored).
 // Without that file, a fake password ("change-me") is used.
 #include "fd_keycodes.h"
-// Make SEND_STRING type characters for a Belgian AZERTY host layout
-#include "sendstring_belgian.h"
+// SEND_STRING uses the Belgian AZERTY table included once in keymap.c
 
 #if __has_include("secrets_data.h")
 #    include "secrets_data.h" // one line: #define SECRET_PASSWORD "your password"
