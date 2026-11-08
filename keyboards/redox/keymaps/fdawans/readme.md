@@ -1,6 +1,7 @@
 # fdawans keymap for the Redox (rev1)
 
-Belgian AZERTY on Windows. Close to a standard keyboard, with two layers on the thumbs (SYM, NAV).
+Colemak-DH letters, sent as Belgian AZERTY key codes on Windows (keeps the Colemak muscle memory from the old
+layout; the laptop keyboard stays plain AZERTY). Two layers on the thumbs (SYM, NAV).
 Open `keymap_viewer.html` for a picture of every layer, or print `keymap_cheatsheet.html` (all layers on one A4 page).
 Regenerate both with `python keymap_viewer.py`.
 Set Windows to a Belgian AZERTY input layout on every PC (e.g. "Belgian (Period)"): the keymap sends Belgian key
@@ -17,14 +18,15 @@ codes, so on a French layout many symbols come out wrong. Check with the layout 
 ## Layers
 - **BASE**
   - Number row: Snip (Win+Shift+S), digits 1-0, Vol+.
-  - Letters: standard AZERTY. Centre keys: Play/Pause, Next (top), `( )` (home).
-  - Right of N: `, . ' -`; `=` right of M; bottom row: `! + è` (left), `é / ?` (right).
+  - Letters: Colemak-DH (`QWFPB JLUY` / `ARSTG MNEIO` / `ZXCDV KH`). Centre keys: Play/Pause, Next (top), `( )` (home).
+  - `'` top-right pinky; `, . -` right of H; `=` right of O; bottom row: `! + è` (left), `é / ?` (right).
   - Outer left: Snip, Win+V (clipboard), Alt, Shift, Task Manager. Outer right: Vol+, Vol-, `=`, Shift. Bottom-right corner: mouse jiggler.
 - **SYM** (hold the left thumb)
-  - F1-F10 on the number row. Pairs: `( )` under F4/F5, `[ ]` under F8/F9, `{ }` under `= &`, `< >` under `à $`.
-  - Home rows: `à $ + = &` (left), `" - _ * %` (right).
-  - `@` on A, backtick on Z, `€` on E, `ç` on C, `ù` on U, dead `¨` (ë ï ü) and dead `^` (ê û ô î â) on the right.
-  - Right bottom: `; : # |` above `, . ' -`, backslash above `/`.
+  - F1-F10 on the number row. Pairs: `( )` under F4/F5, `[ ]` under F6/F7, `{ }` under `= &`, `< >` under `à +`.
+  - Home rows: `à + $ = &` (left), `" - _ * %` (right).
+  - Home row by usage; mnemonics elsewhere: `$` on S, `ù` on U, `#` on H, `à` on A, `ç` on C.
+    `@` on Q, backtick on W, `€` on F, dead `¨` (ë ï ü) on Y, dead `^` (ê û ô î â) on K.
+  - Right bottom: `# ; : |` above `H , . -` (so `;` sits on comma, `:` on dot), backslash above `/`.
   - The left bottom row stays empty: that thumb is holding the layer.
 - **NAV** (hold the right thumb)
   - Win+1..0 on the number row (taskbar apps in pinned order). Type key counts under Win+1, reset counts on the bottom-left corner, Clear stuck keys under Win+5.

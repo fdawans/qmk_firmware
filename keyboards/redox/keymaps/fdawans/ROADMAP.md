@@ -1,6 +1,8 @@
 # Keymap roadmap
 
 ## To check after flashing
+- Colemak-DH letters (Nov 2026): reset the key counters once after flashing (old counts were AZERTY positions).
+  Watch `'` (top-right pinky) and `-` (right of .), the two keys that moved for it.
 - Both PCs on Belgian AZERTY (home PC switched from French). Layout test key (NAV, under Win+3) must type exactly:
   @#$%&*()_+-=[]{}|\;:'",.<>/? 0123456789 AZaz
 - Underglow: white flash at start-up, green while holding Space, red while holding Backspace.
@@ -24,6 +26,8 @@
 - VSCode shortcuts (format, terminal, multi-cursor, go to file/line...).
 
 ## Decisions
+- Letters are Colemak-DH, not AZERTY: the old layout on this board was Colemak and that muscle memory is still there.
+  The laptop keyboard stays AZERTY; Windows stays on Belgian AZERTY and the board sends matching codes.
 - Ctrl lives on the Tab thumb (hold). Alt is on the left home-row pinky, so Alt+Tab = Alt + Tab thumb.
 - No dedicated keys for standard shortcuts (Save, Find, Replace, Run, Fill down, Filter, Undo, Copy, Paste...):
   Ctrl+key is simpler and keeps normal muscle memory.

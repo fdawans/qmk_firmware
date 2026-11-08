@@ -166,7 +166,7 @@ p.s,.desc{margin:0 0 10px;color:var(--mut)}.scroll{overflow-x:auto;padding-botto
 .k{border-radius:7px;font-size:13px;padding:2px}.k.big{font-size:17px}.k.sm{font-size:10px}
 .legend{margin-top:14px;font-size:12px}.legend i{border-radius:4px}"""
 page = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>Redox keymap viewer</title><style>%s</style></head><body><h1>Redox keymap (Belgian AZERTY, Windows)</h1>'
+        '<title>Redox keymap viewer</title><style>%s</style></head><body><h1>Redox keymap (Colemak-DH on Belgian AZERTY, Windows)</h1>'
         '<p class="s">Dashed keys do the same as on BASE (shown faded). Hover a key for its keycode. '
         'Printable one-page version: keymap_cheatsheet.html</p>%s%s</body></html>'
         % (VIEWER_CSS, legend("14px", "8px 14px"), "".join(viewer)))
@@ -187,7 +187,7 @@ h1{font-size:11pt;margin:0 0 1mm}h2{font-size:9pt;margin:3mm 0 1mm}h2 span{font-
 .legend{gap:1mm 4mm;margin-top:3mm;font-size:6.5pt}.legend i{border-radius:1mm}
 section{break-inside:avoid}"""
 page = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>Redox cheat sheet</title><style>%s</style></head><body><h1>Redox cheat sheet (Belgian AZERTY)</h1>'
+        '<title>Redox cheat sheet</title><style>%s</style></head><body><h1>Redox cheat sheet (Colemak-DH on Belgian AZERTY)</h1>'
         '%s%s</body></html>' % (SHEET_CSS, "".join(sheet), legend("3mm", "1mm 4mm")))
 (HERE / "keymap_cheatsheet.html").write_text(page, encoding="utf-8")
 

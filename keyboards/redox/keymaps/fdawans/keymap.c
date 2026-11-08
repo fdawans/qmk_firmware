@@ -132,19 +132,19 @@ __attribute__((weak)) bool process_record_secrets(uint16_t keycode, keyrecord_t 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [_BASE] = LAYOUT(
-  // Digits on the number row. Thumbs left: Space (hold SYM), Tab (hold Ctrl), Del | right: Esc, Enter, Backspace (hold NAV). Secrets 1-4 above Tab, Del, Esc, Enter. Centre keys: Play/Pause, Next (top), ( ) (home; also on SYM). Outer left: Snip, Win+V, Alt, Shift, Task Manager | right: Vol+, Vol-, = (next to M), Shift. Prime row: , . ' -  Bottom row: ! + e-grave | e-acute / ? mouse jiggler
+  // Letters: Colemak-DH (QWFPB JLUY' / ARSTG MNEIO / ZXCDV KH,.-), sent as Belgian AZERTY codes. Digits on the number row. Thumbs left: Space (hold SYM), Tab (hold Ctrl), Del | right: Esc, Enter, Backspace (hold NAV). Secrets 1-4 above Tab, Del, Esc, Enter. Centre keys: Play/Pause, Next (top), ( ) (home; also on SYM). Outer left: Snip, Win+V, Alt, Shift, Task Manager | right: Vol+, Vol-, = (next to O), Shift. ' at the top-right pinky; , . - right of H. Bottom row: ! + e-grave | e-acute / ? mouse jiggler
      SNIP     ,BE_1     ,BE_2     ,BE_3     ,BE_4     ,BE_5     ,                BE_6     ,BE_7     ,BE_8     ,BE_9     ,BE_0     ,KC_VOLU ,
-     WINV     ,BE_A     ,BE_Z     ,BE_E     ,BE_R     ,BE_T     ,KC_MPLY  ,                KC_MNXT  ,BE_Y     ,BE_U     ,BE_I     ,BE_O     ,BE_P     ,KC_VOLD ,
-     KC_LALT  ,BE_Q     ,BE_S     ,BE_D     ,BE_F     ,BE_G     ,BE_LPRN  ,                BE_RPRN  ,BE_H     ,BE_J     ,BE_K     ,BE_L     ,BE_M     ,BE_EQL  ,
-     KC_LSFT  ,BE_W     ,BE_X     ,BE_C     ,BE_V     ,BE_B     ,SECRET1  ,SECRET2  ,                SECRET3  ,SECRET4  ,BE_N     ,BE_COMM  ,BE_DOT   ,BE_QUOT  ,BE_MINS  ,KC_RSFT ,
+     WINV     ,BE_Q     ,BE_W     ,BE_F     ,BE_P     ,BE_B     ,KC_MPLY  ,                KC_MNXT  ,BE_J     ,BE_L     ,BE_U     ,BE_Y     ,BE_QUOT  ,KC_VOLD ,
+     KC_LALT  ,BE_A     ,BE_R     ,BE_S     ,BE_T     ,BE_G     ,BE_LPRN  ,                BE_RPRN  ,BE_M     ,BE_N     ,BE_E     ,BE_I     ,BE_O     ,BE_EQL  ,
+     KC_LSFT  ,BE_Z     ,BE_X     ,BE_C     ,BE_D     ,BE_V     ,SECRET1  ,SECRET2  ,                SECRET3  ,SECRET4  ,BE_K     ,BE_H     ,BE_COMM  ,BE_DOT   ,BE_MINS  ,KC_RSFT ,
      TASKM    ,BE_EXLM  ,BE_PLUS  ,BE_EGRV  ,SYM_SPC  ,CTL_TAB  ,KC_DEL   ,                KC_ESC   ,KC_ENT   ,NAV_BSPC ,BE_EACU  ,BE_SLSH  ,BE_QUES  ,JIGGLER 
   ),
 [_SYM] = LAYOUT(
-  // Hold LEFT thumb (left bottom row stays empty: that thumb holds the layer). F1-F10 on the number row; ( ) under F4/F5, [ ] under F8/F9, { } under = &, < > under a-grave $. Home rows: a-grave $ + = & | " - _ * %. @ on A, backtick on Z, EUR on E, c-cedilla on C, u-grave on U, dead diaeresis under F6, dead ^ under ". Right bottom: ; : # | over , . ' -, backslash over /
+  // Hold LEFT thumb (left bottom row stays empty: that thumb holds the layer). F1-F10 on the number row; ( ) under F4/F5, [ ] under F6/F7, { } under = &, < > under a-grave +. Home rows: a-grave + $ = & | " - _ * %. Mnemonics (Colemak letters): $ on S, u-grave on U, # on H, a-grave on A, c-cedilla on C; @ on Q, backtick on W, EUR on F, dead diaeresis on Y, dead ^ on K. Right bottom: # ; : | over H , . -, backslash over /
      _______  ,KC_F1    ,KC_F2    ,KC_F3    ,KC_F4    ,KC_F5    ,                KC_F6    ,KC_F7    ,KC_F8    ,KC_F9    ,KC_F10   ,_______ ,
-     _______  ,AT       ,BTICK    ,EURO     ,BE_LPRN  ,BE_RPRN  ,XXXXXXX  ,                XXXXXXX  ,BE_DIAE  ,BE_UGRV  ,LBRC     ,RBRC     ,XXXXXXX  ,_______ ,
-     _______  ,BE_AGRV  ,BE_DLR   ,BE_PLUS  ,BE_EQL   ,BE_AMPR  ,XXXXXXX  ,                XXXXXXX  ,BE_DQUO  ,BE_MINS  ,BE_UNDS  ,BE_ASTR  ,BE_PERC  ,_______ ,
-     _______  ,LESSTN   ,MORETN   ,BE_CCED  ,LCBR     ,RCBR     ,XXXXXXX  ,XXXXXXX  ,                XXXXXXX  ,XXXXXXX  ,DCIR     ,BE_SCLN  ,BE_COLN  ,BE_HASH  ,PIPE     ,_______ ,
+     _______  ,AT       ,BTICK    ,EURO     ,BE_LPRN  ,BE_RPRN  ,XXXXXXX  ,                XXXXXXX  ,LBRC     ,RBRC     ,BE_UGRV  ,BE_DIAE  ,XXXXXXX  ,_______ ,
+     _______  ,BE_AGRV  ,BE_PLUS  ,BE_DLR   ,BE_EQL   ,BE_AMPR  ,XXXXXXX  ,                XXXXXXX  ,BE_DQUO  ,BE_MINS  ,BE_UNDS  ,BE_ASTR  ,BE_PERC  ,_______ ,
+     _______  ,LESSTN   ,MORETN   ,BE_CCED  ,LCBR     ,RCBR     ,XXXXXXX  ,XXXXXXX  ,                XXXXXXX  ,XXXXXXX  ,DCIR     ,BE_HASH  ,BE_SCLN  ,BE_COLN  ,PIPE     ,_______ ,
      _______  ,XXXXXXX  ,XXXXXXX  ,XXXXXXX  ,_______  ,_______  ,XXXXXXX  ,                _______  ,_______  ,_______  ,XXXXXXX  ,BSLS     ,XXXXXXX  ,XXXXXXX 
   ),
 [_NAV] = LAYOUT(
