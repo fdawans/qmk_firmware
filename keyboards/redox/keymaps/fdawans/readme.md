@@ -8,19 +8,25 @@ Set Windows to a Belgian AZERTY input layout on every PC (e.g. "Belgian (Period)
 codes, so on a French layout many symbols come out wrong. Check with the layout test key (NAV, under Win+3).
 
 ## Thumbs
-| Left | | | Right | | |
-|---|---|---|---|---|---|
-| Space (hold: SYM) | Tab (hold: Ctrl) | Del | Esc | Enter | Backspace (hold: NAV) |
+| | Left | | | Right | | |
+|---|---|---|---|---|---|---|
+| Upper | | Tab (hold: Ctrl) | Del | Secret 3 | Secret 4 | |
+| Lower | Space (hold: SYM) | Secret 1 | Secret 2 | Esc | Enter | Backspace (hold: NAV) |
 
 - Hold Tab a moment before the letter to get Ctrl (Ctrl+C/V/Z/S/F/H/D, Ctrl+Enter...). A quick Tab then letter stays Tab.
-- Secrets 1-4 sit on the keys just above Tab, Del, Esc and Enter. Each one types a login and presses Enter.
+- Each secret types a login and presses Enter. Secrets 1-2 sit on the lower left thumb keys, so a stray thumb press sends a password.
+
+## Left half only
+The left half works alone: plug the USB cable into it. You keep BASE left, SYM and Ctrl, but lose everything on
+the right half: Enter, Backspace, Esc, the right Shift and the whole NAV layer (arrows, Win+1..0, key-count report,
+layout test, Clear stuck keys), because NAV is held with the right thumb. Key counts are kept in the half on USB.
 
 ## Layers
 - **BASE**
   - Number row: Snip (Win+Shift+S), digits 1-0, Vol+.
   - Letters: Colemak-DH (`QWFPB JLUY` / `ARSTG MNEIO` / `ZXCDV KH`). Centre keys: Play/Pause, Next (top), `( )` (home).
   - `'` top-right pinky; `, . -` right of H; `=` right of O; bottom row: `! + è` (left), `é / ?` (right).
-  - Outer left: Snip, Win+V (clipboard), Alt, Shift, Task Manager. Outer right: Vol+, Vol-, `=`, Shift. Bottom-right corner: mouse jiggler.
+  - Outer left: Snip, Win+V (clipboard), Alt, Shift, mouse jiggler (bottom-left corner). Outer right: Vol+, Vol-, `=`, Shift, Task Manager (bottom-right corner).
 - **SYM** (hold the left thumb)
   - F1-F10 on the number row. Pairs: `( )` under F4/F5, `[ ]` under F6/F7, `{ }` under `= &`, `< >` under `à +`.
   - Home rows: `à + $ = &` (left), `" - _ * %` (right).
@@ -36,7 +42,7 @@ codes, so on a French layout many symbols come out wrong. Check with the layout 
 Underglow: green = SYM, red = NAV, purple = mouse jiggler on, off = BASE.
 
 ## Mouse jiggler
-The bottom-right key starts it; pressing any other key stops it. It behaves like a hand resting on the mouse:
+The bottom-left corner key starts it; pressing any other key stops it. It behaves like a hand resting on the mouse:
 bursts of 1-3 short eased moves with a small wobble every 15-90 s (random), an occasional scroll that is scrolled
 back, and sometimes an F15 tap (no visible effect). It never types text, and it pulls the cursor back when it
 drifts more than ~250 px. Every 10-20 min it also minimises all windows (Win+M), clicks 40 px in from the

@@ -132,12 +132,12 @@ __attribute__((weak)) bool process_record_secrets(uint16_t keycode, keyrecord_t 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [_BASE] = LAYOUT(
-  // Letters: Colemak-DH (QWFPB JLUY' / ARSTG MNEIO / ZXCDV KH,.-), sent as Belgian AZERTY codes. Digits on the number row. Thumbs left: Space (hold SYM), Tab (hold Ctrl), Del | right: Esc, Enter, Backspace (hold NAV). Secrets 1-4 above Tab, Del, Esc, Enter. Centre keys: Play/Pause, Next (top), ( ) (home; also on SYM). Outer left: Snip, Win+V, Alt, Shift, Task Manager | right: Vol+, Vol-, = (next to O), Shift. ' at the top-right pinky; , . - right of H. Bottom row: ! + e-grave | e-acute / ? mouse jiggler
+  // Letters: Colemak-DH (QWFPB JLUY' / ARSTG MNEIO / ZXCDV KH,.-), sent as Belgian AZERTY codes. Digits on the number row. Thumbs left: Space (hold SYM), Secret 1, Secret 2, with Tab (hold Ctrl) and Del above the two secrets | right: Esc, Enter, Backspace (hold NAV), Secrets 3-4 above Esc, Enter. Centre keys: Play/Pause, Next (top), ( ) (home; also on SYM). Outer left: Snip, Win+V, Alt, Shift, mouse jiggler | right: Vol+, Vol-, = (next to O), Shift, Task Manager. ' at the top-right pinky; , . - right of H. Bottom row: ! + e-grave | e-acute / ?
      SNIP     ,BE_1     ,BE_2     ,BE_3     ,BE_4     ,BE_5     ,                BE_6     ,BE_7     ,BE_8     ,BE_9     ,BE_0     ,KC_VOLU ,
      WINV     ,BE_Q     ,BE_W     ,BE_F     ,BE_P     ,BE_B     ,KC_MPLY  ,                KC_MNXT  ,BE_J     ,BE_L     ,BE_U     ,BE_Y     ,BE_QUOT  ,KC_VOLD ,
      KC_LALT  ,BE_A     ,BE_R     ,BE_S     ,BE_T     ,BE_G     ,BE_LPRN  ,                BE_RPRN  ,BE_M     ,BE_N     ,BE_E     ,BE_I     ,BE_O     ,BE_EQL  ,
-     KC_LSFT  ,BE_Z     ,BE_X     ,BE_C     ,BE_D     ,BE_V     ,SECRET1  ,SECRET2  ,                SECRET3  ,SECRET4  ,BE_K     ,BE_H     ,BE_COMM  ,BE_DOT   ,BE_MINS  ,KC_RSFT ,
-     TASKM    ,BE_EXLM  ,BE_PLUS  ,BE_EGRV  ,SYM_SPC  ,CTL_TAB  ,KC_DEL   ,                KC_ESC   ,KC_ENT   ,NAV_BSPC ,BE_EACU  ,BE_SLSH  ,BE_QUES  ,JIGGLER 
+     KC_LSFT  ,BE_Z     ,BE_X     ,BE_C     ,BE_D     ,BE_V     ,CTL_TAB  ,KC_DEL  ,                SECRET3  ,SECRET4  ,BE_K     ,BE_H     ,BE_COMM  ,BE_DOT   ,BE_MINS  ,KC_RSFT ,
+     JIGGLER  ,BE_EXLM  ,BE_PLUS  ,BE_EGRV  ,SYM_SPC  ,SECRET1  ,SECRET2  ,                KC_ESC   ,KC_ENT  ,NAV_BSPC ,BE_EACU  ,BE_SLSH  ,BE_QUES  ,TASKM 
   ),
 [_SYM] = LAYOUT(
   // Hold LEFT thumb (left bottom row stays empty: that thumb holds the layer). F1-F10 on the number row; ( ) under F4/F5, [ ] under F6/F7, { } under = &, < > under a-grave +. Home rows: a-grave + $ = & | " - _ * %. Mnemonics (Colemak letters): $ on S, u-grave on U, # on H, a-grave on A, c-cedilla on C; @ on Q, backtick on W, EUR on F, dead diaeresis on Y, dead ^ on K. Right bottom: # ; : | over H , . -, backslash over /

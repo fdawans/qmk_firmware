@@ -9,8 +9,9 @@
 - `( )` is on both the BASE centre keys and SYM (under F4/F5). Keep the one you actually use, drop the other.
 - Tab/Ctrl: a quick Tab then letter must stay Tab; a short hold must give Ctrl. Adjust TAPPING_TERM if needed.
 - Space/SYM and Backspace/NAV holds (PERMISSIVE_HOLD is on for them).
-- Secrets on BASE above the thumbs: watch for accidental presses (each types a password and Enter).
-- Belgian characters: `@ # \ | ~ €`, dead `^` and `¨`, backtick key, accents.
+- Secrets 1-2 are now on the lower left thumb keys (Tab and Del moved up): watch for accidental presses (each types a password and Enter).
+- Left half alone (Dec 2026): plug USB into the left half; check it starts without the right half. NAV is out of reach that way.
+- Belgian characters: `@ # \ | €`, dead `^` and `¨`, backtick key, accents.
 - Mouse jiggler: watch it in Notepad/Paint for a few minutes; check that any key stops it and the purple light goes off.
   Safest first test: a Windows VM with USB passthrough (VirtualBox/VMware). Watch the desktop-click routine once with
   your normal windows open. jiggler_sim.c could not be re-run after adding the click routine: Windows Application Control
@@ -61,7 +62,9 @@ Very relevant
   and colour each key by use (heatmap), then decide swaps such as `=` on BASE from real data.
 Relevant
 - SQL comment in BigQuery: find the working shortcut on Belgian AZERTY (shortcut panel / F1 in the editor).
-- `=` and `+` are now on BASE too (= right of M, + bottom row left); ? moved next to /. Check with the counts.
+- `=` and `+` are now on BASE too (= right of O, + bottom row left); ? sits next to /. Check with the counts.
+- Shift + a BASE punctuation key gives the AZERTY shifted character (Shift+, = ?, Shift+- = _, Shift+= = +,
+  Shift+' = 4, Shift+é = 2, Shift+è = 7), and there is no É. Key overrides could fix it if it bothers.
 Somewhat relevant
 - `~` on SYM.
 - BigQuery: Ctrl+E (run selection), Ctrl+Shift+F (format); Excel: F4 (on SYM), Alt+=, Shift+Space, Ctrl+1;

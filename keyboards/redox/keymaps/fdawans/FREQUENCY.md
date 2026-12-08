@@ -24,8 +24,8 @@ f 2.2, g 2.0, y 2.0, p 1.9, b 1.5, v 1.0, k 0.8, j 0.15, x 0.15, q 0.10, z 0.07.
 
 ## Implications for this keymap
 - `é` (2.13%) is the 15th most frequent French letter, more than v, h, g, f, b, q, j; `à` and `è` rank above x, z, y, k.
-- The apostrophe is probably more frequent than `&`, `"`, `@`, `#`, `%`: it is on the BASE prime row.
-- AZERTY puts Z, Q, W, X on prime top/home keys although they are rare: kept on purpose (standard layout).
+- The apostrophe is probably more frequent than `&`, `"`, `@`, `#`, `%`: it is on BASE (top-right pinky).
+- Colemak-DH puts the rare Q, W, Z, X on corner pinky/ring keys and E, A, S, T, I, R, N on the home row.
 
 ## Sources
 - https://www.sttmedia.com/characterfrequency-french (French letters incl. accents)
@@ -35,9 +35,9 @@ f 2.2, g 2.0, y 2.0, p 1.9, b 1.5, v 1.0, k 0.8, j 0.15, x 0.15, q 0.10, z 0.07.
 - https://docs.rs/crate/symfreq/latest (symbol-frequency tool, sample output)
 
 ## Layout check (French letter shares per BASE row, from the table above)
-- Top row (A Z E R T Y U I O P): 58.5% of letters. Home row (Q S D F G H J K L M): 25.1%. Bottom row: 12.8%.
-  AZERTY puts E, A, T, I, R, U, O on the top row and rare Q, F, G, H, J, K on the home row. Kept on purpose (standard layout).
+- Colemak-DH home row (A R S T G M N E I O): 67.5% of letters. Top row (Q W F P B J L U Y): 18.5%.
+  Bottom row (Z X C D V K H): 10.4%. (The old AZERTY letters had 58.5% on the top row and only 25.1% on the home row.)
 - é (2.13%) on the bottom row next to the right thumb: OK, it is more frequent than v, h, g, f, b, q, j.
 - à (0.54%) on SYM home pinky, è (0.35%) on BASE bottom row: proportionate.
-- Prime BASE symbols , . ' - match the most frequent punctuation in French text and SQL strings; ? is next to M.
-- SYM home rows hold = _ - * + $ & % and " (swapped with the rare #). - is also on BASE next to M.
+- BASE symbols `' , . -` match the most frequent punctuation in French text and SQL strings; ? is next to /.
+- SYM home rows hold `à + $ = &` and `" - _ * %`. - is also on BASE, right of the dot.
